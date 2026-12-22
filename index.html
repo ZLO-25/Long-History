@@ -8,7 +8,7 @@
     <script>try{var t=localStorage.getItem('history-river-theme');document.documentElement.dataset.theme=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}catch(e){}</script>
     <meta name="description" content="給國高中生的互動歷史學習網站：從一個謎題出發，讀卡片、看史料、排因果、比一比，配時間軸與地圖。涵蓋臺灣史、東亞史、世界史與錢的歷史。" />
     <!-- 載入模型（src/lib/detail.ts、src/chunks.tsx）：HTML → 這個畫面的程式 → 這個畫面的資料，其他都不抓。
-         home.json（約 20 KB）和程式同時開始下載，一到就畫學習首頁；index.json（卡片核心資料）由入口程式一執行就抓（src/App.tsx），
+         home.json（約 20 KB）和程式同時開始下載，一到就畫首頁；index.json（卡片核心資料）由入口程式一執行就抓（src/App.tsx），
          到了再無縫換成完整資料。卡片／單元的長內文是各自的小檔，打開或移過去才抓；沒有任何背景下載 -->
     <link rel="preload" href="%BASE_URL%home.json" as="fetch" crossorigin="anonymous" />
     <!-- 靜態骨架（第一個畫面，只靠這份 HTML，不等任何 css／js）：標題列＋幾塊灰色占位，不帶任何資料，電腦與手機都是同一個通用樣子。
@@ -18,16 +18,24 @@
       .hr-sk{min-height:100vh;color:#2a2723;font:16px/1.5 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
       .hr-sk-top{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fffdf8;border-bottom:1px solid #e2ddd2}
       .hr-sk-top b{font-size:18px;white-space:nowrap}
-      .hr-sk-top i{flex:1;max-width:420px;height:30px;border-radius:15px;background:#ece7db}
-      .hr-sk-body{max-width:760px;margin:0 auto;padding:18px 14px;display:grid;gap:12px}
-      .hr-sk-body i{display:block;border-radius:8px;background:#ece7db;height:16px}
-      .hr-sk-body .t{width:46%;height:26px}.hr-sk-body .c{height:78px;background:#f1ede2;border:1px solid #e2ddd2}
-      .hr-sk-body .s{width:70%}
+      .hr-sk-top i{flex:1;max-width:560px;margin-left:auto;height:30px;border-radius:8px;background:#ece7db}
+      .hr-sk{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+      /* 新首頁的樣子：左地圖、右欄、下面時間軸；手機是地圖在上、內容在下 */
+      .hr-sk-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:minmax(0,1fr) 34%;gap:4px}
+      .hr-sk-map{background:#ece7db}
+      .hr-sk-side{display:flex;flex-direction:column;gap:12px;padding:14px;overflow:hidden}
+      .hr-sk-tl{grid-column:1/3;border-top:1px solid #e2ddd2;display:flex;flex-direction:column;gap:12px;padding:14px}
+      .hr-sk i{display:block}
+      .hr-sk-side i,.hr-sk-tl i{flex:none;border-radius:8px;background:#ece7db;height:16px}
+      .hr-sk-side .t{width:60%;height:26px}.hr-sk-side .c{height:clamp(120px,17vh,200px)}.hr-sk-side .s{width:80%}.hr-sk-tl i:nth-child(even){width:70%}
+      @media (max-width:1100px) and (orientation:portrait),(max-width:768px){
+        .hr-sk-body{display:flex;flex-direction:column}.hr-sk-map{flex:none;height:40vh;min-height:240px}.hr-sk-tl{display:none}
+      }
       html[data-theme=dark] body{background:#1b1a18;color-scheme:dark}
       html[data-theme=dark] .hr-sk{color:#e6e1d8}
       html[data-theme=dark] .hr-sk-top{background:#141311;border-color:#3a3732}
-      html[data-theme=dark] .hr-sk-top i,html[data-theme=dark] .hr-sk-body i{background:#2c2a26}
-      html[data-theme=dark] .hr-sk-body .c{background:#23211e;border-color:#3a3732}
+      html[data-theme=dark] .hr-sk-top i,html[data-theme=dark] .hr-sk-map,html[data-theme=dark] .hr-sk i.t,html[data-theme=dark] .hr-sk-side i,html[data-theme=dark] .hr-sk-tl i{background:#2c2a26}
+      html[data-theme=dark] .hr-sk-tl{border-color:#3a3732}
     </style>
     <!-- 網址直接指到一張卡（?card=）或一個單元（?unit=）時，一開始就抓那一張卡／那個單元自己的小檔（幾 KB～幾十 KB），
          內文馬上能看（src/lib/detail.ts 接手這個 Promise）。其他頁面（專題、主題、故事線、物資鏈…）不需要卡片長內文 -->
@@ -43,7 +51,7 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M2 20 Q9 12 16 18 T30 14' stroke='%232b6cb0' stroke-width='4' fill='none'/></svg>" />
   </head>
   <body>
-    <div id="root"><div class="hr-sk" aria-hidden="true"><div class="hr-sk-top"><b>歷史長河</b><i></i></div><div class="hr-sk-body"><i class="t"></i><i class="s"></i><i class="c"></i><i class="c"></i><i class="s"></i><i class="c"></i></div></div></div>
+    <div id="root"><div class="hr-sk" aria-hidden="true"><div class="hr-sk-top"><b>歷史長河</b><i></i></div><div class="hr-sk-body"><i class="hr-sk-map"></i><div class="hr-sk-side"><i class="t"></i><i class="c"></i><i class="s"></i><i></i><i class="s"></i></div><div class="hr-sk-tl"><i></i><i></i><i></i><i></i></div></div></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -70,6 +70,16 @@ learn:
 crosscheck: { date: 2026-10-25, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "首查：「新公民大多不富裕」無來源、引文出處段落與譯本標錯；已修正並複查通過；並註明 WHE 與狄奧稅率記載不同" }
 verification: 交叉確認
 lens_status: 依公開資料推論，未對照原書
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Gie%C3%9Fen%2C_MS_Papyrus_Gissensis_40_uncropped_Constitutio_Antoniniana_with_three_other_edicts.jpg/960px-Gie%C3%9Fen%2C_MS_Papyrus_Gissensis_40_uncropped_Constitutio_Antoniniana_with_three_other_edicts.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Gießen,_MS_Papyrus_Gissensis_40_uncropped_Constitutio_Antoniniana_with_three_other_edicts.jpg"
+    title: "記有卡拉卡拉敕令的紙草（P. Giss. 40）"
+    creator: "佚名"
+    year: "215"
+    holder: "吉森大學圖書館"
+    license: "Public domain"
+    caption: "這張殘破的紙草上用希臘文抄了幾道皇帝命令，最左邊的片段就是把公民權給帝國自由人的敕令。"
+    kind: "當時"
 ---
 
 ## C1 背景

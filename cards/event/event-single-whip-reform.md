@@ -61,6 +61,15 @@ learn:
 crosscheck: { date: 2026-10-25, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "《明史》卷77 引文（據卜永堅）相符；梁方仲、劉志偉、萬明觀點歸屬正確" }
 verification: 爭議
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/6/65/Zhang_Juzheng.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Zhang_Juzheng.jpg"
+    title: "張居正像"
+    creator: "佚名"
+    year: "16 世紀"
+    license: "Public domain"
+    caption: "首輔張居正穿著紅色官服的畫像。1570 年代，是他把「一條鞭法」大力推廣到全國。"
+    kind: "當時"
 ---
 
 ## C1 背景

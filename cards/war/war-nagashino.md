@@ -64,6 +64,16 @@ learn:
 crosscheck: { date: 2026-11-03, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "1) 《信長公記》「鉄炮千挺計」、別働隊 500 挺、池田本「三」字補筆、甫庵 3,000：日維、PRESIDENT（跡部蛮）、英維三方相符；NDL pid 781193「巻之中」目次含「巻之八（天正三年乙亥）」，卷次確認，影像未逐字對照。2) 兵力：通說 3 萬 8 千／1 萬 5 千、高柳 1 萬 2–3 千＋4–5 千／8 千–1 萬、德川實紀 7 萬 2 千、三河物語 10 萬餘與日維相符；「聯軍 1 萬 6–1 萬 8 千」已標明為本站加總。3) 武田死傷信長公記逾萬／多聞院日記千餘／兼見卿記數千騎、英維聯軍死 6 千僅見資訊框無出處、奧平 500 人、酒井 4 千、光秀軍法千石 5 挺、武田 1,000–1,500 挺（英維）、Andrade 註 19 引 Lamers，均核對相符。4) 德富蘇峰、名和弓雄、1903 年在所引來源找不到，已刪去；武田鐵砲數與撤退死者句改只引 s2。5) 長篠城座標依英維改為 34.9228,137.5598（原偏約 0.5 km），新增 s9；設樂原、鳶巢山維持 schematic，未另查。已修正。 2026-11-04 第 3 期依複查修改：把屬於戲劇／遊戲印象的「常見誤解」條目搬到「戲劇 vs 史實」（pop_culture），內容與來源代號不變；2026-11-07 第 3 期修改已查核：pop_culture 搬移內容與代號無誤。" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Battle_of_Nagashino.jpg/960px-Battle_of_Nagashino.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Battle_of_Nagashino.jpg"
+    title: "長篠合戰圖屏風"
+    creator: "佚名"
+    year: "18 世紀（江戶時代）"
+    holder: "德川美術館"
+    license: "Public domain"
+    caption: "畫面中可以看到兩軍對陣、馬防柵和開火的鐵砲。這是戰役一百多年後的江戶時代畫的。"
+    kind: "後世"
 ---
 
 ## A1 交戰方與聯盟結構

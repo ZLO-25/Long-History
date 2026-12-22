@@ -16,3 +16,12 @@
 | event-fall-western-rome | [Young Folks' History of Rome illus420.png](https://commons.wikimedia.org/wiki/File:Young_Folks'_History_of_Rome_illus420.png) | 取自夏洛特．楊格《青少年羅馬史》插圖（繪者不詳） | 1880 | Public domain（PD-old-100-expired） | 後世 |
 | event-fall-western-rome | [Sack of Rome by the Visigoths on 24 August 410 by JN Sylvestre 1890.jpg](https://commons.wikimedia.org/wiki/File:Sack_of_Rome_by_the_Visigoths_on_24_August_410_by_JN_Sylvestre_1890.jpg) | 約瑟夫-諾埃爾．西爾維斯特（Joseph-Noël Sylvestre） | 1890 | Public domain（PD-Art／PD-old-auto-expired／deathyear=1926） | 後世 |
 | war-korean-war | [Lopez scaling seawall.jpg](https://commons.wikimedia.org/wiki/File:Lopez_scaling_seawall.jpg) | 美國海軍陸戰隊（攝影者不詳） | 1950 | Public domain（PD-USGov-Military-Marines） | 當時 |
+| event-nixon-china | [Nixon and Zhou toast.jpg](https://commons.wikimedia.org/wiki/File:Nixon_and_Zhou_toast.jpg) | 美國白宮攝影師 | 1972-02-25 | Public domain（PD-USGov-WhiteHouse） | 當時 |
+| war-sekigahara | [Sekigaharascreen.jpg](https://commons.wikimedia.org/wiki/File:Sekigaharascreen.jpg) | 佚名（關原町歷史民俗資料館藏本） | 1854 | Public domain（PD-old） | 後世 |
+| event-enlightenment | [Salon de Madame Geoffrin.jpg](https://commons.wikimedia.org/wiki/File:Salon_de_Madame_Geoffrin.jpg) | 勒蒙尼耶（Anicet Charles Gabriel Lemonnier） | 1812 | Public domain（PD-Art-two-auto／1824） | 後世 |
+| person-tokugawa-ieyasu | [Tokugawa Ieyasu2.JPG](https://commons.wikimedia.org/wiki/File:Tokugawa_Ieyasu2.JPG) | 狩野探幽 | 江戶時代初期 | Public domain（PD-Japan） | 當時 |
+| person-toyotomi-hideyoshi | [Toyotomi hideyoshi.jpg](https://commons.wikimedia.org/wiki/File:Toyotomi_hideyoshi.jpg) | 狩野光信 | 約 1601 | Public domain（PD-Art／PD-old-100） | 當時 |
+| event-single-whip-reform | [Zhang Juzheng.jpg](https://commons.wikimedia.org/wiki/File:Zhang_Juzheng.jpg) | 佚名 | 16 世紀 | Public domain（PD-old-70-1923） | 當時 |
+| finance-2008-crisis | [Northern Rock Queue.jpg](https://commons.wikimedia.org/wiki/File:Northern_Rock_Queue.jpg) | Dominic Alves | 2007-09-14 | CC BY 2.0（cc-by-2.0） | 當時 |
+| war-nagashino | [Battle of Nagashino.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_Nagashino.jpg) | 佚名 | 18 世紀（江戶時代） | Public domain（PD-old-100） | 後世 |
+| war-osaka-sieges | [The Siege of Osaka Castle.jpg](https://commons.wikimedia.org/wiki/File:The_Siege_of_Osaka_Castle.jpg) | 佚名（黑田長政召集畫師繪製） | 17 世紀 | Public domain（PD-art-100） | 當時 |

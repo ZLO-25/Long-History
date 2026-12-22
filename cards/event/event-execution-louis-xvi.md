@@ -63,6 +63,16 @@ learn:
 lens_status: 無直接論述
 verification: 交叉確認
 crosscheck: { date: 2026-11-07, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "1) 開 s1 維基與新增 s4 法文維基〈Procès de Louis XVI〉：否決公投 424 對 287（法文維基 423 對 286，已並列）；721 人中 361 人投無條件死刑、一票過半，兩來源一致（法文維基另記連附條件的死刑票共 387 人，已補）；有罪表決無人投反對、但有棄權或附帶聲明，英文維基前後寫『近乎全票』與『全票』，誤解條已改寫說明。2) 10 點 22 分、約 8 萬武裝人員、11 月 20 日 726 份文件、12 月 26 日最後庭審、艾奇沃斯與桑松兩種遺言、瑪德蓮墓地石灰坑與 1815 年遷葬聖德尼，皆相符；擊鼓命令另有他人之說，已加註。3) 開 s2 chnm d/324：『Louis is not accused and you are not judges』『Louis must die because the nation must live』逐字相符，『There is no trial to be conducted here』對應『這裡沒有審判要進行』，出處為《議會檔案》第一系列。4) s3 WHE：九月屠殺 1,100–1,400、瓦倫逃亡讓信任 irrevocably 破滅、戰神廣場 50 死、處決後英西荷加入同盟，皆相符。5) 座標瓦倫、杜樂麗、協和廣場 <2 km。" }
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Execution_of_Louis_XVI.jpg/960px-Execution_of_Louis_XVI.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Execution_of_Louis_XVI.jpg"
+    title: "路易十六在革命廣場受刑"
+    creator: "伊西多爾．赫爾曼（Isidore Stanislas Helman），依莫內（Charles Monnet）原圖"
+    year: "1794"
+    holder: "法國國家圖書館"
+    license: "Public domain"
+    caption: "廣場上排滿軍隊，左邊立著斷頭台。1793 年 1 月 21 日處死國王，隔年就印成這幅版畫。"
+    kind: "當時"
 ---
 
 ## C1 背景

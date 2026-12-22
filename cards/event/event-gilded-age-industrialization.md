@@ -75,6 +75,16 @@ learn:
 crosscheck: { date: 2026-10-31, by: 獨立查核（claude-sonnet-5-5 另一次呼叫，未參與寫作，比對抓取的來源原文）, result: 通過, notes: "年份、人名、數字與公認史實一致。1869 年海角高地接軌、1870 年標準石油、1882 年托拉斯與排華法案、1890 年 7 月 2 日《謝爾曼法》、1892 年艾利斯島、1893 年恐慌、1901 年美國鋼鐵公司、1911 年標準石油解散皆正確。《謝爾曼法》第 1 條引文與國家檔案館全文相符，座標也合理。小問題有三項：一、「第一家資本額達 10 億美元的公司」標註 [s5]，但所附 s5 節錄未見此語，史實正確，建議改引 U.S. Steel 條目。二、貝塞麥煉鋼法在 s5 節錄中未出現，節錄只提到平爐，但史實上埃德加·湯姆森廠用貝塞麥法。三、華爾街座標標註 [s5]，改引 [s1] 較貼切。這些都屬引用對應或來源截斷問題，不是事實錯誤。 小建議已依查核修正。" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Ellis_island_1902.jpg/960px-Ellis_island_1902.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Ellis_island_1902.jpg"
+    title: "走向艾利斯島的移民"
+    creator: "佚名"
+    year: "1902"
+    holder: "美國國會圖書館"
+    license: "Public domain"
+    caption: "剛下船的移民提著行李走上木板步道，準備接受檢查。大批歐洲移民進入美國，成為工廠需要的勞動力。"
+    kind: "當時"
 ---
 
 ## C1 背景

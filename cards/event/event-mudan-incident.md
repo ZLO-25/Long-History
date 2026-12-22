@@ -71,6 +71,7 @@ images:
   holder: 靖國神社（Commons 註明的來源）
   license: Public domain（PD-old-100；2026-11-10 已核對 Commons 檔案頁）
   caption: 牡丹社事件時日軍司令西鄉從道（中坐）與恆春半島斯卡羅部落領袖的合影（Commons 說明標為卓杞篤等人）；日軍在這次出兵中與南部部落既交戰也談判。
+  kind: 當時
 ---
 
 ## C1 背景

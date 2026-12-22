@@ -48,6 +48,7 @@ images:
   holder: 神戶市立博物館
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
   caption: 描繪南蠻船入港與耶穌會士、葡萄牙商人在日本港市行走的屏風；佛洛伊斯就是這群黑衣教士中的一員。
+  kind: 當時
 importance: 1
 learn:
   histories: [日本史, 世界通史]

@@ -43,6 +43,7 @@ images:
   holder: "耶魯大學圖書館（美國）"
   license: "Public domain"
   caption: "葡萄牙人沿非洲海岸一路南探，這張約 1489 年的地圖畫出了非洲南端，反映迪亞士繞過好望角前後歐洲人對非洲的新認識。"
+  kind: 當時
 importance: 3
 learn:
   histories: [歐洲史, 世界通史]

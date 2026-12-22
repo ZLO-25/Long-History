@@ -44,6 +44,7 @@ images:
   year: 1911
   license: Public domain（PD-China／PD-anon-1923；2026-11-10 已核對 Commons 檔案頁）
   caption: 1911 年 10 月武昌起義後，革命軍在武昌成立湖北軍政府，門前掛著起義用的十八星旗；各省接著紛紛宣布獨立。
+  kind: 當時
 ---
 
 ## C1 背景

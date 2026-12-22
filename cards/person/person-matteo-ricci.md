@@ -52,6 +52,7 @@ images:
   holder: "耶穌會教堂（羅馬 Il Gesù）"
   license: "Public domain"
   caption: "利瑪竇去世（1610）後不久，由華人修士游文輝在北京畫的像，畫中他穿著中國儒生的衣服。畫完後被帶回羅馬。"
+  kind: 當時
 importance: 3
 learn:
   histories: [中國史, 歐洲史]

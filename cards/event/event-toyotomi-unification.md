@@ -42,6 +42,7 @@ images:
   holder: 高台寺（京都）
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
   caption: 秀吉死後不久所繪、由正室寧寧（北政所）創建的高台寺所藏的肖像，是最常被引用的秀吉像之一。
+  kind: 當時
 importance: 2
 learn:
   histories: [日本史]

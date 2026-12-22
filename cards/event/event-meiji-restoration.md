@@ -66,6 +66,7 @@ images:
   year: 1872
   license: Public domain（PD-old-auto-expired／PD-Japan-oldphoto；2026-11-10 已核對 Commons 檔案頁）
   caption: 1872 年在倫敦拍的照片，左起木戶孝允、山口尚芳、岩倉具視、伊藤博文、大久保利通；明治政府派他們考察歐美近兩年，回國後推動改革。
+  kind: 當時
 ---
 
 ## C1 背景

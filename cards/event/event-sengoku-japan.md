@@ -44,6 +44,7 @@ images:
   holder: 米澤市上杉博物館（國寶）
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
   caption: 戰國中期的京都：應仁之亂近百年後的市街、祭禮與武家宅邸；1574 年織田信長把這對屏風送給上杉謙信。
+  kind: 當時
 importance: 3
 learn:
   histories: [日本史]

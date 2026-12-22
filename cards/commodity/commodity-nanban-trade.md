@@ -52,6 +52,7 @@ images:
   holder: 里斯本國立古代美術館（葡萄牙）
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
   caption: 狩野內膳畫的南蠻船（葡萄牙克拉克帆船）與黑人水手、葡萄牙商人；南蠻屏風通常一邊畫船入港、一邊畫南蠻人在港町遊行。
+  kind: 當時
 importance: 3
 learn:
   histories: [日本史, 錢的歷史, 世界通史]

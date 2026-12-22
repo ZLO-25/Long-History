@@ -46,6 +46,7 @@ images:
   holder: 荷蘭國立民族學博物館（萊頓）
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
   caption: 長崎畫家川原慶賀所繪的出島與長崎港：扇形的人工島上是荷蘭商館，港內停著荷蘭船。
+  kind: 當時
 importance: 3
 learn:
   histories: [日本史]

@@ -48,6 +48,7 @@ images:
   holder: 陸軍博物館（韓國，寶物第 391 號）
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
   caption: 描繪 1592 年日軍登陸釜山、守將鄭撥戰死的場面；作於戰後一百多年，是朝鮮王朝紀念殉節者的官方繪畫。
+  kind: 後世
 importance: 3
 learn:
   histories: [朝鮮半島史, 日本史, 中國史]

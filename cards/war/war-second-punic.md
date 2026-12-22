@@ -87,6 +87,7 @@ images:
   holder: "泰特不列顛美術館（倫敦）"
   license: "Public domain（PD-art）"
   caption: "英國畫家透納在 1812 年畫的暴風雪中的山地行軍，是後人想像的畫面，山口位置不是考證結果。"
+  kind: 後世
 ---
 
 ## A1 交戰方與聯盟結構

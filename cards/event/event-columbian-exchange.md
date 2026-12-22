@@ -46,6 +46,7 @@ images:
   holder: "佛羅倫斯勞倫齊亞納圖書館（義大利）"
   license: "Public domain"
   caption: "16 世紀阿茲特克畫師畫的天花病人和照顧他們的醫者。天花隨歐洲人傳進美洲，奪走大量原住民的性命，是「哥倫布大交換」最沉重的一面。"
+  kind: 當時
 importance: 3
 learn:
   histories: [世界通史, 美洲史, 中國史, 臺灣史, 歐洲史]

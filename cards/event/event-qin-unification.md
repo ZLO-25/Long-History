@@ -80,6 +80,7 @@ images:
   year: 18 世紀
   license: Public domain（PD-Art；2026-11-10 已核對 Commons 檔案頁）
   caption: 出自清代《歷代帝王像》畫冊，是秦始皇死後近兩千年才畫的想像圖；秦朝沒有留下秦始皇的畫像。
+  kind: 後世
 ---
 
 ## C1 背景

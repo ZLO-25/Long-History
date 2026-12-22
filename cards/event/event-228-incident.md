@@ -75,6 +75,7 @@ images:
   year: 1947-02-28
   license: Public domain（PD-Taiwan；2026-11-10 已核對 Commons 檔案頁）
   caption: 一般說是二二八事件當天臺北街頭的群眾（這張照片的拍攝者與最早刊登處不明）；前一晚查緝私菸引發衝突，隔天群眾請願、衛兵開槍，衝突擴大到全島。
+  kind: 當時
 ---
 
 ## C1 背景

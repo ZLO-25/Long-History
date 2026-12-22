@@ -83,6 +83,7 @@ images:
   year: 1949-05-20
   license: Public domain（PD-ROC-exempt；2026-11-10 已核對 Commons 檔案頁）
   caption: 1949 年 5 月 19 日宣布、20 日起實施的戒嚴令；之後 38 年臺灣都在戒嚴之下，直到 1987 年 7 月 15 日才解除。
+  kind: 當時
 ---
 
 ## C1 背景

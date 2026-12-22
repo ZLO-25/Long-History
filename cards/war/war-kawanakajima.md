@@ -46,6 +46,7 @@ images:
   holder: 大英博物館（2008,3037.18413）
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
   caption: 江戶後期浮世繪師歌川國芳畫的第四次川中島合戰。兩家都已滅亡，幕府不忌諱，所以江戶時代這類合戰圖大量流行，今天對「川中島」的印象多半來自它們，而不是當時的文書。
+  kind: 後世
 importance: 2
 learn:
   histories: [日本史]

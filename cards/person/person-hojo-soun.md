@@ -45,6 +45,7 @@ images:
   holder: 早雲寺（神奈川縣箱根町，重要文化財）
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
   caption: 氏綱 1521 年在箱根創建早雲寺作為父親的菩提寺，這幅畫像就藏在那裡。畫中人是出家後的「早雲庵宗瑞」；他生前從沒自稱過「北條」。
+  kind: 當時
 importance: 2
 learn:
   histories: [日本史]

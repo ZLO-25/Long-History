@@ -43,6 +43,7 @@ images:
   holder: "埃斯滕塞大學圖書館（義大利摩德納）"
   license: "Public domain"
   caption: "1502 年的葡萄牙世界地圖，圖上畫著《托德西利亞斯條約》的分界線（把大西洋以西劃給西班牙、以東劃給葡萄牙）。"
+  kind: 當時
 importance: 3
 learn:
   histories: [歐洲史, 美洲史]

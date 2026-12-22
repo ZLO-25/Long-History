@@ -41,6 +41,7 @@ images:
   holder: 大英圖書館（Cotton MS Augustus II.106）
   license: Public domain（PD-art／PD-old-100-1923；2026-11-10 已核對 Commons 檔案頁）
   caption: 現存四份 1215 年原件之一，用拉丁文寫在羊皮紙上；貴族逼約翰王蓋印承認：國王也要守法，不能隨意徵稅、抓人。
+  kind: 當時
 ---
 
 ## C1 背景

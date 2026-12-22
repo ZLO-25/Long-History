@@ -46,6 +46,7 @@ images:
   holder: 北九州市立自然史・歷史博物館
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
   caption: 江戶後期畫家齋藤秋圃所繪的原城攻防；亂事過後約兩百年才畫，是後人想像的戰場，不是當時的紀錄。
+  kind: 後世
 importance: 3
 learn:
   histories: [日本史, 世界通史]

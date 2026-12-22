@@ -80,6 +80,7 @@ images:
   holder: 大英圖書館
   license: Public domain（PD-old-100-1923；2026-11-10 已核對 Commons 檔案頁）
   caption: 廢奴人士印的奴隸船「布魯克斯號」裝載圖，畫出被奴役的非洲人像貨物一樣排滿船艙；這張圖是廢奴運動最有力的宣傳。
+  kind: 當時
 ---
 
 ## C1 背景

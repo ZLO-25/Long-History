@@ -71,6 +71,7 @@ images:
   holder: "梵蒂岡博物館（Chiaramonti 館新翼）"
   license: "CC BY-SA 2.5（照片；另有 GFDL）；雕像為公有領域"
   caption: "1863 年在羅馬北郊普里馬波爾塔（Prima Porta）的利維亞別墅出土的大理石立像，是最常用來代表奧古斯都的像：軍裝、向前伸出的右手，胸甲上刻滿浮雕。"
+  kind: 當時
 ---
 
 ## P1 出身與時代

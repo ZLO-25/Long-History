@@ -76,6 +76,7 @@ images:
   year: "19 世紀"
   license: "Public domain（PD-old-100）"
   caption: "19 世紀法國雕塑家想像的格拉古兄弟半身像，不是當時的肖像；兩人的手一起按在一卷文件上。"
+  kind: 後世
 ---
 
 ## C1 背景

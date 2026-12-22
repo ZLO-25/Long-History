@@ -78,6 +78,7 @@ images:
   holder: 馬爾梅松城堡
   license: Public domain（PD-Art／PD-old-100-expired；2026-11-10 已核對 Commons 檔案頁）
   caption: 1800 年拿破崙越過大聖伯納山口進軍義大利；他其實是騎騾子過山，這幅畫是他要求畫家畫成騎著揚蹄駿馬的宣傳畫。
+  kind: 當時
 ---
 
 ## P1 出身與時代

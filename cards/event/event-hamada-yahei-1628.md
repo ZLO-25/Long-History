@@ -42,6 +42,7 @@ images:
   year: "17 世紀"
   license: "Public domain"
   caption: "17 世紀日本書籍的插圖，畫濱田彌兵衛一行在大員（臺灣）抓住荷蘭長官諾伊茲的場面。畫是事後的日本繪者所畫，不是現場寫生。"
+  kind: 後世
 importance: 2
 learn:
   histories: [臺灣史, 日本史, 歐洲史]

@@ -81,6 +81,7 @@ images:
   holder: 科堡城堡（Veste Coburg）
   license: Public domain（PD-Art／PD-old-100-expired；2026-11-10 已核對 Commons 檔案頁）
   caption: 路德的朋友克拉納赫畫的路德像；克拉納赫的工作室大量複製路德像，讓路德的臉和印刷小冊子一起傳遍德意志。
+  kind: 當時
 ---
 
 ## C1 背景

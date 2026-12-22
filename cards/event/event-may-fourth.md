@@ -67,6 +67,7 @@ images:
   year: 1919-05-04
   license: Public domain（PD-China；2026-11-10 已核對 Commons 檔案頁）
   caption: 北京十幾所學校約三千名學生在天安門前集會，反對巴黎和會把德國在山東的權益交給日本；這天後來成為五四運動的代名詞。
+  kind: 當時
 ---
 
 ## C1 背景

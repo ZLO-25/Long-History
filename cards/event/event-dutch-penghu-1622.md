@@ -52,6 +52,7 @@ images:
   holder: "荷蘭國家檔案館（Nationaal Archief）"
   license: "Public domain"
   caption: "荷蘭人自己畫的澎湖群島和臺灣西海岸圖，約 1624–1625 年。荷蘭人 1622 年佔領澎湖，後來退到臺灣大員。"
+  kind: 當時
 importance: 2
 learn:
   histories: [臺灣史, 中國史, 歐洲史]

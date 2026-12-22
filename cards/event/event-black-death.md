@@ -82,6 +82,7 @@ images:
   holder: 比利時皇家圖書館
   license: Public domain（PD-art／PD-old-100；2026-11-10 已核對 Commons 檔案頁）
   caption: 1349 年黑死病流行時，圖爾奈（今比利時）居民抬著棺材埋葬死者；這是黑死病同時代最有名的插圖之一。
+  kind: 當時
 ---
 
 ## C1 背景

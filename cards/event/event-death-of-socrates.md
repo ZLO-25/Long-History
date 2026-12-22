@@ -77,6 +77,7 @@ images:
   holder: 大都會藝術博物館（美國紐約）
   license: Public domain（PD-art）
   caption: 法國畫家在蘇格拉底死後約 2200 年畫的作品，描繪他伸手去拿毒藥杯、仍在講道理的樣子；細節是畫家想像的，不是目擊紀錄。
+  kind: 後世
 ---
 
 ## C1 背景

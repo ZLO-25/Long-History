@@ -67,6 +67,7 @@ images:
   year: 1949-10-01
   license: Public domain（PD-China；2026-11-10 已核對 Commons 檔案頁）
   caption: 1949 年 10 月 1 日毛澤東在北京天安門城樓宣布中華人民共和國成立；同年 12 月中華民國政府遷到臺北。
+  kind: 當時
 ---
 
 ## C1 背景

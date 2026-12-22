@@ -72,6 +72,7 @@ images:
   holder: "龐貝考古遺址（義大利）"
   license: "CC BY-SA 4.0"
   caption: "龐貝城的廣場遺址，遠處就是毀掉這座城市的維蘇威火山。"
+  kind: 今貌
 ---
 
 ## C1 背景

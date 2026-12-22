@@ -48,6 +48,7 @@ images:
   year: "1699 年（書成年代）"
   license: "Public domain"
   caption: "清初《臺灣外記》書中的鄭芝龍像，書在他死後約 40 年寫成，所以是後世想像的畫像，不是寫實肖像。"
+  kind: 後世
 importance: 3
 learn:
   histories: [臺灣史, 中國史, 日本史]

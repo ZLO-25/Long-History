@@ -45,6 +45,7 @@ images:
   holder: "水手博物館（美國維吉尼亞州）"
   license: "Public domain"
   caption: "後人畫的麥哲倫像，作者不詳，約畫於 16 世紀中到 17 世紀初，距他 1521 年去世已幾十年以上，不是寫實的本人畫像。"
+  kind: 後世
 importance: 2
 learn:
   histories: [歐洲史, 東南亞史]

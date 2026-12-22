@@ -42,6 +42,7 @@ images:
   holder: 里斯本國立古代美術館（葡萄牙）
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
   caption: 日本畫家筆下的葡萄牙大帆船（黑船）與南蠻商人：16 世紀末日本人看葡萄牙帝國的樣子。
+  kind: 當時
 importance: 3
 learn:
   histories: [歐洲史, 世界通史]

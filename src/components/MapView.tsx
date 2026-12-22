@@ -334,7 +334,7 @@ export function MapView({ index, cards, year, highlight, onPlace, onRoute, compa
         const mk = L.marker([first.lat, first.lng], { icon: L.divIcon({ className: 'place-cluster', html: `<span>${n}</span>`, iconSize: [30, 30] }), keyboard: true });
         if (touch) {
           // 手機：第一次點先列出這一處的卡（可直接開），再點一次泡泡（或按「放大地圖」）才放大
-          const popup = L.popup({ maxHeight: 220, minWidth: 220, className: 'cluster-pop' });
+          const popup = L.popup({ maxHeight: 180, minWidth: 220, className: 'cluster-pop', autoPanPaddingTopLeft: [8, 62], autoPanPaddingBottomRight: [8, 8] });
           mk.on('click', () => {
             if (popup.isOpen()) return zoomIn();
             const box = document.createElement('div');
@@ -350,8 +350,8 @@ export function MapView({ index, cards, year, highlight, onPlace, onRoute, compa
         mk.getElement()?.setAttribute('aria-label', `${q.items[0].name}一帶：${n} 張卡`);
       }
     }
-    // 鍵盤：地圖上幾百個圓點不放進 Tab 順序（同一批卡在清單、專題頁都能用鍵盤開）
-    g.eachLayer((l) => (l as L.Path).getElement?.()?.setAttribute('tabindex', '-1'));
+    // 鍵盤：只有目前年代的大點和數字泡泡放進 Tab 順序（上面標了 role=button 的）；其他淡點不放
+    g.eachLayer((l) => { const e = (l as L.Path).getElement?.(); if (e && e.getAttribute('role') !== 'button') e.setAttribute('tabindex', '-1'); });
   }, [places, year, bgCards, dimKeys, zoom]);
 
   // 學習模式：換一條史時，先框住這條史的範圍

@@ -59,7 +59,7 @@ const fs = require('fs');
   const c = byId.get(commodity.id), loc = c.place.locations[0];
   const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
   await p.route(/openfreemap/, (r) => r.abort());
-  for (const [qs, sel, name] of [[`tag=${encodeURIComponent(c.structure_tags[0])}`, '.lcontent .match', '結構對照'], [`place=${encodeURIComponent(loc.key)}`, '.lcontent .result', '地點'], [`route=${ix.routes[0].id}`, '.lcontent h2', '路線']]) {
+  for (const [qs, sel, name] of [[`tag=${encodeURIComponent(c.structure_tags[0])}`, '.lcontent .match', '找相似的歷史'], [`place=${encodeURIComponent(loc.key)}`, '.lcontent .result', '地點'], [`route=${ix.routes[0].id}`, '.lcontent h2', '路線']]) {
     await p.goto(`${base}?mode=research&${qs}`, { waitUntil: 'networkidle' }); await p.waitForTimeout(900);
     ok(!!(await p.$(sel)), `?mode=research&${qs.split('=')[0]}= 打開${name}`);
   }

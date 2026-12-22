@@ -43,7 +43,7 @@ export function initialView(q: URLSearchParams): View {
   if (g('topic')) return { kind: 'topic', name: g('topic')! };
   if (g('story')) return { kind: 'story', id: g('story')! };
   if (g('dive')) return { kind: 'dive', id: g('dive')! };
-  if (g('today')) return { kind: 'today', id: g('today')! };
+  if (g('today') && g('today') !== '1') return { kind: 'today', id: g('today')! }; // ?today=1 是「首頁並打開今日對照層」
   if (g('econ')) return { kind: 'econ', series: g('econ')!, point: Number(g('point')) || 0 };
   const v = g('view');
   if (v === 'stories' || v === 'dives' || v === 'topics' || v === 'histories' || v === 'lessons' || v === 'curriculum' || v === 'mymap' || v === 'record' || v === 'me' || v === 'about') return { kind: v };

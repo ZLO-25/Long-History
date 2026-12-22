@@ -504,6 +504,7 @@ export function Shell({ index }: { index: Index }) {
   );
 
   const tlToggle = (open: boolean, onToggle: () => void) => <button className="tl-toggle" onClick={onToggle} aria-expanded={open}>{open ? '▾ 收起時間軸' : '▸ 展開時間軸'}</button>;
+  // 首頁和內容頁的 <DockLayout> 在同一個位置、地圖與時間軸用同一個 key：切換畫面時地圖不重建
   if (layout === 'home') {
     const tlInC = homeDock.order[2] === 'tl' && !homeDock.float.tl && !homeDock.wins.tl;
     const panels: Record<HPanel, PanelDef> = {
@@ -514,7 +515,7 @@ export function Shell({ index }: { index: Index }) {
     return (
       <div className={`learn desktop ${homeTlOpen ? '' : 'tl-closed'}`} style={style}>
         {header}
-        <DockLayout key="home" dock={homeDock} mainClass="ld-main" panels={panels}
+        <DockLayout dock={homeDock} mainClass="ld-main" panels={panels}
           colA={() => 'minmax(0, 1fr)'} colB={(px) => colSize(px, '360px', 300, 60)} colSized="b" colMin={300} colMaxPct={60}
           rowCDefault={(id) => (id === 'tl' ? '34%' : '38%')} cCollapsed={(id) => id === 'tl' && !homeTlOpen}
           popRoot={{ className: 'learn desktop popout', style }} />
@@ -530,7 +531,7 @@ export function Shell({ index }: { index: Index }) {
   return (
     <div className={`learn desktop ${tlOpen ? '' : 'tl-closed'}`} style={style}>
       {header}
-      <DockLayout key="split" dock={dock} mainClass="ld-main" panels={panels}
+      <DockLayout dock={dock} mainClass="ld-main" panels={panels}
         colA={(px) => colSize(px, 'minmax(0, min(660px, 55%))', 320, 75)} colB={() => 'minmax(0, 1fr)'} colSized="a" colMin={320} colMaxPct={75}
         rowCDefault={(id) => (id === 'tl' ? 'auto' : '38%')} cCollapsed={(id) => id === 'tl' && !tlOpen}
         popRoot={{ className: 'learn desktop popout', style }} />

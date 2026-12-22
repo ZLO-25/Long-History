@@ -66,6 +66,7 @@ export function MapView({ index, cards, year, highlight, onPlace, onRoute, compa
   const map = useRef<L.Map>();
   const topicZoom = useRef<() => void>(() => {});
   const yearRef = useRef(year); yearRef.current = year;
+  const memoRef = useRef(memo); memoRef.current = memo;
   const layers = useRef<{ borders: L.LayerGroup; routes: L.LayerGroup; itinere: L.LayerGroup; awmc: L.LayerGroup; places: L.LayerGroup; hl: L.LayerGroup; topic: L.LayerGroup; chain: L.LayerGroup; mover: L.LayerGroup; today: L.LayerGroup; power: L.LayerGroup; trail: L.LayerGroup; peoples: L.LayerGroup; plangs: L.LayerGroup; ptribes: L.LayerGroup; pmig: L.LayerGroup }>();
   const canvasR = useRef<{ borders: L.Canvas; roads: L.Canvas; peoples: L.Canvas; plangs: L.Canvas }>();
   const cb = useRef({ onPlace, onRoute, onToday, onCard, onPeople: peoples?.onPick });
@@ -102,7 +103,7 @@ export function MapView({ index, cards, year, highlight, onPlace, onRoute, compa
   };
   useEffect(() => {
     const m = L.map(el.current!, { zoomControl: true, worldCopyJump: true, preferCanvas: false, zoomSnap: 0.5 }).setView(memo?.current?.center ?? (compact ? [38, 18] : [39, 20]), memo?.current?.zoom ?? 4);
-    if (memo) m.on('moveend', () => { const c = m.getCenter(); if (m.getSize().x > 60) memo.current = { center: [c.lat, c.lng], zoom: m.getZoom() }; });
+    m.on('moveend', () => { const r = memoRef.current; if (!r || m.getSize().x <= 60) return; const c = m.getCenter(); r.current = { center: [c.lat, c.lng], zoom: m.getZoom() }; });
     m.setMaxZoom(12);
     // 底圖不帶文字，地名由 labelLayer 畫成繁中＋英文（見 lib/basemap.ts、lib/labelLayer.ts）
     m.attributionControl.setPrefix(false).addAttribution('疆域 historical-basemaps｜古道 AWMC／Barrington Atlas｜古地名 Pleiades');
@@ -124,8 +125,17 @@ export function MapView({ index, cards, year, highlight, onPlace, onRoute, compa
     // 區塊被拖曳改大小時，馬上讓 Leaflet 重新量容器，地圖才不會留白或偏掉
     const ro = new ResizeObserver(() => { m.invalidateSize({ animate: false }); const s = m.getSize(); if (pendingFly.current && s.x >= 60 && s.y >= 60) { const f = pendingFly.current; pendingFly.current = null; f(); } });
     ro.observe(el.current!);
-    return () => { ro.disconnect(); m.off('zoomend', topicZoom.current); m.remove(); };
+    // 縮放動畫還沒結束就拆掉地圖時，Leaflet 的收尾計時器會讀已經不存在的圖層：先把旗標關掉
+    return () => { ro.disconnect(); m.off('zoomend', topicZoom.current); (m as unknown as { _animatingZoom: boolean })._animatingZoom = false; m.remove(); };
   }, []);
+
+  // 首頁和內容頁共用同一張地圖：回到首頁時，移回離開前的位置
+  const wasHome = useRef(!!memo);
+  useEffect(() => {
+    const m = map.current, back = memo?.current;
+    if (memo && !wasHome.current && m && back) { m.stop(); m.invalidateSize({ animate: false }); m.setView(back.center, back.zoom, { animate: false }); }
+    wasHome.current = !!memo;
+  }, [!!memo]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // 疆域：選「不晚於目前年代」的最近快照
   const snap = useMemo(() => {

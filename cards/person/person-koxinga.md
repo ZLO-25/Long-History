@@ -42,6 +42,7 @@ images:
   holder: "國立臺灣博物館"
   license: "Public domain"
   caption: "傳說是鄭成功在世時、在台南請人畫的像，是最常被引用的鄭成功畫像（現藏國立臺灣博物館）。是否為寫實肖像，歷史學者仍有討論。"
+  kind: 當時
 importance: 3
 learn:
   histories: [臺灣史, 中國史, 日本史]

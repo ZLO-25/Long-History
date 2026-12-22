@@ -41,6 +41,7 @@ images:
   year: "16 世紀"
   license: "Public domain"
   caption: "16 世紀畫家畫的拉斯・卡薩斯修士。他親眼看到西班牙人虐待美洲原住民，一生為原住民的權利發聲。"
+  kind: 當時
 importance: 3
 learn:
   histories: [美洲史, 歐洲史, 世界通史]

@@ -45,6 +45,7 @@ images:
   holder: "加拿大歷史博物館（藏品編號 CMC 989.56.1）"
   license: "CC BY-SA 4.0（照片）；器物為公有領域"
   caption: "水手用星盤量太陽或星星的高度，來估算船在哪個緯度。這具是 1603 年法國造的真品，1867 年在加拿大被人從地裡挖出。"
+  kind: 當時
 importance: 2
 learn:
   histories: [歐洲史, 科技史]

@@ -44,3 +44,5 @@
 | event-haitian-revolution | [Toussaint L'Ouverture.jpg](https://commons.wikimedia.org/wiki/File:Toussaint_L'Ouverture.jpg) | 佚名（巴黎 Jean 出版） | 約 1800 | Public domain（PD-Art／PD-old-100-expired） | 當時 |
 | event-macedon-rise | [Philip II of Macedon CdM.jpg](https://commons.wikimedia.org/wiki/File:Philip_II_of_Macedon_CdM.jpg) | 佚名 | 西元 3 世紀 | Public domain（PD-100／PD-US／PD-self） | 後世 |
 | event-khmer-empire | [Bayon Angkor Relief1.jpg](https://commons.wikimedia.org/wiki/File:Bayon_Angkor_Relief1.jpg) | Manfred Werner（Tsui） | 12 世紀末至 13 世紀初（2001 年攝） | CC BY-SA 3.0（GFDL／migration=relicense） | 當時 |
+| commodity-egypt-grain | [Isis Giminiana fresco.jpg](https://commons.wikimedia.org/wiki/File:Isis_Giminiana_fresco.jpg) | 佚名 | 西元 2–3 世紀 | Public domain（PD-Art／PD-old-100） | 當時 |
+| commodity-iwami-silver | [Iwami Ginzan Silver Mine, Ryugenji Mabu Mine Shaft 001.JPG](https://commons.wikimedia.org/wiki/File:Iwami_Ginzan_Silver_Mine,_Ryugenji_Mabu_Mine_Shaft_001.JPG) | Yama 1009 | 2007 年攝 | CC BY-SA 3.0（self／GFDL／Cc-by-sa-3.0-migrated／Cc-by-sa-2.5,2.0,1.0） | 今貌 |

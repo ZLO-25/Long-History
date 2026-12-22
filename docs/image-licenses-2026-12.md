@@ -36,3 +36,9 @@
 | event-us-constitution | [Scene at the Signing of the Constitution of the United States.jpg](https://commons.wikimedia.org/wiki/File:Scene_at_the_Signing_of_the_Constitution_of_the_United_States.jpg) | 霍華德．克里斯蒂（Howard Chandler Christy） | 1940 | Public domain（PD-USGov-Congress-AOC） | 後世 |
 | event-westward-expansion | [American Progress (John Gast painting).jpg](https://commons.wikimedia.org/wiki/File:American_Progress_%28John_Gast_painting%29.jpg) | 約翰．加斯特（John Gast） | 1872 | Public domain（PD-old-auto-expired／1896） | 當時 |
 | event-gilded-age-industrialization | [Ellis island 1902.jpg](https://commons.wikimedia.org/wiki/File:Ellis_island_1902.jpg) | 佚名 | 1902 | Public domain（PD-US） | 當時 |
+| finance-bank-of-england | [Bank of England Charter sealing 1694.jpg](https://commons.wikimedia.org/wiki/File:Bank_of_England_Charter_sealing_1694.jpg) | 珍．林賽夫人（Lady Jane Lindsay） | 1905 | Public domain（PD-Art／PD-old-70-1923） | 後世 |
+| finance-great-depression | [Crowd outside nyse.jpg](https://commons.wikimedia.org/wiki/File:Crowd_outside_nyse.jpg) | 美國政府（攝影者不詳） | 1929-10-29 | Public domain（PD-USGov） | 當時 |
+| person-oda-nobunaga | [Oda-Nobunaga.jpg](https://commons.wikimedia.org/wiki/File:Oda-Nobunaga.jpg) | 狩野宗秀 | 1583 | Public domain（PD-Art／PD-old-100／PD-Japan） | 當時 |
+| tech-nuclear-arms-race | [Nagasakibomb.jpg](https://commons.wikimedia.org/wiki/File:Nagasakibomb.jpg) | Charles Levy | 1945-08-09 | Public domain（PD-scan／PD-USGov-DOE） | 當時 |
+| tech-nuclear-arms-race | [Reagan and Gorbachev signing.jpg](https://commons.wikimedia.org/wiki/File:Reagan_and_Gorbachev_signing.jpg) | 美國白宮攝影室 | 1987-12-08 | Public domain（PD-USGov-POTUS） | 當時 |
+| event-haitian-revolution | [Toussaint L'Ouverture.jpg](https://commons.wikimedia.org/wiki/File:Toussaint_L'Ouverture.jpg) | 佚名（巴黎 Jean 出版） | 約 1800 | Public domain（PD-Art／PD-old-100-expired） | 當時 |

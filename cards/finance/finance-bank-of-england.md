@@ -38,6 +38,15 @@ sources:
   - { id: s8, title: "Piaohao — Wikipedia", url: "https://en.wikipedia.org/wiki/Piaohao", accessed: 2026-10-25 }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Bank_of_England_Charter_sealing_1694.jpg/960px-Bank_of_England_Charter_sealing_1694.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Bank_of_England_Charter_sealing_1694.jpg"
+    title: "英格蘭銀行特許狀用印"
+    creator: "珍．林賽夫人（Lady Jane Lindsay）"
+    year: "1905"
+    license: "Public domain"
+    caption: "戴著假髮的官員圍在桌邊，在特許狀上用印，1694 年英格蘭銀行就此成立。這是兩百多年後畫的想像場面。"
+    kind: "後世"
 ---
 
 ## F1 是什麼、解決什麼問題

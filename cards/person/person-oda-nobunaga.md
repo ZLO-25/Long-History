@@ -74,6 +74,15 @@ learn:
 verification: 交叉確認
 lens_status: 無直接論述
 crosscheck: { date: 2026-11-03, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "1) 《信長公記》引文字句與日文維基所引一致，但未能對照 NDL 原典（s9 為卷之上，不含本能寺條），src 改為 s4 並註明為傳聞。2) 比叡山死者數：信長公記數千、言繼卿記 3–4 千、佛洛伊斯約 1,500、兼康保明考古質疑皆與來源相符；WHE 25,000 確為原文，但無根據，已加註只能視為二手數字。3) 桶狹間今川兵力 1 萬～4 萬 5 千、長篠聯軍 3 萬 8 千、長島「數萬」、樂市 1549 石寺／1567 加納／1577 安土、勝幡城說、佛洛伊斯征明說、三段擊出自參謀本部皆核對相符。4) 秀吉從 1554 年起仕為日文維基概略說，已在 relations 註明；義昭「先背叛」改為「1573 年主動決裂」。5) 座標抽查（岐阜城、延曆寺、本能寺、安土城）誤差 <1 km。已修正。 2026-11-04 第 3 期依複查修改：把屬於戲劇／遊戲印象的「常見誤解」條目搬到「戲劇 vs 史實」（pop_culture），內容與來源代號不變；2026-11-07 第 3 期修改已查核：pop_culture 搬移內容與代號無誤。" }
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Oda-Nobunaga.jpg/960px-Oda-Nobunaga.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Oda-Nobunaga.jpg"
+    title: "織田信長像"
+    creator: "狩野宗秀"
+    year: "1583"
+    license: "Public domain"
+    caption: "信長死後隔年畫的肖像，穿著正式服裝端坐。這是最常被用來認識信長長相的一幅畫。"
+    kind: "當時"
 ---
 
 ## P1 出身與時代

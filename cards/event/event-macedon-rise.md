@@ -56,6 +56,15 @@ crosscheck:
   notes: 已打開維基、大英百科、狄奧多羅斯 16.91–95 核對。狄奧多羅斯第 16 卷沒寫亞歷山大渡海，後果的來源改為亞歷山大東征卡 s1；刪去來源未寫的「二十歲」；刺殺主使一句改成貼近維基的「有現代史家認為都不可信」。座標為示意。
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/8/88/Philip_II_of_Macedon_CdM.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Philip_II_of_Macedon_CdM.jpg"
+    title: "刻有腓力二世頭像的金質紀念章"
+    creator: "佚名"
+    year: "西元 3 世紀"
+    license: "Public domain"
+    caption: "紀念章上是馬其頓國王腓力二世的側面像。它是他死後五百多年的羅馬時代才鑄造的。"
+    kind: "後世"
 ---
 
 ## C1 背景

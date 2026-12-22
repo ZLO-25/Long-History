@@ -42,3 +42,5 @@
 | tech-nuclear-arms-race | [Nagasakibomb.jpg](https://commons.wikimedia.org/wiki/File:Nagasakibomb.jpg) | Charles Levy | 1945-08-09 | Public domain（PD-scan／PD-USGov-DOE） | 當時 |
 | tech-nuclear-arms-race | [Reagan and Gorbachev signing.jpg](https://commons.wikimedia.org/wiki/File:Reagan_and_Gorbachev_signing.jpg) | 美國白宮攝影室 | 1987-12-08 | Public domain（PD-USGov-POTUS） | 當時 |
 | event-haitian-revolution | [Toussaint L'Ouverture.jpg](https://commons.wikimedia.org/wiki/File:Toussaint_L'Ouverture.jpg) | 佚名（巴黎 Jean 出版） | 約 1800 | Public domain（PD-Art／PD-old-100-expired） | 當時 |
+| event-macedon-rise | [Philip II of Macedon CdM.jpg](https://commons.wikimedia.org/wiki/File:Philip_II_of_Macedon_CdM.jpg) | 佚名 | 西元 3 世紀 | Public domain（PD-100／PD-US／PD-self） | 後世 |
+| event-khmer-empire | [Bayon Angkor Relief1.jpg](https://commons.wikimedia.org/wiki/File:Bayon_Angkor_Relief1.jpg) | Manfred Werner（Tsui） | 12 世紀末至 13 世紀初（2001 年攝） | CC BY-SA 3.0（GFDL／migration=relicense） | 當時 |

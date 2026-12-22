@@ -55,6 +55,16 @@ learn:
 crosscheck: { date: 2026-11-10, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "開啟並核對：s1 Khmer Empire、s2 Jayavarman II、s3 Chenla、s4 Angkor Wat（Wikipedia，WebFetch）；s5《宋史》卷489、s6《真臘風土記》（GitHub raw，引文以 python in 逐字比對，相符）。修正：刪去來源沒寫的「洞里薩湖北岸」，改為在吳哥建都耶輸陀羅補羅；1431 年遷都補上「暹羅壓力、吳哥守不住」；爪哇之爭補上學者原名並把維克里改為「占人」、賈克改為「馬來半島北部」；水利說法改為來源原意並補人口；東南亞觀點改寫（來源沒說和蒲甘打過交道，改引宋史「西接蒲甘」）；1177 年條改為洗劫、殺王、收復都城（來源未說重建都城）；C7 刪去「許多印度教神廟改成佛寺」（s1 未支持），改為 s4 支持的吳哥窟 13 世紀末起成為上座部寺院。未能開啟：無。" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/5/5b/Bayon_Angkor_Relief1.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Bayon_Angkor_Relief1.jpg"
+    title: "巴戎寺浮雕：出征的高棉軍隊"
+    creator: "Manfred Werner（Tsui）"
+    year: "12 世紀末至 13 世紀初（2001 年攝）"
+    holder: "吳哥巴戎寺（柬埔寨）"
+    license: "CC BY-SA 3.0"
+    caption: "石壁上刻著騎戰象的將領和持矛前進的士兵。宋朝史書說真臘有很多戰象，浮雕讓人看到高棉軍隊出征的樣子。"
+    kind: "當時"
 ---
 
 ## C1 背景

@@ -55,6 +55,15 @@ learn:
 verification: 交叉確認
 lens_status: 無直接論述
 crosscheck: { date: 2026-11-07, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "舊卡升級查核。1) 打開 Chinese Notes《後漢書》卷七十一詞彙頁，確認「衆徒數十萬」「遂置三十六方」「蒼天已死」「歲在甲子」為該卷原文例句；「黃天當立」「天下大吉」不在例句中，全句改依中文維基〈黃巾之亂〉（新增 s6）與英文維基，from 註明轉引。2) 「大方萬餘人，小方六七千」：Chinese Notes 例句沒有這句，中文維基正文作「大方一萬多人，小方六七千人」，本卡改附 s6，未對照原典。3) 起事月份：原寫 184 年三月，中文維基說原訂三月、提前到二月（西曆 3 月 4 日），已改；張角死期改為「十月廣宗之戰前」。4) 殘部到 205 年（中文維基資訊框零星衝突 185–205）相符；加上中文維基約 30 萬的估計與英文維基 36 萬並列。5) 桃園結義、鄒靖、安喜尉依中文維基〈三國演義與史書記載的差異〉核對相符。6) 座標平鄉縣（鉅鹿郡治一帶）合理。" }
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/d/df/Three_Brothers_during_the_Yellow_Turban_Rebellion.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Three_Brothers_during_the_Yellow_Turban_Rebellion.jpg"
+    title: "清代插圖：劉備等人攻打黃巾軍"
+    creator: "佚名"
+    year: "清代"
+    license: "Public domain"
+    caption: "騎馬的將領揮舞長兵器衝向敵人，畫的是劉備、關羽、張飛鎮壓黃巾軍的情節。這是一千多年後的小說插圖，不是當時的紀錄。"
+    kind: "後世"
 ---
 
 ## C1 背景

@@ -60,6 +60,15 @@ learn:
 crosscheck: { date: 2026-11-07, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "開啟並核對：Wikipedia〈Vietnam under Chinese rule〉（原 s1 網址失效，改為此頁）、Nanyue、Trưng sisters、Protectorate General to Pacify the South、Shi Xie；《後漢書·馬援列傳》原文經 GitHub 維基文庫鏡像逐字核對（ctext 擋爬蟲，s7 改為鏡像網址）。修正：引文補「又」並依原文作「爲」；「設九郡」改為「設郡」（s1、s3 均記七郡）；士燮「推廣儒學漢字、南交學祖」來源不支持，改為「數百北方文人投靠、廟中尊為士王」；9–10 世紀一條改為 863 年南詔攻下治所、880 年後唐失控。未能開啟：Britannica（s6）、ctext 史記南越列傳（s2，網址格式正常但被擋）。" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Ng%C3%B4_Quy%E1%BB%81n_%C4%91%E1%BA%A1i_ph%C3%A1_qu%C3%A2n_Nam_H%C3%A1n_tr%C3%AAn_s%C3%B4ng_B%E1%BA%A1ch_%C4%90%E1%BA%B1ng.jpg/960px-Ng%C3%B4_Quy%E1%BB%81n_%C4%91%E1%BA%A1i_ph%C3%A1_qu%C3%A2n_Nam_H%C3%A1n_tr%C3%AAn_s%C3%B4ng_B%E1%BA%A1ch_%C4%90%E1%BA%B1ng.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Ngô_Quyền_đại_phá_quân_Nam_Hán_trên_sông_Bạch_Đằng.jpg"
+    title: "東湖版畫：吳權在白藤江大破南漢軍"
+    creator: "越南東湖村工匠（姓名不詳）"
+    year: "年代不詳"
+    license: "Public domain"
+    caption: "吳權站在船頭指揮，敵船翻覆、士兵落水。938 年這一仗之後，越南北部結束了一千年左右的「北屬」時期；版畫是後人的想像。"
+    kind: "後世"
 ---
 
 ## C1 背景

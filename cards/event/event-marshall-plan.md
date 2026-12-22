@@ -67,6 +67,15 @@ learn:
 crosscheck: { date: 2026-10-31, by: 獨立查核（claude-sonnet-5-5 另一次呼叫，未參與寫作，比對抓取的來源原文）, result: 通過, notes: "年份、數字、人名與因果大致與 s1–s5 及公認史實相符。確認項目：1947/6/5 哈佛演說、7/2 莫洛托夫退出、1948/4/3 杜魯門簽署《經濟合作法》、1948/4 OEEC 成立、1950 歐洲支付同盟、1949 經濟互助委員會、1961 改組為 OECD、援助總額約 130 億美元（s1 與 s3 另有 170 億與 120 億的說法，卡片已註明各統計略有出入）。兩段引文都能在 s5 找到，僅逗號略有差異。座標合理。有兩處可改進，但都不構成明確事實錯誤。(1) primary_source 的 from 寫「Avalon Project 英文全文」，但 src 是 s5 Wikisource，標示與來源不一致。(2) story 寫「同年 4 月，美國國會通過」，s2 說 3 月通過，4/3 才是簽署。波蘭與捷克原先接受邀請一事，在被截斷的 s1 內無法逐字確認，但與公認史實一致。 小建議已依查核修正。" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/b/b3/Marshall_Plan_poster.JPG"
+    page: "https://commons.wikimedia.org/wiki/File:Marshall_Plan_poster.JPG"
+    title: "馬歇爾計畫宣傳海報"
+    creator: "E. Spreckmeester（經濟合作總署發行）"
+    year: "1950"
+    license: "Public domain"
+    caption: "風車的葉片是一面面歐洲國家的國旗，標語大意是「無論天氣如何，我們只有同心才能過好日子」。這是美國政府為了在歐洲宣傳援助計畫而發行的海報。"
+    kind: "當時"
 ---
 
 ## C1 背景

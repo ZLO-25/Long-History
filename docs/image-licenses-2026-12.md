@@ -25,3 +25,4 @@
 | finance-2008-crisis | [Northern Rock Queue.jpg](https://commons.wikimedia.org/wiki/File:Northern_Rock_Queue.jpg) | Dominic Alves | 2007-09-14 | CC BY 2.0（cc-by-2.0） | 當時 |
 | war-nagashino | [Battle of Nagashino.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_Nagashino.jpg) | 佚名 | 18 世紀（江戶時代） | Public domain（PD-old-100） | 後世 |
 | war-osaka-sieges | [The Siege of Osaka Castle.jpg](https://commons.wikimedia.org/wiki/File:The_Siege_of_Osaka_Castle.jpg) | 佚名（黑田長政召集畫師繪製） | 17 世紀 | Public domain（PD-art-100） | 當時 |
+| war-red-cliffs | [赤壁縱火.jpg](https://commons.wikimedia.org/wiki/File:赤壁縱火.jpg) | 馬駘 | 1928 | Public domain（PD-China） | 後世 |

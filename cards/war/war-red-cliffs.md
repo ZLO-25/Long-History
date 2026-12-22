@@ -63,6 +63,15 @@ learn:
 verification: 爭議
 lens_status: 無直接論述
 crosscheck: { date: 2026-11-07, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "舊卡升級查核。1) 打開 de Crespigny 1991（ANU PDF）確認：營中有病（there was sickness in the camp）、周瑜以火船進攻、It is very likely that the account of Cao Cao's defeat has been exaggerated，與 s4 引用相符。2) pop_culture 補來源：「八十三萬」以孫勇進《〈三國演義〉趣談與索解》節錄（香港教育局 PDF，新增 s5）證明是演義數字；草船借箭（赤壁無此事，類似事件為孫權在濡須）、借東風（虛構、江東冬季多東南風）、連環為曹操決策且龐統未參戰、蔣幹「有儀容，以才辯見稱」、黃蓋詐降屬實而苦肉計應無，皆依中文維基〈三國演義與史書記載的差異〉（新增 s6）核對；拆成獨立條目。3) 「草船借箭原型出自《魏略》」：查到的中文維基段落只說濡須之戰孫權用此計，沒寫出處，卡片未寫《魏略》。4) 八十萬自稱、周瑜估計 22–24 萬、聯軍約 5 萬、赤壁市 1998 年改名、208–209 冬與 WHE 夏末說的分歧：查核額度有限，s1–s3 未由查核者重新打開，沿用作者的引用；與 de Crespigny 1991 的敘述（208 年底、火船、疾病）沒有矛盾。座標赤壁市標為 disputed，合理。" }
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/8/83/%E8%B5%A4%E5%A3%81%E7%B8%B1%E7%81%AB.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:赤壁縱火.jpg"
+    title: "〈赤壁縱火〉（《馬駘畫寶》）"
+    creator: "馬駘"
+    year: "1928"
+    license: "Public domain"
+    caption: "聯軍將領周瑜站在船頭，四周火箭飛過。這是一千七百多年後畫的想像圖；史書記載，放火燒船的計策讓曹軍大敗。"
+    kind: "後世"
 ---
 
 ## A1 交戰方與聯盟結構

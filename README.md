@@ -6,8 +6,10 @@
 >
 > | 想做什麼 | 直接打開 |
 > |---|---|
-> | 🎓 學習模式（給國高中生，一步一步讀單元） | <https://zlo-25.github.io/Long-History/?mode=learn> |
-> | 🔎 研究模式（時間軸＋地圖＋搜尋相似案例） | <https://zlo-25.github.io/Long-History/?mode=research> |
+> | 🗺 首頁：地圖＋時間軸＋今天的一課 | <https://zlo-25.github.io/Long-History/> |
+> | 🎓 看全部的課 | <https://zlo-25.github.io/Long-History/?view=lessons> |
+> | 📖 讀故事 | <https://zlo-25.github.io/Long-History/?view=stories> |
+> | 🔎 結構對照（找相似的歷史案例） | <https://zlo-25.github.io/Long-History/?view=match> |
 > | 📚 深入專題範例：日本戰國 | <https://zlo-25.github.io/Long-History/?dive=dive-sengoku> |
 >
 > 想在自己電腦跑或修改程式，再看下面的「第一次使用」。
@@ -26,7 +28,7 @@
 
 第 5 期把時間軸從前 800 年延伸到今天：補上中世紀、近代、現代的中西對照卡；新增「技術」卡（造紙、火藥、印刷、蒸汽機、鐵路、電報、電網、內燃機、貨櫃、網路等），在時間軸下方另成一條技術軌，橫條從「發明」畫到「大規模普及」；新增「金融」卡（交子、梅迪奇銀行、阿姆斯特丹交易所、英格蘭銀行、紐約證交所、山西票號、大蕭條、布列敦森林、臺灣證交所、2008 金融危機），另成金融軌；時間軸上方可一鍵跳到「上古／中古／近代／現代」；篩選面板的「文明」改成「地區 > 文明／國家 > 朝代時期」三層樹（分類表在 `data/civilizations.yaml`）；地圖補上 600–2010 年的疆域快照（`npm run borders` 可重新下載）。細節見 `docs/phase5-report.md`。
 
-第 6 期加入給國高中生的**學習模式**（右上角「學習模式」，或網址 `?mode=learn`）。研究模式的畫面與網址參數不變。學習模式裡：
+整個網站只有一套畫面（2026-12 起不再分兩種模式）：頁首四個入口「地圖時間軸／上課／故事／我的」（手機在底部），首頁右欄或下方「更多工具 ▾」有結構對照、#標籤、經濟曲線、物資鏈、今日對照、人群。以前帶 `mode=` 的連結照樣打得開。以下「第 2–6 期」的段落是當時的紀錄，按鈕位置以現在的畫面為準：經濟曲線在時間軸右上角的下拉選單，今日對照與人群在地圖右上角「圖層 ▾」。第 6 期加入的課（單元）裡：
 
 ```
 選一條「XX史」（臺灣、日本、中國、希臘羅馬、錢的歷史、世界通史…）
@@ -106,11 +108,11 @@ npm run dev
 | `npm run labels` | 重新產生地圖上的繁中＋英文地名（`data/labels/basemap-labels.json`）；改譯名請改 `data/labels/basemap-overrides.yaml` |
 | `npm run build` | 檢查＋打包成靜態網頁到 `dist/` |
 | `LEARN_DEV=1 npm run dev` | 開發時讓還沒通過查核的學習卡與單元也顯示（正式 build 不會用） |
-| `node scripts/qa/e2e.cjs http://localhost:4173/` | 先 `npm run build` 再 `npx vite preview`，然後自動走過 7 條歷史的每個單元每一步、3 個模擬；同資料夾還有 `research.cjs`（研究模式回歸）、`overlap.cjs`（時間軸標籤重疊）、`shot.cjs`（截圖）。需要 Playwright |
+| `node scripts/qa/e2e.cjs http://localhost:4173/` | 先 `npm run build` 再 `npx vite preview`，然後自動走過 7 條歷史的每個單元每一步、3 個模擬；同資料夾還有 `research.cjs`（舊研究模式網址與工具面板回歸）、`unified.cjs`（舊網址、返回、舊進度）、`overlap.cjs`（時間軸標籤重疊）、`shot.cjs`（截圖）。需要 Playwright |
 | `node scripts/qa/labels.cjs http://localhost:4173/` | 地圖名稱都是繁中＋英文：底圖地名、案例地點、疆域、今日咽喉（說明見 docs/map-names.md） |
 | `npx tsx tools/cardgen/gen.ts draft\|revise\|fix\|urls\|check\|unit\|unitrevise\|unitcheck [id ...]` | 第 7、8 期的卡片生成器（`revise`／`unitrevise` 依任務書的 `revise` 欄位改寫既有卡片或單元）：用 Claude Sonnet 起草、依 validate 修正、檢查網址、獨立查核（需要環境變數 `ANTHROPIC_API_KEY`；任務書在 `tools/cardgen/specs.yaml`、`unit-specs.yaml`；中間檔在 `tools/cardgen/.out/`，不進 git） |
 | `node scripts/qa/layout.cjs http://localhost:4173/` | 桌機版可拖曳分隔線：拖曳、重整後記住、收起時間軸、鍵盤、「⟲ 版面」重設、小視窗、手機無分隔線（說明見 docs/layout-report.md） |
-| `node scripts/qa/dive.cjs http://localhost:4173/` | 深入專題（每個專題都測，戰國另有加碼門檻）：專題定義、勢力圖／領土圖資料；專題頁、主視覺圖層、專題時間軸、人生軌跡、學習模式（桌機＋手機，說明見 docs/dives.md） |
+| `node scripts/qa/dive.cjs http://localhost:4173/` | 深入專題（每個專題都測，戰國另有加碼門檻）：專題定義、勢力圖／領土圖資料；專題頁、主視覺圖層、專題時間軸、人生軌跡、專題裡的課（桌機＋手機，說明見 docs/dives.md） |
 
 ## 三、用 Obsidian 編輯卡片
 
@@ -132,18 +134,18 @@ sources:
 
 ## 四、網址小技巧
 
-- `http://localhost:5173/?year=100`：直接跳到西元 100 年
+- `http://localhost:5173/?year=100`：首頁直接跳到西元 100 年
 - `http://localhost:5173/?card=building-pantheon`：直接打開某張卡
 - `http://localhost:5173/?q=羅馬`：直接搜尋
 - `http://localhost:5173/?chain=chain-silk`：直接打開絲綢物資鏈
-- `http://localhost:5173/?today=today-hormuz`：直接打開今日對照層的霍爾木茲海峽
-- `http://localhost:5173/?mode=learn&history=taiwan`：學習模式的臺灣史
-- `http://localhost:5173/?mode=learn&history=usa`：學習模式的美國史
-- `http://localhost:5173/?mode=learn&unit=unit-financial-centers`：金融中心為什麼會搬家？
-- `http://localhost:5173/?mode=learn&unit=unit-money-origins`：錢是怎麼發明的？
-- `http://localhost:5173/?mode=learn&unit=unit-ming-silver`：直接打開一個單元
-- `http://localhost:5173/?mode=learn&sim=bubble`：直接打開泡沫模擬（另有 `debase`、`bankrun`）
-- `http://localhost:5173/?mode=learn&view=mymap`：我的歷史地圖
+- `http://localhost:5173/?today=today-hormuz`：直接打開今日對照的霍爾木茲海峽
+- `http://localhost:5173/?history=taiwan`：臺灣史（美國史是 `?history=usa`）
+- `http://localhost:5173/?unit=unit-financial-centers`：金融中心為什麼會搬家？
+- `http://localhost:5173/?unit=unit-money-origins`：錢是怎麼發明的？
+- `http://localhost:5173/?unit=unit-ming-silver`：直接打開一課
+- `http://localhost:5173/?sim=bubble`：直接打開泡沫模擬（另有 `debase`、`bankrun`）
+- `http://localhost:5173/?view=mymap`：我的歷史地圖
+- 其他：`?story=`（加 `&read=1` 直接進閱讀頁）、`?dive=`、`?topic=`、`?tag=`、`?place=`、`?route=`、`?econ=`、`?peoples=`、`?view=lessons｜stories｜dives｜topics｜histories｜curriculum｜me｜review｜record｜exam｜teacher｜match｜chains｜today｜about`
 
 ## 五、資料來源與授權
 

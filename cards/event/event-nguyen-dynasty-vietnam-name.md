@@ -55,6 +55,15 @@ learn:
 crosscheck: { date: 2026-11-07, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "開啟 s1 陳氏春論文 PDF：諭旨原文「以越字冠於上，仍其先世疆域，以南字列於下，表其新錫藩封」與論文引文一致（出處《上諭檔》嘉慶八年四月；論文另一處說六月，兩處檔號不同，卡片只寫 1803 年）；1802 年底遣使請「南越」、1804 年春清使到昇龍冊封、1804 年 2 月 17 日（陰曆）宣布國號，均有論文支持。另開 s2、s3、s4、s5。修正：冊封年份由 1803 改 1804（清使 1804 年春到昇龍）；阮朝對國號的解讀依論文改寫；1777 改為 1770 年代；刪去 s2 不支持的會安、湄公河、寮柬自稱天朝等說法；越南國名改為 1945 年成為正式國名（s5）。大南改名年份論文作 1838、維基作 1839，卡片寫「1839 年前後」。" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Seal_of_Emperor_Gia_Long_NMVH_EDAV_n2.jpg/960px-Seal_of_Emperor_Gia_Long_NMVH_EDAV_n2.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Seal_of_Emperor_Gia_Long_NMVH_EDAV_n2.jpg"
+    title: "嘉隆皇帝的金印"
+    creator: "Marie-Lan Nguyen"
+    year: "2014 年攝"
+    license: "CC BY 2.5"
+    caption: "印鈕是一條金龍。嘉隆帝阮福映在 1802 年統一全國，不久後他的國家定名為「越南」。"
+    kind: "當時"
 ---
 
 ## C1 背景

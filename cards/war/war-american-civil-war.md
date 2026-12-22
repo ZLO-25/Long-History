@@ -82,6 +82,15 @@ learn:
 crosscheck: { date: 2026-10-31, by: 獨立查核（claude-sonnet-5-5 另一次呼叫，未參與寫作，比對抓取的來源原文）, result: 通過, notes: "逐項對照 s1、s2、s3、s5、s6、s8、s9、s10、s11、s12，未發現明確事實錯誤或捏造引文。日期（1861/4/12、1863/1/1、1863/7/1–4、1865/4/9、1865/12/6 批准第十三修正案）、邦聯 11 州與四個邊境州、綠鈔 1.5 億起發與累計約 4.5 億、鐵路里程約 2.5 倍、徵兵時間（南 1862、北 1863）皆與來源或公認史實相符。三段一手引文（密西西比宣言、解放宣言、第十三修正案）與 Avalon 及國家檔案館原文一致。六處座標大致正確。僅有數點受限：s7 抓取失敗（Content Not Found），國家銀行法一節無法逐字核對，但與公認史實一致；s1 被截斷，18 萬黑人士兵、Hacker 2011 估計等細節無法在原文中確認，但符合通說；「前一年存貨充足」略含糊，來源指 1861 年春季歐洲倉庫積壓。" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Thure_de_Thulstrup_-_L._Prang_and_Co._-_Battle_of_Gettysburg_-_Restoration_by_Adam_Cuerden.jpg/960px-Thure_de_Thulstrup_-_L._Prang_and_Co._-_Battle_of_Gettysburg_-_Restoration_by_Adam_Cuerden.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Thure_de_Thulstrup_-_L._Prang_and_Co._-_Battle_of_Gettysburg_-_Restoration_by_Adam_Cuerden.jpg"
+    title: "蓋茨堡戰役"
+    creator: "圖爾斯楚普（Thure de Thulstrup）原畫，L. Prang 公司印製"
+    year: "1887"
+    license: "Public domain"
+    caption: "硝煙中，兩軍步兵正面交火，前景是指揮官、馬匹和大砲。這是戰役二十多年後畫的紀念版畫。"
+    kind: "後世"
 ---
 
 ## A1 交戰方與聯盟結構

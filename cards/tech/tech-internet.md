@@ -67,6 +67,16 @@ learn:
 crosscheck: { date: 2026-10-25, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "Berners-Lee 1989 提案兩段引文相符；核戰傳言誤解措辭已依建議修正" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Arpanet_logical_map%2C_march_1977.png/960px-Arpanet_logical_map%2C_march_1977.png"
+    page: "https://commons.wikimedia.org/wiki/File:Arpanet_logical_map,_march_1977.png"
+    title: "阿帕網邏輯圖（1977 年 3 月）"
+    creator: "ARPANET"
+    year: "1977"
+    holder: "電腦歷史博物館"
+    license: "Public domain"
+    caption: "一個個方框是連上網路的電腦，線條是它們之間的連線。網際網路的前身「阿帕網」，1977 年時大致長這樣。"
+    kind: "當時"
 ---
 
 ## T1 是什麼、解決什麼問題

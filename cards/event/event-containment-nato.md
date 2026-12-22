@@ -81,6 +81,16 @@ learn:
 crosscheck: { date: 2026-10-31, by: 獨立查核（claude-sonnet-5-5 另一次呼叫，未參與寫作，比對抓取的來源原文）, result: 通過, notes: "年份、數字、人名與引文大致與來源及公認史實一致。杜魯門演說與《北大西洋公約》第 5 條的英文引文，都能在 s5、s6 原文逐字找到。封鎖（1948/6/24–1949/5/12）、空運（6/26 起，至 1949/9/30 止）、十二個創始成員、1952 年希土入約、1955 年西德入約與華沙公約，均有來源支持。國會 1947 年 5 月通過援助案、北約 1949 年 8 月 24 日生效、九一一次日首次啟動第五條，屬公認史實，只是 s9、s10 被截斷，無法逐字確認。座標大致正確。次要瑕疵：C2 時間線把 1947 年 7 月的 X 文章排在 6 月的馬歇爾計畫之前，順序顛倒，不影響事實。 小建議已依查核修正。" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Truman_signing_North_Atlantic_Treaty.jpg/960px-Truman_signing_North_Atlantic_Treaty.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Truman_signing_North_Atlantic_Treaty.jpg"
+    title: "杜魯門簽署落實《北大西洋公約》的文件"
+    creator: "Abbie Rowe"
+    year: "1949-08-24"
+    holder: "美國國家檔案館"
+    license: "Public domain"
+    caption: "美國總統杜魯門在白宮辦公桌前簽字，各國代表站在身後。北約成立後，對一個會員國的武裝攻擊，視為對全體的攻擊。"
+    kind: "當時"
 ---
 
 ## C1 背景

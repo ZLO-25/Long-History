@@ -61,6 +61,15 @@ learn:
 verification: 交叉確認
 lens_status: 無直接論述
 crosscheck: { date: 2026-11-07, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "1) 打開英文維基 Berlin Wall（s1）：築牆前約 350 萬人出走、約占人口 20%；烏布利希「Niemand hat die Absicht, eine Mauer zu errichten!」與「第一次用 Mauer 這個字」；8 月 13 日鐵絲網星期日；全長 155 公里、東西柏林之間 43 公里；舊官方 98 人、ZZF 至少 140 人、136 到 200 多人、希爾德布蘭特遠超過 200 人；甘迺迪 1963-06-26 對 45 萬人；夏波夫斯基「立即、毫不延遲」；布蘭登堡門 1989-12-22 重開；1990-06-13 開始拆除、1994 年完成；跨年演唱會超過 50 萬人；開槍命令不等於格殺勿論且官員否認；1990-10-03 統一；反法西斯防衛牆，皆相符。2) 烏布利希引文：嘗試打開柏林圍牆編年史網站的記者會紀錄，打開的是別的文件（米爾克 1989 年演說），一手原文未能對照，from 欄改為「字句轉引自英文維基百科，未對照原典」；記者會日期 6 月 15 日未在打開的段落中逐字看到，屬常見通說。3) 打開雷根圖書館演說全文（s4）：1987-06-12、「Mr. Gorbachev, open this gate! Mr. Gorbachev, tear down this wall!」與「As long as this gate is closed, as long as this scar of a wall is permitted to stand…」相符；C2 該句改只標 s4，並把譯文補成「全人類的自由問題」。4) s2（Fall of the Berlin Wall）與 s3 本輪未打開（額度限制），相關句子都同時有 s1 支持。5) 座標：布蘭登堡門、查理檢查哨、東邊畫廊誤差 <1 km。" }
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Berlin_Wall_1961-11-20.jpg/960px-Berlin_Wall_1961-11-20.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Berlin_Wall_1961-11-20.jpg"
+    title: "東德工人砌築柏林圍牆"
+    creator: "美國國家檔案館（攝影者不詳）"
+    year: "1961-11-20"
+    license: "Public domain"
+    caption: "1961 年 11 月，東德工人用起重機吊放材料、加高圍牆。同年 8 月邊界突然被封起來，西柏林從此被圍住。"
+    kind: "當時"
 ---
 
 ## C1 背景

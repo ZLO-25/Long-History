@@ -58,6 +58,15 @@ crosscheck:
 verification: 交叉確認
 lens_status: 無直接論述
 summary_card: true
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/La_bataille_d%27Austerlitz._2_decembre_1805_%28Fran%C3%A7ois_G%C3%A9rard%29.jpg/960px-La_bataille_d%27Austerlitz._2_decembre_1805_%28Fran%C3%A7ois_G%C3%A9rard%29.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:La_bataille_d'Austerlitz._2_decembre_1805_(François_Gérard).jpg"
+    title: "奧斯特里茨戰役"
+    creator: "法蘭索瓦．傑哈爾（François Gérard）"
+    year: "1810"
+    license: "Public domain"
+    caption: "騎白馬的拿破崙在戰場上接受部下報告戰果，地上是傷兵和丟下的武器。1805 年的這場大勝，是他稱霸歐陸的代表戰役；畫作完成於五年後。"
+    kind: "當時"
 ---
 
 ## A2 起因：結構與導火線

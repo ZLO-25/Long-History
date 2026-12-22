@@ -81,6 +81,16 @@ learn:
 crosscheck: { date: 2026-11-15, by: Fable 5.2 獨立查核（未參與寫作）, result: 通過, notes: "逐句核對學習區塊與正文 A1–A12、effects：日期（1914-06-28、07-28、1918-03 俄國退出、11-11 停戰、1919-05-04）、陣營名單、死亡估計（1,500–2,200 萬／900–1,500 萬以上／軍人 900–1,100 萬／中文維基約 1,000 萬）、華工約 14 萬與死亡 2,000／2 萬兩說，皆與正文一致，未發現正文沒有的史實，學習區塊未改動。一手引文：2026-11-15 重新開啟 s10（Avalon，頁面標題 The Versailles Treaty June 28, 1919，PART VIII. REPARATION），第 231 條讀到『…Germany accepts the responsibility of Germany and her allies for causing all the loss and damage to which the Allied and…』，引文逐字相符、條號正確；中譯忠實（引文省略開頭『協約及參戰各國政府確認』與後半『因德國及其盟國侵略而強加的戰爭所致』，以刪節號標示）。保留意見：s1–s7、s9 為維基與博物館頁，本次沒有重新開啟，只核對學習區塊與正文一致；本卡除 s10 外沒有學術來源，史家怎麼吵一段已自陳沒有具名史家。" }
 verification: 爭議
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Cheshire_Regiment_trench_Somme_1916.jpg/960px-Cheshire_Regiment_trench_Somme_1916.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Cheshire_Regiment_trench_Somme_1916.jpg"
+    title: "索姆河戰役中的壕溝"
+    creator: "John Warwick Brooke"
+    year: "1916-07"
+    holder: "帝國戰爭博物館"
+    license: "Public domain"
+    caption: "1916 年，英軍士兵占領一條德軍壕溝，一人持槍在溝邊守望。第一次世界大戰的西線，就在這樣的壕溝裡僵持了好幾年。"
+    kind: "當時"
 ---
 
 ## A1 交戰方與聯盟結構

@@ -26,3 +26,8 @@
 | war-nagashino | [Battle of Nagashino.jpg](https://commons.wikimedia.org/wiki/File:Battle_of_Nagashino.jpg) | 佚名 | 18 世紀（江戶時代） | Public domain（PD-old-100） | 後世 |
 | war-osaka-sieges | [The Siege of Osaka Castle.jpg](https://commons.wikimedia.org/wiki/File:The_Siege_of_Osaka_Castle.jpg) | 佚名（黑田長政召集畫師繪製） | 17 世紀 | Public domain（PD-art-100） | 當時 |
 | war-red-cliffs | [赤壁縱火.jpg](https://commons.wikimedia.org/wiki/File:赤壁縱火.jpg) | 馬駘 | 1928 | Public domain（PD-China） | 後世 |
+| event-end-of-cold-war | [BerlinWall-BrandenburgGate.jpg](https://commons.wikimedia.org/wiki/File:BerlinWall-BrandenburgGate.jpg) | Sue Ream | 1989 | CC BY 3.0（self／cc-by-3.0／attribution=Sue Ream） | 當時 |
+| event-berlin-wall-1961 | [Berlin Wall 1961-11-20.jpg](https://commons.wikimedia.org/wiki/File:Berlin_Wall_1961-11-20.jpg) | 美國國家檔案館（攝影者不詳） | 1961-11-20 | Public domain（PD-USGov） | 當時 |
+| war-world-war-one | [Cheshire Regiment trench Somme 1916.jpg](https://commons.wikimedia.org/wiki/File:Cheshire_Regiment_trench_Somme_1916.jpg) | John Warwick Brooke | 1916-07 | Public domain（PD-UKGov） | 當時 |
+| war-napoleonic | [La bataille d'Austerlitz. 2 decembre 1805 (François Gérard).jpg](https://commons.wikimedia.org/wiki/File:La_bataille_d'Austerlitz._2_decembre_1805_%28François_Gérard%29.jpg) | 法蘭索瓦．傑哈爾（François Gérard） | 1810 | Public domain（PD-Art／PD-old-100-expired） | 當時 |
+| event-conflict-of-orders | [Secessio plebis.JPG](https://commons.wikimedia.org/wiki/File:Secessio_plebis.JPG) | B. Barloccini | 1849 | Public domain（PD-old） | 後世 |

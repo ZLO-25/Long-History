@@ -141,6 +141,7 @@ export function checkUnits(units: { file: string; unit: any }[], cards: RawCard[
   for (const { file, unit: u } of units) {
     const err = (msg: string) => out.push({ file, level: 'error', msg });
     const warn = (msg: string) => out.push({ file, level: 'warning', msg });
+    if (u.cover && !byId.has(u.cover)) err(`cover 指到不存在的卡片 ${u.cover}`);
     if (!u) { err('檔案是空的'); continue; }
     if (!/^unit-[a-z0-9-]+$/.test(u.id ?? '')) err(`id 必須是 unit-英文短名：「${u.id}」`);
     if (path.basename(file, '.yaml') !== u.id) err(`檔名應為 ${u.id}.yaml`);

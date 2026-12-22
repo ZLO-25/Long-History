@@ -127,6 +127,7 @@ a { color: var(--accent); }
 .match h2 { margin: 4px 0; }
 .conds { border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; padding: 4px 8px 6px; }
 .conds legend { font-size: 13px; color: var(--muted); padding: 0 4px; }
+.conds summary { font-size: 13px; color: var(--muted); padding: 4px; cursor: pointer; min-height: 28px; }
 .kw { display: flex; gap: 8px; align-items: center; font-size: 13px; margin: 6px 0; }
 .kw input { flex: 1; min-width: 0; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; }
 .mrow { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; padding: 6px; border-bottom: 1px dashed var(--line); }

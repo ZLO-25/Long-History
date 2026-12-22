@@ -307,3 +307,11 @@
 .cover-print { margin: 10px 0 0; display: flex; gap: 8px; flex-wrap: wrap; } .cover-print a.btn { text-decoration: none; display: inline-block; }
 .stat-tiles b.time-tile { font-size: 1.15em; }
 .learn.plain { height: 100vh; } .learn.plain .lplain { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 28px 60px; border: 0; }
+/* 課的封面：大圖、標題、謎題、時間、開始按鈕依序排，第一屏就要看得到按鈕 */
+.unit-cover { border-radius: 12px; max-height: min(300px, 32vh); }
+.learn.mobile .unit-cover { max-height: 170px; }
+.unit-intro .unit-title-row { margin-top: 8px; }
+.unit-intro .unit-title-row h2 { margin: 0; }
+.unit-intro .mystery-big { margin: 8px 0; }
+.learn.mobile .unit-intro .mystery-big { font-size: 1.1em; padding: 8px 10px; }
+.learn.mobile .unit-intro .unit-title-row { flex-direction: row; }

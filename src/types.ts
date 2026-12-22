@@ -54,7 +54,7 @@ export interface CauseLink { id: string | null; name: string; rel: CauseRel; why
 // 故事線：每一站的 bridge＝到下一站的因果關係（最後一站為 null）
 /** 故事線的故事（data/stories/）：閱讀時間、字數、入口引子；全文另外下載 */
 export interface StoryRead { minutes: number; chars: number; hook: string }
-export interface Storyline { id: string; title: string; question: string; blurb: string; dive?: string; level?: LessonLevel; curriculum?: string[]; stops: { id: string; bridge: Omit<CauseLink, 'id' | 'name'> | null }[]; read?: StoryRead | null }
+export interface Storyline { id: string; title: string; question: string; blurb: string; dive?: string; level?: LessonLevel; curriculum?: string[]; stops: { id: string; bridge: Omit<CauseLink, 'id' | 'name'> | null }[]; read?: StoryRead | null; img?: string; ct?: CardType }
 /** public/data/stories/<id>.json：內文裡的出處寫成 [^n]，n 是 sources 的第 n 筆；**粗體** 是關鍵詞 */
 export interface StoryDoc extends StoryRead {
   id: string; remember: string[]; think: string[]; recall?: { q: string; a: string }[];
@@ -129,7 +129,11 @@ export interface Unit {
   level?: LessonLevel; curriculum?: string[];
   /** 回顧後的「回到自己」反思題：把這段歷史的選擇連到學生自己的生活（不放新史實） */
   reflect?: string;
-  /** 建置時帶入：課裡第一張有圖的卡的縮圖、圖的身分、作者與授權、圖名 */
+  /** 封面用哪張卡的第一張圖（選填）；那張卡沒圖就退回課裡第一張有圖的卡 */
+  cover?: string;
+  /** 建置時帶入：封面的卡片類型（沒圖時的底色）、課裡第一張卡的地點與年代 */
+  ct?: CardType; at?: { year: number; lat: number; lng: number; name: string };
+  /** 建置時帶入：封面縮圖、圖的身分、作者與授權、圖名 */
   img?: string; imgKind?: CardImage['kind']; imgBy?: string; imgAlt?: string;
 }
 export interface Route {
@@ -164,6 +168,7 @@ export interface Dive {
   focus_year?: number;
   /** 讀書專題（例如《人類大歷史》）：書分幾部、每章一站 */
   book?: DiveBook | null;
+  img?: string; ct?: CardType;
   visual: 'power' | 'curve' | 'routes' | 'none'; power_ui: PowerUi | null;
   /** visual: routes 的航線清單（大航海時代）：每條連到 index.routes 的一條航線與一張卡 */
   voyages?: DiveVoyages | null;
@@ -216,9 +221,9 @@ export interface HomeData {
   generated: string;
   coverage?: Coverage;
   histories: History[];
-  units: (Pick<Unit, 'id' | 'title' | 'histories' | 'mystery' | 'minutes' | 'minutes_must' | 'minutes_all' | 'level' | 'curriculum' | 'img' | 'imgKind' | 'imgBy' | 'imgAlt'> & { nsteps: number })[];
-  storylines: { id: string; title: string; question: string; read: StoryRead | null; dive?: string; stops: string[]; level?: LessonLevel; curriculum?: string[] }[];
-  dives: (Pick<Dive, 'id' | 'title' | 'question' | 'range' | 'histories' | 'units' | 'visual' | 'focus_year'> & { power_title?: string; stat: NonNullable<Dive['stat']> })[];
+  units: (Pick<Unit, 'id' | 'title' | 'histories' | 'mystery' | 'minutes' | 'minutes_must' | 'minutes_all' | 'level' | 'curriculum' | 'img' | 'imgKind' | 'imgBy' | 'imgAlt' | 'ct' | 'at'> & { nsteps: number })[];
+  storylines: { id: string; title: string; question: string; read: StoryRead | null; dive?: string; stops: string[]; level?: LessonLevel; curriculum?: string[]; img?: string; ct?: CardType }[];
+  dives: (Pick<Dive, 'id' | 'title' | 'question' | 'range' | 'histories' | 'units' | 'visual' | 'focus_year' | 'img' | 'ct'> & { power_title?: string; stat: NonNullable<Dive['stat']> })[];
   topicLayers: { name: string; icon: string; topics: { name: string; plain: string; n: number; nl: number }[] }[];
 }
 export interface DetailState { cards: Set<string>; units: Set<string>; match: boolean; failed: boolean }

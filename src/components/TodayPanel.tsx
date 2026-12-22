@@ -22,7 +22,7 @@ export function TodayPanel({ point: p, index, byId, onOpen, onTag, onChain }: Pr
       <p className="today-kicker">今日對照層・當代咽喉要道</p>
       <h2><Bi name={p.name} /></h2>
       <p><AsOf date={p.data_as_of} stale={p.stale} months={index.today.stale_months} /> <span className="tag-muted">{p.verification}</span>{p.precision === 'schematic' && <span className="muted small">　地圖位置為代表點</span>}</p>
-      <div>{p.structure_tags.map((t) => <button key={t} className="chip tag" onClick={() => onTag(t)} title="用這個標籤做結構對照">{t}</button>)}</div>
+      <div>{p.structure_tags.map((t) => <button key={t} className="chip tag" onClick={() => onTag(t)} title="用這個標籤找相似的歷史">{t}</button>)}</div>
       <h3>現況與數字</h3>
       <ul className="today-facts">{p.facts.map((f, i) => <li key={i}>{f.text} <Refs list={f.sources} /></li>)}</ul>
       {p.events.length > 0 && <><h3>近年事件</h3>

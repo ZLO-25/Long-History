@@ -9,9 +9,9 @@ import { LevelTag, MysteryList } from '../learn/MysteryList';
 import { homeReview } from '../learn/review';
 import { intent, coreReady } from '../lib/detail';
 import { preload } from '../chunks';
-import { thumbUrl } from '../lib/thumb';
 import { FilterBar } from '../components/FilterBar';
 import { Thumb } from '../components/Thumb';
+import { Cover } from '../components/Cover';
 import { CoreWait } from '../ui';
 import { activeAt, fmtRange, yr, DEEP_YEAR, TYPE_COLOR, TYPE_ICON } from '../lib/format';
 import { ERAS } from '../lib/timeScale';
@@ -22,17 +22,14 @@ import './home.css';
 
 export type HomeTab = 'start' | 'year';
 const LEVEL_TABS: [LevelPick, string][] = [['all', '全部'], ['國中', '國中'], ['高中', '高中']];
-const KIND_NOTE = { 當時: '當時留下的', 後世: '後人想像畫的', 今貌: '今天的樣子' };
 // 最近動作的時間（毫秒）：有 ts 用 ts；舊進度只有日期（lastAt），當成那天 0 點，同一天沒時間戳的再看步數最多的
 const when = (u: { ts?: number; lastAt?: string }) => u.ts ?? (u.lastAt ? Date.parse(u.lastAt) || 0 : 0);
-/** 今天是第幾天（當地時間）：「今天的一課」每天換一課 */
-const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
 
 export interface HomePanelProps {
   index: Index; p: Progress; tab: HomeTab; setTab: (t: HomeTab) => void; tools: MenuItem[];
   onUnit: (id: string) => void; onCard: (id: string) => void; onIntroSeen: () => void; onRecord: () => void; onReview: () => void; onExam: () => void; onLessons: () => void;
-  /** 「今天的一課」按了幾次「換一課」 */
-  shuffle: number; setShuffle: (n: number) => void;
+  /** 「今天的一課」（Shell 挑的，地圖也跟著它）；shuffle＝按了幾次「換一課」 */
+  lesson: Unit | undefined; shuffle: number; setShuffle: (n: number) => void;
   /** 篩選後的卡片（地圖、時間軸同一批） */
   cards: Card[]; filters: Filters; setFilters: (f: Filters) => void;
   year: number; eraPick: string | null; allYears: boolean; setAllYears: (v: boolean) => void;
@@ -54,17 +51,12 @@ export function HomePanel(props: HomePanelProps) {
   );
 }
 
-function Start({ index, p, onUnit, onIntroSeen, onRecord, onReview, onExam, onLessons, shuffle, setShuffle }: HomePanelProps) {
+function Start({ index, p, onUnit, onIntroSeen, onRecord, onReview, onExam, onLessons, lesson, shuffle, setShuffle }: HomePanelProps) {
   const [pick, setPick] = useState<LevelPick>('all');
   const resume = index.units.map((u) => [u, p.units[u.id]] as const).filter(([, x]) => x && !x.done && x.step > 0)
     .sort((a, b) => when(b[1]!) - when(a[1]!) || b[1]!.step - a[1]!.step)[0];
   const doneN = index.units.filter((u) => p.units[u.id]?.done).length;
   const rv = homeReview(p); // 只靠 localStorage 的進度算
-  // 今天的一課：有大圖、還沒做完的課裡，每天輪一課
-  const fresh = index.units.filter((u) => !p.units[u.id]?.done);
-  const withImg = (fresh.length ? fresh : index.units).filter((u) => u.img);
-  const pool = withImg.length ? withImg : index.units;
-  const lesson: Unit | undefined = pool.length ? pool[(today() + shuffle * 7) % pool.length] : undefined;
   const picks = pickUnits(index.units.filter((u) => u.id !== lesson?.id), (id) => !!p.units[id]?.done, pick, 3);
   return (
     <div className="lhome">
@@ -100,7 +92,7 @@ function Start({ index, p, onUnit, onIntroSeen, onRecord, onReview, onExam, onLe
         <section className="today-lesson" aria-labelledby="today-h">
           <h2 id="today-h">今天的一課</h2>
           <button className="tl-card" onClick={() => onUnit(lesson.id)} {...intent('unit', lesson.id, preload.unit)}>
-            <LessonImage key={lesson.id} u={lesson} />
+            <Cover className="tl-img" t={lesson.img} type={lesson.ct} alt={lesson.imgAlt} kind={lesson.imgKind} by={lesson.imgBy} lazy={false} />
             <span className="q">❓ {lesson.mystery}</span>
             <span className="meta">{lesson.level && <><LevelTag level={lesson.level} />・</>}{lesson.title}・必讀約 {mustMin(lesson)} 分鐘{p.units[lesson.id]?.done ? `・${levelText(unitLevel(lesson, p.units[lesson.id]) ?? 'walked')}` : ''}</span>
           </button>
@@ -123,20 +115,6 @@ function Start({ index, p, onUnit, onIntroSeen, onRecord, onReview, onExam, onLe
         {doneN > 0 && <p className="muted small">你已走完 {doneN}／{index.units.length} 課{(() => { const c = { mastered: 0, done: 0, walked: 0 }; index.units.forEach((u) => { const l = unitLevel(u, p.units[u.id]); if (l) c[l]++; }); return `（${levelText('mastered')} ${c.mastered}、${levelText('done')} ${c.done}、${levelText('walked')} ${c.walked}）`; })()}。<button className="link" onClick={onRecord}>看學習紀錄 →</button></p>}
       </section>
     </div>
-  );
-}
-
-/** 今天的一課的大圖：固定比例的框先留好位置；圖上標圖的身分、作者與授權。載不到就只留一個圖示 */
-function LessonImage({ u }: { u: Unit }) {
-  const [bad, setBad] = useState(false);
-  return (
-    <span className="tl-img">
-      {u.img && !bad ? <>
-        <img src={thumbUrl(u.img, 500)} alt={u.imgAlt ?? ''} decoding="async" onError={() => setBad(true)} />
-        {u.imgKind && <span className="tl-kind">{KIND_NOTE[u.imgKind]}</span>}
-        <span className="tl-by">{u.imgBy}・Wikimedia Commons</span>
-      </> : <span aria-hidden className="tl-noimg">🏛</span>}
-    </span>
   );
 }
 

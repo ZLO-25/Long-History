@@ -10,6 +10,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { RecallRec } from '../learn/progress';
 import { StoryReader, ReadBadge, prefetchStory, setReadParam, wantsRead, storyProgress, readStories } from './StoryReader';
 import './story.css';
+import { Cover } from './Cover';
 
 export const REL_HELP: Record<CauseRel, string> = {
   直接引發: '直接點燃了下一件事，時間緊接著',
@@ -313,18 +314,20 @@ export function StorylineIndex({ index, onStory, onTopics, onDives }: { index: I
   return (
     <div className="story-index">
       <h2>故事線</h2>
-      <p className="muted">沿著「前因 → 後果」的箭頭，把不同時代、不同地區的事件接成一條路。每條線都有一篇 10–25 分鐘的故事可以先讀（像翻書一樣一頁一頁看），再一站一站看「怎麼造成的」。</p>
-      {onTopics && <p className="small">想看同一種東西（例如 #交易所、#白銀）在各時代的樣子？<button className="link" onClick={onTopics}>看 #標籤</button></p>}
-      {onDives && <p className="small">想把一段時代放大來看？<button className="link" onClick={onDives}>看深入專題</button></p>}
-      <ul>
+      <p className="muted">沿著「前因 → 後果」，把不同時代的事件接成一條路。</p>
+      {(onTopics || onDives) && <p className="small">{onTopics && <button className="link" onClick={onTopics}>看 #標籤</button>}{onTopics && onDives && '・'}{onDives && <button className="link" onClick={onDives}>看深入專題</button>}</p>}
+      <ul className="cover-grid">
         {(index.storylines ?? []).map((s) => {
           const a = m.get(s.stops[0].id), b = m.get(s.stops[s.stops.length - 1].id);
           return (
             <li key={s.id}>
-              <button className="si-item" onClick={() => onStory(s.id)}>
-                <span className="si-title">{s.title}</span>
-                <span className="si-q">{s.question}</span>
-                <span className="si-meta muted small"><span>{s.stops.length} 站{a && b && `・${fmtRange(a.time.start, b.time.end)}`}</span><ReadBadge s={s} /></span>
+              <button className="si-item cover-card" onClick={() => onStory(s.id)}>
+                <Cover t={s.img} type={s.ct} />
+                <span className="cover-text">
+                  <span className="si-q">{s.question}</span>
+                  <span className="si-title">{s.title}</span>
+                  <span className="si-meta muted small"><span>{s.stops.length} 站{a && b && `・${fmtRange(a.time.start, b.time.end)}`}</span><ReadBadge s={s} /></span>
+                </span>
               </button>
             </li>
           );

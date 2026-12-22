@@ -8,6 +8,7 @@ import { cleanNote, findDive, DEFAULT_POWER_UI, hasPowerVisual, diveRoutes, dive
 import { DiveEntries } from './DiveEntries';
 import { fmtRange, fmtYear, TYPE_COLOR, TYPE_ICON, TYPE_VAR } from '../lib/format';
 import './dive.css';
+import { Cover } from './Cover';
 import { RelationGraph } from './RelationGraph';
 import { BookView, DeepTimeline } from './DiveBook';
 import { DiveCurve } from './DiveCurve';
@@ -207,15 +208,18 @@ export function DiveIndex({ index, onDive }: { index: Index; onDive: (id: string
     <div className="dive-index">
       <h2>深入專題</h2>
       <p className="muted">把一段時代放大來看：地圖怎麼變、關鍵的決定是什麼、這段歷史和世界有什麼關係。</p>
-      <ul>
+      <ul className="cover-grid">
         {(index.dives ?? []).map((d) => {
           const st = diveStat(d, m), persons = st.persons;
           return (
             <li key={d.id}>
-              <button className="di-item" onClick={() => onDive(d.id)}>
-                <span className="di-title">{d.title}</span>
-                <span className="di-q">{d.question}</span>
-                <span className="di-meta muted small">{fmtRange(d.range.start, d.range.end)}・{st.cards - persons} 張卡{persons > 0 ? `、${persons} 位人物` : ''}{st.power > 0 && (d.visual ?? 'power') === 'power' ? `・${st.power} 張${(d.power_ui ?? DEFAULT_POWER_UI).title}` : ''}{st.curves > 0 ? `・${st.curves} 條經濟曲線` : ''}{(st.voyages ?? 0) > 0 ? `・${st.voyages} 條航線` : ''}{st.chapters > 0 ? `・照書讀 ${st.chapters} 站` : ''}</span>
+              <button className="di-item cover-card" onClick={() => onDive(d.id)}>
+                <Cover t={d.img} type={d.ct} />
+                <span className="cover-text">
+                  <span className="di-q">{d.question}</span>
+                  <span className="di-title">{d.title}</span>
+                  <span className="di-meta muted small">{fmtRange(d.range.start, d.range.end)}・{st.cards - persons} 張卡{persons > 0 ? `、${persons} 位人物` : ''}{st.power > 0 && (d.visual ?? 'power') === 'power' ? `・${st.power} 張${(d.power_ui ?? DEFAULT_POWER_UI).title}` : ''}{st.curves > 0 ? `・${st.curves} 條經濟曲線` : ''}{(st.voyages ?? 0) > 0 ? `・${st.voyages} 條航線` : ''}{st.chapters > 0 ? `・照書讀 ${st.chapters} 站` : ''}</span>
+                </span>
               </button>
             </li>
           );

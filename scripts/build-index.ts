@@ -270,14 +270,27 @@ const coreCards = cards.map((c: any) => {
 });
 const STEP_CORE = ['type', 'id', 'depth', 'card', 'cards', 'ref', 'sim'];
 const unitDetail: Record<string, any> = {};
-// 課的圖＝課裡第一張有圖的卡的第一張圖（順序同 src/learn/util.ts unitCards）；大圖要標圖的身分與作者、授權
+// 課的封面：data/units 的 cover 指定的卡（要有圖），沒填或那張卡沒圖就用課裡第一張有圖的卡；大圖要標圖的身分與作者、授權。
+// ct＝封面沒有圖時用哪一種卡的顏色和圖示；at＝課裡第一張有地點的卡（首頁地圖和年代跟著「今天的一課」走）
+const cardOfId = (id: string): any => (cards as any[]).find((c) => c.id === id);
+const stepCardIds = (u: any): string[] => (u.steps as any[]).flatMap((s) => [s.type === 'card' ? s.id : s.card, ...(s.cards ?? []), s.a?.card, s.b?.card]).filter((id) => id && cardOfId(id));
 const unitImage = (u: any) => {
-  for (const s of u.steps as any[]) for (const id of [s.type === 'card' ? s.id : s.card, ...(s.cards ?? []), s.a?.card, s.b?.card]) {
-    const im = id && firstImage(id);
-    if (im) return { img: thumbOf(im), imgKind: im.kind as string | undefined, imgBy: `${im.creator}・${String(im.license).replace(/[（(].*$/, '').trim()}`, imgAlt: im.title as string };
-  }
-  return {};
+  const ids = stepCardIds(u);
+  const id = [u.cover, ...ids].find((x) => x && firstImage(x));
+  const first = ids.map(cardOfId).find((c) => c.place.locations[0]);
+  const l = first?.place.locations[0];
+  const base = { ct: cardOfId(id ?? ids[0])?.type as string | undefined, ...(l ? { at: { year: first.time.start as number, lat: l.lat as number, lng: l.lng as number, name: l.name_ancient as string } } : {}) };
+  if (!id) return base;
+  const im = firstImage(id);
+  return { ...base, img: thumbOf(im), imgKind: im.kind as string | undefined, imgBy: `${im.creator}・${String(im.license).replace(/[（(].*$/, '').trim()}`, imgAlt: im.title as string };
 };
+// 故事線、深入專題的封面：第一張有圖的卡
+const coverOf = (ids: string[]) => {
+  const id = ids.find((x) => firstImage(x));
+  return { ct: cardOfId(id ?? ids[0])?.type as string | undefined, ...(id ? { img: thumbOf(firstImage(id)) } : {}) };
+};
+for (const s of index.storylines as any[]) Object.assign(s, coverOf(s.stops.map((x: any) => x.id)));
+for (const d of index.dives as any[]) Object.assign(d, coverOf(d.cards));
 const coreUnits = (index.units as any[]).map((u) => {
   const { steps, crosscheck, ...rest } = u;
   unitDetail[u.id] = { steps, crosscheck };
@@ -308,11 +321,11 @@ fs.writeFileSync(path.join(ROOT, 'public', 'index.json'), JSON.stringify({ ...in
     histories: index.histories,
     units: (index.units as any[]).map((u) => ({ id: u.id, title: u.title, histories: u.histories, mystery: u.mystery, minutes: u.minutes, minutes_must: u.minutes_must, minutes_all: u.minutes_all, nsteps: u.steps.length, level: u.level, curriculum: u.curriculum, ...unitImage(u) })),
     coverage: (index as any).coverage,
-    storylines: (index.storylines as any[]).map((s) => ({ id: s.id, title: s.title, question: s.question, read: s.read ?? null, ...(s.dive ? { dive: s.dive } : {}), stops: s.stops.map((x: any) => x.id), level: s.level, curriculum: s.curriculum })),
+    storylines: (index.storylines as any[]).map((s) => ({ id: s.id, title: s.title, question: s.question, read: s.read ?? null, ...(s.dive ? { dive: s.dive } : {}), stops: s.stops.map((x: any) => x.id), level: s.level, curriculum: s.curriculum, img: s.img, ct: s.ct })),
     dives: (index.dives as any[]).map((d) => {
       const persons = d.cards.filter((id: string) => cards.find((c: any) => c.id === id)?.type === 'person').length;
       return {
-        id: d.id, title: d.title, question: d.question, range: d.range, histories: d.histories, units: d.units, visual: d.visual, focus_year: d.focus_year,
+        id: d.id, title: d.title, question: d.question, range: d.range, histories: d.histories, units: d.units, visual: d.visual, focus_year: d.focus_year, img: d.img, ct: d.ct,
         power_title: d.power_ui?.title,
         stat: { cards: d.cards.length, persons, power: d.visual === 'power' || d.visual == null ? d.power_maps.length : 0, curves: d.visual === 'curve' && d.curves ? d.curves.series.length : 0, chapters: d.book ? d.book.chapters.length : 0, voyages: d.visual === 'routes' && d.voyages ? d.voyages.items.length : 0 },
       };

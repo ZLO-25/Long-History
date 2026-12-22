@@ -180,8 +180,8 @@ export function CardPage({ card: c, index, history, onOpen, onTopic, onStory, on
               <Jump key={id} value={id} on={onRoute} className="chip">{index.routes.find((r) => r.id === id)?.name ?? id}</Jump>)}</dd></>}
             {chains.length > 0 && <><dt>物資鏈</dt><dd>{chains.map((x) =>
               <Jump key={x.id} value={x.id} on={onChain} className="btn sm primary chain-btn">▶ 播放物資鏈：{x.name}</Jump>)}</dd></>}
-            {c.structure_tags.length > 0 && <><dt title="發生了什麼樣的模式；點了做跨時代的結構對照">結構標籤</dt>
-              <dd>{c.structure_tags.map((t) => <Jump key={t} value={t} on={onTag} className="chip tag" title="用這個標籤做結構對照">{t}</Jump>)}</dd></>}
+            {c.structure_tags.length > 0 && <><dt title="發生了什麼樣的模式；點了找不同時代的相似事件">結構標籤</dt>
+              <dd>{c.structure_tags.map((t) => <Jump key={t} value={t} on={onTag} className="chip tag" title="用這個標籤找相似的歷史">{t}</Jump>)}</dd></>}
           </dl>
         </section>
         {hasToday && <TodayRefs card={c} index={index} onToday={onToday} onChain={onChain} />}

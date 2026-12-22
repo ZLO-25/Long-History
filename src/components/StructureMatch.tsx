@@ -1,4 +1,4 @@
-// 結構對照檢索：勾選結構條件 → 依符合條件數排序 → 產出可匯出 Markdown 的對照工作頁
+// 找相似的歷史（程式裡叫 match）：勾選結構條件 → 依符合條件數排序 → 產出可匯出 Markdown 的對照工作頁
 import { useEffect, useMemo, useState } from 'react';
 import type { Card, Index } from '../types';
 import { fmtRange, TYPE_COLOR, TYPE_VAR } from '../lib/format';
@@ -87,20 +87,16 @@ export function StructureMatch({ index, initialTags, onOpen, onPlace, onToday }:
 
   return (
     <div className="match">
-      <h2>結構對照檢索</h2>
-      <p className="muted small">不需打字：勾選你在新聞或現象中看到的結構條件，系統依「符合條件數」排序歷史卡片（同分時：同場域 &gt; 同咽喉或物資 &gt; 同聯盟模式 &gt; 同技術階段）。</p>
+      <h2>找相似的歷史</h2>
+      <p className="muted small">勾選你看到的狀況（例如缺糧、欠債），找出歷史上類似的事。</p>
 
-      <fieldset className="conds">
-        <legend>場域</legend>
-        {index.fieldOptions.map((f) => <button key={f} className={`chip ${fields.includes(f) ? 'on' : ''}`} onClick={() => setFields(toggle(fields, f))}>{f}</button>)}
-      </fieldset>
-      {index.tagCategories.map((cat) => (
-        <fieldset key={cat.name} className="conds">
-          <legend>{cat.name}</legend>
-          {cat.tags.map((t) => (
-            <button key={t.tag} title={t.def} className={`chip ${tags.includes(t.tag) ? 'on' : ''}`} onClick={() => setTags(toggle(tags, t.tag))}>{t.tag}</button>
-          ))}
-        </fieldset>
+      {/* 條件分組：只展開前兩組，其他收合（有勾選的一直開著） */}
+      {[{ name: '場域', items: index.fieldOptions.map((f) => ({ tag: f, def: undefined as string | undefined })), on: fields, set: setFields },
+        ...index.tagCategories.map((c) => ({ name: c.name, items: c.tags, on: tags, set: setTags }))].map((g, i) => (
+        <details key={g.name} className="conds" open={i < 2 || g.items.some((t) => g.on.includes(t.tag)) || undefined}>
+          <summary>{g.name}（{g.items.length}）</summary>
+          {g.items.map((t) => <button key={t.tag} title={t.def} aria-pressed={g.on.includes(t.tag)} className={`chip ${g.on.includes(t.tag) ? 'on' : ''}`} onClick={() => g.set(toggle(g.on, t.tag))}>{t.tag}</button>)}
+        </details>
       ))}
       <fieldset className="conds">
         <legend>地區</legend>

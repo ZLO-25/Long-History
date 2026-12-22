@@ -8,7 +8,8 @@ import type { Card, Econ, Storyline } from '../types';
 import { scaleLinear, scaleLog } from 'd3-scale';
 import { fmtEcon, ENTITY_COLORS } from '../lib/format';
 import { makeBaseScale, BREAKS, MIN_YEAR, MAX_YEAR, ERAS, eraOf } from '../lib/timeScale';
-import { fmtYear, yr, TYPE_COLOR } from '../lib/format';
+import { fmtYear, yr, TYPE_COLOR, fmtRange } from '../lib/format';
+import { tipHtml } from '../lib/tip';
 import { EraBar } from './EraBar';
 import { regionOf, REGION_LABEL } from '../lib/lane';
 
@@ -60,6 +61,13 @@ export function Timeline({ cards: cardsIn, allCards, year, setYear, selectedId, 
   const [eraSel, setEraSel] = useState<string | null>(memo?.current ? memo.current.sel : 'all');
   const lastT = useRef<ZoomTransform>(zoomIdentity);
   const [hover, setHover] = useState<string | null>(null);
+  // 滑過或鍵盤聚焦事件時的提示框（小圖＋名稱＋年代）；位置用視窗座標，放得下就放上面
+  const [tip, setTip] = useState<{ c: Card; x: number; y: number; below: boolean } | null>(null);
+  const showTip = (c: Card, el: Element) => {
+    const r = el.getBoundingClientRect(), win = el.ownerDocument.defaultView ?? window, below = r.top < 180;
+    setHover(c.id); setTip({ c, x: Math.max(94, Math.min(win.innerWidth - 94, r.left + Math.min(r.width / 2, 90))), y: below ? r.bottom + 6 : r.top - 6, below });
+  };
+  const hideTip = () => { setHover(null); setTip(null); };
 
   useEffect(() => {
     const ro = new ResizeObserver(([e]) => setWidth(Math.max(320, e.contentRect.width)));
@@ -303,9 +311,9 @@ export function Timeline({ cards: cardsIn, allCards, year, setYear, selectedId, 
                 const sel = c.id === selectedId;
                 const rel = related.has(c.id);
                 return (
-                  <g key={c.id} className={`node ${sel ? 'sel' : ''} ${rel ? 'rel' : ''} ${fc ? (!sel && !rel && c.id !== focus ? 'dim' : '') : focusIds && !focusIds.includes(c.id) ? 'dim' : focusIds && !lanesDef ? 'rel' : ''}`} onClick={() => onOpen(c.id)}
-                    onMouseEnter={() => setHover(c.id)} onMouseLeave={() => setHover(null)} transform={`translate(${x0},${y})`}>
-                    <title>{`${c.summary_line}\n${fmtYear(c.time.start)}–${fmtYear(c.time.end)}`}</title>
+                  <g key={c.id} className={`node ${sel ? 'sel' : ''} ${rel ? 'rel' : ''} ${fc ? (!sel && !rel && c.id !== focus ? 'dim' : '') : focusIds && !focusIds.includes(c.id) ? 'dim' : focusIds && !lanesDef ? 'rel' : ''}`} onClick={() => { hideTip(); onOpen(c.id); }}
+                    onMouseEnter={(e) => showTip(c, e.currentTarget)} onMouseLeave={hideTip} onFocus={(e) => showTip(c, e.currentTarget)} onBlur={hideTip}
+                    tabIndex={0} role="button" aria-label={`${c.name}，${fmtRange(c.time.start, c.time.end)}`} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hideTip(); onOpen(c.id); } }} transform={`translate(${x0},${y})`}>
                     <rect width={x1 - x0} height={ROW_H - 6} rx={3} fill={TYPE_COLOR[c.type]} opacity={sel ? 1 : 0.85} />
                     <text x={Math.max(Math.max(x1 - x0, 6) + 4, lx - x0)} y={ROW_H - 9}>{label}</text>
                   </g>
@@ -367,6 +375,7 @@ export function Timeline({ cards: cardsIn, allCards, year, setYear, selectedId, 
           <text y={16} textAnchor="middle">{badgeText}</text>
         </g>
       </svg>
+      {tip && <div className={`tl-tip ${tip.below ? 'below' : ''}`} style={{ left: tip.x, top: tip.y }} role="tooltip" dangerouslySetInnerHTML={{ __html: tipHtml(tip.c) }} />}
       {m && <div className="econ-legend">
         {entities.map((e) => <span key={e}><i style={{ background: ecolor(e) }} />{e}</span>)}
         <span className="muted">● 估計／實測　○ 官方登記　橫條＝一段期間　方塊或直條＝數值範圍。只畫有來源的點，不連線、不補中間年份。</span>

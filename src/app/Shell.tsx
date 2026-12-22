@@ -14,7 +14,7 @@ import { findDive, diveMarks, diveRoutes, diveRouteColors, hasPowerVisual, power
 import { useIsMobile, useTabletPortrait } from '../lib/useIsMobile';
 import { useProgress, withRecall, type RecallRec } from '../learn/progress';
 import { scheduleUnit } from '../learn/review';
-import { historyOf, inHistory } from '../learn/util';
+import { historyOf, inHistory, todayLesson } from '../learn/util';
 import { LearnExtra } from '../learn/Extra';
 import { ensureCards, ensureUnits, cardLoaded, unitLoaded, coreReady, loadMatch, matchLoaded } from '../lib/detail';
 import { PeoplePanel, MapView, Timeline, HistoriesPage, LessonsPage, CurriculumPage, LessonTabs, MePage, AboutPage, UnitMeta, StorylineView, StorylineIndex, DiveView, DiveIndex, UnitPlayer, CardPage, HistoryPage, MyMap, LearnRecord, SimView, Capstone, PlacePanel, RoutePanel, ChainPanel, EconPanel, TodayPanel, StructureMatch, ChainList, TodayList, preload, TL_H } from '../chunks';
@@ -82,6 +82,9 @@ export function Shell({ index }: { index: Index }) {
   const byMap = useMemo(() => new Map(index.cards.map((c) => [c.id, c])), [index.cards]);
   const byId = useCallback((id: string) => byMap.get(id), [byMap]);
 
+  // ---- 今天的一課 ----
+  const [shuffle, setShuffle] = useState(0);
+  const lesson = todayLesson(index.units, (id) => !!p.units[id]?.done, shuffle);
   // ---- 年代 ----
   const [year, setYearRaw] = useState(() => {
     const y = Number(params.get('year'));
@@ -91,7 +94,7 @@ export function Shell({ index }: { index: Index }) {
     const ch = index.chains.find((x) => x.id === params.get('chain'));
     if (ch) return ch.start;
     const dv = findDive(index, params.get('dive') ?? '');
-    return dv ? diveYear(dv) : 1;
+    return dv ? diveYear(dv) : (initialView(params).kind === 'home' ? lesson?.at?.year : undefined) ?? 1;
   });
   const yearRef = useRef(year); yearRef.current = year;
   const setYear = useCallback((y: number) => setYearRaw(y), []);
@@ -102,11 +105,22 @@ export function Shell({ index }: { index: Index }) {
   const [eraPick, setEraPick] = useState<string | null>(null);
   const [allYears, setAllYears] = useState(false);
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
-  const [shuffle, setShuffle] = useState(0);
   const mapMemo = useRef<{ center: [number, number]; zoom: number } | null>(null);
   const tlMemo = useRef<{ range: [number, number] | null; sel: string | null } | null>(null);
   const [econMetric, setEconMetric] = useState<string | null>(null);
   const userYear = useRef(false);
+  // 首頁的地圖和年代跟著「今天的一課」走；網址帶了 year、或使用者自己動過地圖／年代之後就不再搶（按「換一課」除外，那是使用者要求的）
+  const userMap = useRef(false);
+  const followed = useRef<string>();
+  const [panTo, setPanTo] = useState<{ lat: number; lng: number; done: boolean } | null>(null);
+  useEffect(() => {
+    const at = lesson?.at;
+    if (view.kind !== 'home' || !at || followed.current === lesson.id) return;
+    if (!shuffle && (userYear.current || userMap.current || params.has('year'))) return;
+    followed.current = lesson.id;
+    setYear(at.year);
+    setPanTo({ lat: at.lat, lng: at.lng, done: false });
+  }, [view.kind, lesson?.id, shuffle]); // eslint-disable-line react-hooks/exhaustive-deps
   // 使用者自己選了年代（拖紅線、點刻度、按時代）：右欄切到「這個年代的事」
   const pickYear = useCallback(() => { userYear.current = true; setEraPick(null); setAllYears(false); setHomeTab('year'); }, []);
   const pickEra = useCallback((name: string | null) => { userYear.current = true; setEraPick(name); setAllYears(!name); setHomeTab('year'); }, []);
@@ -357,8 +371,8 @@ export function Shell({ index }: { index: Index }) {
       case 'me': return <MePage index={index} p={p} onGo={(k) => push(k === 'exam' ? { kind: 'exam', units: [] } : { kind: k })} />;
       case 'about': return <AboutPage index={index} onCurriculum={() => push({ kind: 'curriculum' })} />;
       case 'history': return h ? <HistoryPage index={index} h={h} cards={histCards} p={p} onUnit={openUnit} onCard={openCard} onHistory={chooseHistory} onSim={(id) => push({ kind: 'sim', id })} onDive={openDive} /> : null;
-      case 'unit': return unit ? <>{(p.units[unit.id]?.step ?? -1) < 0 && (unit.level || unit.curriculum?.length) ? <UnitMeta unit={unit} /> : null}<UnitPlayer key={unit.id} unit={unit} index={index} prog={p.units[unit.id]} setProg={(x) => { setUnit(unit.id, x); if (x.done && !p.units[unit.id]?.done) update((o) => scheduleUnit(o, unit)); }}
-        onCard={openCard} onUnit={openUnit} onSim={(id) => push({ kind: 'sim', id })} onFocus={setFocus} onHome={goHome} onTopic={openTopic} onStory={openStory} onDive={openDive} unitPeople={setUnitPeople} openPeople={openPeople} onMap={onMap} /></> : null;
+      case 'unit': return unit ? <UnitPlayer key={unit.id} unit={unit} meta={<UnitMeta unit={unit} />} index={index} prog={p.units[unit.id]} setProg={(x) => { setUnit(unit.id, x); if (x.done && !p.units[unit.id]?.done) update((o) => scheduleUnit(o, unit)); }}
+        onCard={openCard} onUnit={openUnit} onSim={(id) => push({ kind: 'sim', id })} onFocus={setFocus} onHome={goHome} onTopic={openTopic} onStory={openStory} onDive={openDive} unitPeople={setUnitPeople} openPeople={openPeople} onMap={onMap} /> : null;
       case 'card': { const c = byId(view.id); return c ? cardPage(c) : null; }
       case 'mymap': return <MyMap index={index} cards={index.cards} p={p} onCard={openCard} onUnit={openUnit} onRecord={() => push({ kind: 'record' })} />;
       case 'record': return <LearnRecord index={index} p={p} update={update} onUnit={openUnit} onReset={() => { reset(); goHome(); }} />;
@@ -411,7 +425,8 @@ export function Shell({ index }: { index: Index }) {
   const home = layout === 'home';
   const mapCards = home ? visible : histCards;
   const map = !coreOk ? <div className="map-skel" /> : <MapView index={index} cards={mapCards} bgCards={home ? undefined : bgCards} year={year} compact={phone} home={home ? null : histBox}
-    memo={home ? mapMemo : undefined} highlight={hl} power={activePower ? { file: activePower.file, title: activePower.title, legend: activeDive?.power_ui?.legend, files: activeDive?.power_maps.map((x) => x.file) } : null} onCard={(id) => openCard(id)}
+    memo={home ? mapMemo : undefined} highlight={hl}
+    today={home && lesson?.at ? { ...lesson.at, title: lesson.title, onOpen: () => openUnit(lesson.id) } : null} panTo={home ? panTo : null} onUserMove={() => { userMap.current = true; }} power={activePower ? { file: activePower.file, title: activePower.title, legend: activeDive?.power_ui?.legend, files: activeDive?.power_maps.map((x) => x.file) } : null} onCard={(id) => openCard(id)}
     trail={selected?.type === 'person' ? selected.place.locations.filter((l) => typeof l.year === 'number').map((l) => ({ lat: l.lat, lng: l.lng, year: l.year!, name: l.name_ancient })) : null}
     onPlace={(key) => { const here = mapCards.filter((c) => c.place.locations.some((l) => l.key === key)); if (here.length === 1) openCard(here[0].id); else if (here.length) openPlace(key); }}
     onRoute={openRoute} chain={activeChain ? { chain: activeChain, t: chainT } : null}
@@ -429,7 +444,7 @@ export function Shell({ index }: { index: Index }) {
 
   // ---- 選單 ----
   const tools: MenuItem[] = [
-    { label: '結構對照', desc: '挑幾個條件，找出不同時代的相似事件', onClick: () => push({ kind: 'match', tags: [] }) },
+    { label: '找相似的歷史', desc: '勾幾個狀況，找出歷史上類似的事', onClick: () => push({ kind: 'match', tags: [] }) },
     { label: '#標籤', desc: '同一件事物從古到今的路徑', onClick: () => push({ kind: 'topics' }) },
     { label: '經濟曲線', desc: '白銀、人口、工資的長期變化', onClick: () => { const s = index.econ.series[0]; if (s) push({ kind: 'econ', series: s.id, point: 0 }); } },
     { label: '物資鏈', desc: '看一樣東西從產地走到哪裡', onClick: () => push({ kind: 'chain', id: '' }) },
@@ -451,7 +466,7 @@ export function Shell({ index }: { index: Index }) {
 
   const homePanel = <HomePanel index={index} p={p} tab={homeTab} setTab={setHomeTab} tools={tools} onUnit={openUnit} onCard={openCard} onIntroSeen={() => update((o) => ({ ...o, seenIntro: true }))}
     onRecord={() => push({ kind: 'record' })} onReview={() => push({ kind: 'review' })} onExam={() => push({ kind: 'exam', units: [] })} onLessons={() => push({ kind: 'lessons' })}
-    shuffle={shuffle} setShuffle={setShuffle} cards={visible} filters={filters} setFilters={setFilters} year={year} eraPick={eraPick} allYears={allYears} setAllYears={setAllYears} />;
+    lesson={lesson} shuffle={shuffle} setShuffle={setShuffle} cards={visible} filters={filters} setFilters={setFilters} year={year} eraPick={eraPick} allYears={allYears} setAllYears={setAllYears} />;
 
   // 上課、故事、我的這幾個主選單頁不需要「← 返回」
   const showBack = stack.length > 1 && !searching && !['lessons', 'dives', 'histories', 'stories', 'me'].includes(view.kind);

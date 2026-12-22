@@ -11,7 +11,9 @@ import { labelLayer } from '../lib/labelLayer';
 import { biHtml, biParts, cardEn, setNameTable } from '../lib/bilingual';
 import './peoples.css';
 import { loadPeoples, loadPeopleGeo, loadPeopleLangs, PEOPLE_INTRO, PEOPLE_MIGS, MIG_PREFIX, isMigView, type Peoples, type PLang, type PFamily, type PMigration } from '../lib/peoples';
-import { activeAt, fmtYear, KIND_LABEL, METHOD_LABEL, SEG_LABEL, ERA_LABEL, eraOf, roadInEra, TYPE_COLOR } from '../lib/format';
+import { activeAt, fmtYear, KIND_LABEL, METHOD_LABEL, SEG_LABEL, ERA_LABEL, eraOf, roadInEra, TYPE_COLOR, TYPE_ICON, fmtRange } from '../lib/format';
+import { tipHtml, escHtml } from '../lib/tip';
+import { thumbUrl } from '../lib/thumb';
 
 interface Props {
   index: Index; cards: Card[]; year: number;
@@ -25,6 +27,9 @@ interface Props {
   bgCards?: Card[]; home?: [[number, number], [number, number]] | null;
   /** 記住中心與縮放（首頁離開再回來要一樣） */
   memo?: MutableRefObject<{ center: [number, number]; zoom: number } | null>;
+  /** 首頁：「今天的一課」的標記；panTo＝要移過去的地方（移過就標 done）；onUserMove＝使用者自己動過地圖 */
+  today?: { lat: number; lng: number; name: string; title: string; onOpen: () => void } | null;
+  panTo?: { lat: number; lng: number; done: boolean } | null; onUserMove?: () => void;
   // 深入專題：主視覺（勢力圖／領土圖，public/data/dives/<file>）；人物卡的人生軌跡（依年份連線）
   power?: { file: string; title: string; legend?: string; files?: string[] } | null; onCard?: (id: string) => void;
   trail?: { lat: number; lng: number; year: number; name: string }[] | null;
@@ -61,7 +66,7 @@ const loadPower = (file: string) => {
 // 古道資料（data/awmc-roads.geojson）的範圍：[南, 西], [北, 東]
 const ROADS_BOUNDS = L.latLngBounds([23.9, -9.3], [56.6, 52.9]);
 
-export function MapView({ index, cards, year, highlight, onPlace, onRoute, compact, chain, todayOn, setTodayOn, onToday, todaySel, bgCards, home, memo, power, onCard, trail, peoples }: Props) {
+export function MapView({ index, cards, year, highlight, onPlace, onRoute, compact, chain, todayOn, setTodayOn, onToday, todaySel, bgCards, home, memo, power, onCard, trail, peoples, today, panTo, onUserMove }: Props) {
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map>();
   const topicZoom = useRef<() => void>(() => {});
@@ -71,6 +76,8 @@ export function MapView({ index, cards, year, highlight, onPlace, onRoute, compa
   const canvasR = useRef<{ borders: L.Canvas; roads: L.Canvas; peoples: L.Canvas; plangs: L.Canvas }>();
   const cb = useRef({ onPlace, onRoute, onToday, onCard, onPeople: peoples?.onPick });
   cb.current = { onPlace, onRoute, onToday, onCard, onPeople: peoples?.onPick };
+  const userMove = useRef(onUserMove); userMove.current = onUserMove;
+  const todayRef = useRef(today); todayRef.current = today;
   const peoplesOn = !!peoples?.on;
   const peopleSel = peoples?.sel ?? null;
   const migView = peoplesOn && isMigView(peopleSel);
@@ -105,6 +112,7 @@ export function MapView({ index, cards, year, highlight, onPlace, onRoute, compa
     const m = L.map(el.current!, { zoomControl: true, worldCopyJump: true, preferCanvas: false, zoomSnap: 0.5 }).setView(memo?.current?.center ?? (compact ? [38, 18] : [39, 20]), memo?.current?.zoom ?? 4);
     m.on('moveend', () => { const r = memoRef.current; if (!r || m.getSize().x <= 60) return; const c = m.getCenter(); r.current = { center: [c.lat, c.lng], zoom: m.getZoom() }; });
     m.setMaxZoom(12);
+    for (const ev of ['pointerdown', 'wheel', 'keydown']) m.getContainer().addEventListener(ev, () => userMove.current?.(), { passive: true });
     // 底圖不帶文字，地名由 labelLayer 畫成繁中＋英文（見 lib/basemap.ts、lib/labelLayer.ts）
     m.attributionControl.setPrefix(false).addAttribution('疆域 historical-basemaps｜古道 AWMC／Barrington Atlas｜古地名 Pleiades');
     addBasemap(m);
@@ -136,6 +144,27 @@ export function MapView({ index, cards, year, highlight, onPlace, onRoute, compa
     if (memo && !wasHome.current && m && back) { m.stop(); m.invalidateSize({ animate: false }); m.setView(back.center, back.zoom, { animate: false }); }
     wasHome.current = !!memo;
   }, [!!memo]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // 「今天的一課」：第一次直接移過去，按「換一課」時飛過去
+  const panned = useRef(false);
+  useEffect(() => {
+    const m = map.current;
+    if (!m || !panTo || panTo.done) return;
+    panTo.done = true;
+    const z = Math.min(Math.max(m.getZoom(), 4), 5);
+    if (panned.current && m.getSize().x > 60) m.flyTo([panTo.lat, panTo.lng], z, { duration: 0.6 });
+    else m.setView([panTo.lat, panTo.lng], z, { animate: false });
+    panned.current = true;
+  }, [panTo]);
+  useEffect(() => {
+    const m = map.current;
+    if (!m || !today) return;
+    const label = `今天的一課：${today.title}（${today.name}）`;
+    const pin = L.marker([today.lat, today.lng], { icon: L.divIcon({ className: 'today-pin', html: '<span class="tp"><span class="tp-label">📖 今天的一課</span><span class="tp-pin"></span></span>', iconSize: [0, 0] }), zIndexOffset: 1000, keyboard: true })
+      .bindTooltip(escHtml(label), { direction: 'bottom', offset: [0, 10] }).on('click', () => todayRef.current?.onOpen()).addTo(m);
+    pin.getElement()?.setAttribute('aria-label', label);
+    return () => { pin.remove(); };
+  }, [today?.lat, today?.lng, today?.title]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // 疆域：選「不晚於目前年代」的最近快照
   const snap = useMemo(() => {
@@ -260,12 +289,14 @@ export function MapView({ index, cards, year, highlight, onPlace, onRoute, compa
     const g = layers.current?.places, m = map.current;
     if (!g || !m) return;
     g.clearLayers();
+    m.closePopup();
+    const touch = window.matchMedia('(hover: none)').matches || !!compact;
     // 不屬於目前這個史的卡，只畫灰色小點當背景
     const own = new Set(places.map((p) => p.key));
     if (zoom >= 5) for (const c of bgCards ?? []) for (const l of c.place.locations) {
       if (own.has(l.key)) continue;
       L.circleMarker([l.lat, l.lng], { radius: 3, color: '#999', weight: 1, fillColor: '#bbb', fillOpacity: 0.6, interactive: true })
-        .bindTooltip(`${c.name} <span class="en">${cardEn(c)}</span>（其他史）`).addTo(g);
+        .bindTooltip(`${tipHtml(c)}<span class="en">${cardEn(c)}</span>（其他史）`).addTo(g);
     }
     const marker = (p: (typeof places)[number], on: boolean, off: boolean) => {
       const act = p.cards.filter((c) => activeAt(c, year));
@@ -275,9 +306,13 @@ export function MapView({ index, cards, year, highlight, onPlace, onRoute, compa
         color: '#fff', weight: off || !on ? 0.5 : 1.5, fillColor: TYPE_COLOR[main], fillOpacity: off ? 0.18 : on ? 0.95 : 0.3,
         dashArray: p.precision === 'schematic' ? '2 2' : undefined,
       });
-      mk.bindTooltip(`${biHtml(p.name)}（今 ${biHtml(p.modern)}）・${p.cards.length} 張卡${p.precision === 'schematic' ? '・位置示意' : ''}`);
+      const shown = act.find((c) => c.thumb) ?? act[0] ?? p.cards.find((c) => c.thumb) ?? p.cards[0];
+      mk.bindTooltip(`${tipHtml(shown)}${biHtml(p.name)}（今 ${biHtml(p.modern)}）・${p.cards.length} 張卡${p.precision === 'schematic' ? '・位置示意' : ''}`, { direction: 'top' });
       mk.on('click', () => cb.current.onPlace(p.key));
       mk.addTo(g);
+      // 目前這一年的點可以用鍵盤 Tab 到（焦點上去就出現提示框，Enter 打開）
+      const el = on && !off ? (mk.getElement() as SVGElement | undefined) : undefined;
+      el?.setAttribute('tabindex', '0'); el?.setAttribute('role', 'button'); el?.setAttribute('aria-label', `${p.name}：${shown.name}`);
     };
     if (dimKeys) for (const p of places) marker(p, p.cards.some((c) => activeAt(c, year)), !dimKeys.has(p.key)); // 專題頁：不屬於專題的地點調淡
     else {
@@ -294,10 +329,25 @@ export function MapView({ index, cards, year, highlight, onPlace, onRoute, compa
         const n = new Set(q.items.flatMap((p) => p.cards.filter((c) => activeAt(c, year)))).size;
         const first = q.items[0];
         if (n === 1) { marker(first, true, false); continue; } // 同一張卡的幾個地點靠在一起：畫一個點就好
-        L.marker([first.lat, first.lng], { icon: L.divIcon({ className: 'place-cluster', html: `<span>${n}</span>`, iconSize: [30, 30] }), keyboard: false })
-          .bindTooltip(`${q.items.slice(0, 4).map((p) => biHtml(p.name)).join('、')}${q.items.length > 4 ? '…' : ''}：${n} 張卡，點一下放大`)
-          .on('click', () => m.flyToBounds(L.latLngBounds(q.items.map((p) => [p.lat, p.lng] as [number, number])), { maxZoom: Math.min(8, zoom + 2), padding: [60, 60], duration: 0.6 }))
-          .addTo(g);
+        const here = [...new Set(q.items.flatMap((p) => p.cards.filter((c) => activeAt(c, year))))];
+        const zoomIn = () => { m.closePopup(); m.flyToBounds(L.latLngBounds(q.items.map((p) => [p.lat, p.lng] as [number, number])), { maxZoom: Math.min(8, zoom + 2), padding: [60, 60], duration: 0.6 }); };
+        const mk = L.marker([first.lat, first.lng], { icon: L.divIcon({ className: 'place-cluster', html: `<span>${n}</span>`, iconSize: [30, 30] }), keyboard: true });
+        if (touch) {
+          // 手機：第一次點先列出這一處的卡（可直接開），再點一次泡泡（或按「放大地圖」）才放大
+          const popup = L.popup({ maxHeight: 220, minWidth: 220, className: 'cluster-pop' });
+          mk.on('click', () => {
+            if (popup.isOpen()) return zoomIn();
+            const box = document.createElement('div');
+            box.innerHTML = here.map((c) => `<button type="button" data-id="${escHtml(c.id)}">${c.thumb ? `<img src="${escHtml(thumbUrl(c.thumb, 120))}" alt="" width="48" height="48" loading="lazy">` : `<i aria-hidden="true">${TYPE_ICON[c.type]}</i>`}<span><b>${escHtml(c.name)}</b><small>${escHtml(fmtRange(c.time.start, c.time.end))}</small></span></button>`).join('') + '<button type="button" class="cp-zoom">🔍 放大地圖</button>';
+            box.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('button'); if (!b) return; if (b.dataset.id) cb.current.onCard?.(b.dataset.id); else zoomIn(); });
+            popup.setLatLng(mk.getLatLng()).setContent(box).openOn(m);
+          });
+        } else {
+          const shown = here.find((c) => c.thumb) ?? here[0];
+          mk.bindTooltip(`${shown ? tipHtml(shown) : ''}${q.items.slice(0, 4).map((p) => biHtml(p.name)).join('、')}${q.items.length > 4 ? '…' : ''}：${n} 張卡，點一下放大`, { direction: 'top', offset: [0, -14] }).on('click', zoomIn);
+        }
+        mk.addTo(g);
+        mk.getElement()?.setAttribute('aria-label', `${q.items[0].name}一帶：${n} 張卡`);
       }
     }
     // 鍵盤：地圖上幾百個圓點不放進 Tab 順序（同一批卡在清單、專題頁都能用鍵盤開）

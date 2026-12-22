@@ -53,3 +53,13 @@ export function pickUnits<U extends { id: string; histories: string[]; minutes: 
   for (const u of sorted) if (!out.includes(u)) { out.push(u); if (out.length >= n) break; }
   return out;
 }
+
+/** 今天是第幾天（當地時間） */
+const dayNo = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+/** 「今天的一課」：必讀 45 分鐘以內、國中或國高中皆可、有封面圖、還沒做完的課裡每天輪一課；shuffle＝按了幾次「換一課」 */
+export function todayLesson(units: Unit[], done: (id: string) => boolean, shuffle: number): Unit | undefined {
+  const fit = units.filter((u) => u.img && mustMin(u) <= 45 && (u.level === '國中' || u.level === '皆可'));
+  const fresh = fit.filter((u) => !done(u.id));
+  const pool = fresh.length ? fresh : fit.length ? fit : units;
+  return pool.length ? pool[(dayNo() + shuffle * 7) % pool.length] : undefined;
+}

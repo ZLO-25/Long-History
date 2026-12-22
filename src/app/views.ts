@@ -89,5 +89,5 @@ export const VIEW_TITLE: Record<View['kind'], string> = {
   home: '地圖時間軸', history: '史', unit: '課', card: '卡片', mymap: '我的歷史地圖', record: '我的學習紀錄', sim: '模擬', topic: '主題路徑', topics: '#標籤',
   story: '故事線', stories: '故事線', dive: '深入專題', dives: '深入專題', peoples: '人群', sheet: '學習單', export: '匯出作答', teacher: '老師檢視', review: '今天的複習', exam: '段考複習',
   histories: '依地區與主題', lessons: '全部的課', curriculum: '課綱對照', me: '我的', about: '關於這個網站',
-  place: '地點', route: '路線', match: '結構對照', chain: '物資鏈', econ: '經濟曲線', today: '今日對照', map: '地圖', timeline: '時間軸',
+  place: '地點', route: '路線', match: '找相似的歷史', chain: '物資鏈', econ: '經濟曲線', today: '今日對照', map: '地圖', timeline: '時間軸',
 };

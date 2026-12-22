@@ -26,6 +26,8 @@ const STEP_LABEL: Record<Step['type'], string> = {
   mapq: '看地圖回答', sources2: '兩份史料對讀', image: '圖像史料', transfer: '換個案例試試',
 };
 
+import { Cover } from '../components/Cover';
+
 interface Props {
   unit: Unit; index: Index; prog: UnitProgress | undefined; setProg: (p: Partial<UnitProgress>) => void;
   onCard: (id: string, section?: string) => void; onUnit: (id: string) => void; onSim: (id: string) => void;
@@ -36,9 +38,11 @@ interface Props {
   unitPeople?: (id: string | null) => void; openPeople?: (id: string) => void;
   /** 手機：切到地圖分頁 */
   onMap?: () => void;
+  /** 封面上的年級與課綱小欄 */
+  meta?: React.ReactNode;
 }
 
-export function UnitPlayer({ unit: u, index, prog, setProg, onCard: onCardRaw, onUnit, onFocus, onHome, onTopic, topicCount, onStory, onDive, unitPeople, openPeople, onMap }: Props) {
+export function UnitPlayer({ unit: u, index, prog, setProg, onCard: onCardRaw, onUnit, onFocus, onHome, onTopic, topicCount, onStory, onDive, unitPeople, openPeople, onMap, meta }: Props) {
   // ref 也可以寫 peoples:<頁>（例如 peoples:Taiwan），按了回到人群圖層那一頁
   const onCard = (id: string, section?: string) => (id.startsWith('peoples:') ? openPeople?.(id.slice(8)) : onCardRaw(id, section));
   // 這一課屬於哪個專題（從 index.dives 的 units 清單算），第幾課、下一課
@@ -179,6 +183,17 @@ export function UnitPlayer({ unit: u, index, prog, setProg, onCard: onCardRaw, o
     catch { window.prompt('複製這個連結：', url); }
   };
 
+  const isCover = !s && !brk;
+  const diveLine = dive && lessonNo >= 0 && (
+      <p className="unit-dive"><span className="ud-pos">深入專題「{dive.title}」第 {lessonNo + 1}／{lessons.length} 課</span>
+        {onDive && <button className="link small" onClick={() => onDive(dive.id)}>看深入專題頁</button>}
+        {nextLesson && <button className="chip ud-next" onClick={() => onUnit(nextLesson.id)}>下一課：《{nextLesson.title}》 →</button>}</p>
+  );
+  const titleRow = (
+    <div className="unit-title-row"><h2>{u.title}</h2><div className="copy-menu"><button className="btn sm" onClick={() => (step >= 0 ? setMenu(!menu) : copyLink())} aria-expanded={step >= 0 ? menu : undefined} title="複製這一課的連結，可以傳給同學或老師">{copied ? '✓ 已複製' : '🔗 複製連結'}</button>
+      {menu && step >= 0 && <div className="copy-pop" role="menu"><button className="btn sm" role="menuitem" onClick={() => copyLink()}>這一課的連結</button><button className="btn sm" role="menuitem" onClick={() => copyLink(`${baseUrl}&step=${step + 1}`)}>從第 {step + 1} 步開始的連結</button></div>}</div></div>
+  );
+
   const body = (() => {
     if (brk) return (
       <div className="half-break">
@@ -194,15 +209,17 @@ export function UnitPlayer({ unit: u, index, prog, setProg, onCard: onCardRaw, o
     );
     if (!s) return (
       <div className="unit-intro">
+        <Cover className="unit-cover" t={u.img} type={u.ct} alt={u.imgAlt} kind={u.imgKind} by={u.imgBy} lazy={false} />
+        {titleRow}
         <p className="mystery-big">❓ {u.mystery}</p>
-        {u.teaser && <p>{u.teaser}</p>}
-        <h3>學完你會</h3>
-        <ul>{u.goals.map((g) => <li key={g}>{g}</li>)}</ul>
         <p className="muted">必讀約 {mustMin(u)} 分鐘{allMin(u) > mustMin(u) && <>・全部讀完約 {allMin(u)} 分鐘</>}・{u.steps.length} 步・可以隨時離開，進度會記在這台瀏覽器</p>
         <div className="row">
           <button className="btn primary big" onClick={() => go(prog?.step != null && prog.step > 0 ? prog.step : 0)}>{prog?.step != null && prog.step > 0 ? `從第 ${prog.step + 1} 步繼續（${partOf(prog.step) || '接著做'}）` : long ? '開始上半段' : '開始'}</button>
           {long && !(prog?.step != null && prog.step >= half) && <button className="btn big" onClick={() => { setCover(false); setBrk(false); setProg({ step: half, seen: [...seenSet(prog)] }); }}>直接做下半段</button>}
         </div>
+        {u.teaser && <p>{u.teaser}</p>}
+        <h3>學完你會</h3>
+        <ul>{u.goals.map((g) => <li key={g}>{g}</li>)}</ul>
         <details className="unit-outline"><summary>看全部 {u.steps.length} 步</summary>
         {(long ? [[0, half], [half, n]] : [[0, n]]).map(([a, b], k) => (
           <div key={k} className="half-block">
@@ -213,6 +230,8 @@ export function UnitPlayer({ unit: u, index, prog, setProg, onCard: onCardRaw, o
           </div>
         ))}
         </details>
+        {diveLine}
+        {meta}
         <p className="cover-print no-print"><LLink q={{ unit: u.id, print: 'sheet' }} className="btn sm" title="印出題目與作答線（不含答案），可以發給全班">🖨 印學習單</LLink> <LLink q={{ unit: u.id, print: 'key' }} className="btn sm" title="印出正解、解析與參考說法（給老師）">印解答（教師用）</LLink></p>
         {long && <p className="muted small">一節課做不完沒關係：做完上半段會有中場休息，進度自動存好，下次從下半段接著做。</p>}
       </div>
@@ -330,13 +349,7 @@ export function UnitPlayer({ unit: u, index, prog, setProg, onCard: onCardRaw, o
   return (
     <div className="unit" ref={top}>
       <div className="unit-head">
-        {dive && lessonNo >= 0 && (
-          <p className="unit-dive"><span className="ud-pos">深入專題「{dive.title}」第 {lessonNo + 1}／{lessons.length} 課</span>
-            {onDive && <button className="link small" onClick={() => onDive(dive.id)}>看深入專題頁</button>}
-            {nextLesson && <button className="chip ud-next" onClick={() => onUnit(nextLesson.id)}>下一課：《{nextLesson.title}》 →</button>}</p>
-        )}
-        <div className="unit-title-row"><h2>{u.title}</h2><div className="copy-menu"><button className="btn sm" onClick={() => (step >= 0 ? setMenu(!menu) : copyLink())} aria-expanded={step >= 0 ? menu : undefined} title="複製這一課的連結，可以傳給同學或老師">{copied ? '✓ 已複製' : '🔗 複製連結'}</button>
-          {menu && step >= 0 && <div className="copy-pop" role="menu"><button className="btn sm" role="menuitem" onClick={() => copyLink()}>這一課的連結</button><button className="btn sm" role="menuitem" onClick={() => copyLink(`${baseUrl}&step=${step + 1}`)}>從第 {step + 1} 步開始的連結</button></div>}</div></div>
+        {!isCover && <>{diveLine}{titleRow}</>}
         {step >= 0 && <div className="progress" aria-label={`第 ${step + 1} 步，共 ${u.steps.length} 步`}>
           {u.steps.map((x, i) => <button key={i} className={`pdot ${seenSet(prog).has(i) && !(i === step && !brk) ? 'done' : ''} ${i === step && !brk ? 'on' : ''} ${long && i === half ? 'half-start' : ''}`} title={`${i + 1}. ${stepName(x)}${long ? `（${partOf(i)}）` : ''}`} onClick={() => jump(i)} />)}
         </div>}

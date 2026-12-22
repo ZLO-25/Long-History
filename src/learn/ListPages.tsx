@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import type { History, Index, Storyline, Unit } from '../types';
 import type { Progress } from './progress';
 import { LevelTag, MysteryList } from './MysteryList';
-import { hasLevels, levelMatch, unitsOf, type LevelPick } from './util';
+import { hasLevels, levelMatch, mustMin, unitsOf, type LevelPick } from './util';
 import { useCurriculum } from '../lib/curriculum';
 import { LLink } from './nav';
 import { homeReview } from './review';
@@ -121,7 +121,7 @@ export function LessonsPage({ index, p, onUnit, onCurriculum, onExam }: { index:
   return (
     <div className="lists-page">
       <h2>全部 {index.units.length} 課</h2>
-      <p className="muted">每一課從一個問題開始，必讀約 5–25 分鐘。{onCurriculum && <button className="link" onClick={onCurriculum}>想對照課綱？看課綱對照 →</button>}</p>
+      <p className="muted">每一課從一個問題開始，必讀約 {Math.min(...index.units.map(mustMin))}–{Math.max(...index.units.map(mustMin))} 分鐘。{onCurriculum && <button className="link" onClick={onCurriculum}>想對照課綱？看課綱對照 →</button>}</p>
       {onExam && <p><button className="btn" onClick={onExam}>📝 段考複習</button> <span className="muted small">勾幾課，只出題，不用讀卡片</span></p>}
       <div className="filter-row"><span className="muted small">地區</span>
         <div className="seg" role="group" aria-label="地區">{REGIONS.map(([k, l]) => <button key={k} className={region === k ? 'on' : ''} aria-pressed={region === k} onClick={() => setRegion(k)}>{l}</button>)}</div></div>
@@ -129,7 +129,7 @@ export function LessonsPage({ index, p, onUnit, onCurriculum, onExam }: { index:
         <div className="seg" role="group" aria-label="年級">{LEVEL_TABS.map(([k, l]) => <button key={k} className={lv === k ? 'on' : ''} aria-pressed={lv === k} onClick={() => setLv(k)}>{l}</button>)}</div></div>
       {lv !== 'all' && !any && <p className="muted small">年級標示還在整理，先顯示全部。</p>}
       <p className="muted small" aria-live="polite">{list.length} 課</p>
-      {list.length ? <MysteryList units={list} p={p} onUnit={onUnit} /> : <p className="muted">這個組合還沒有課。換一個地區或年級試試。</p>}
+      {list.length ? <MysteryList units={list} p={p} onUnit={onUnit} grid /> : <p className="muted">這個組合還沒有課。換一個地區或年級試試。</p>}
     </div>
   );
 }

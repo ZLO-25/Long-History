@@ -224,3 +224,6 @@
 .sr-act.dive small { color: #7a1f1f; font-weight: 500; display: block; }
 .sr-act.dive:hover { background: #f6dccf; border-color: #9b2c2c; }
 @media (max-width: 700px) { .sr-act.dive { flex: 1 1 100%; } }
+
+/* 每節的圖：翻頁時不要被切成兩頁 */
+.sr-img { margin: .6em 0; break-inside: avoid; }

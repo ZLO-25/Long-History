@@ -1,13 +1,15 @@
 // 故事閱讀頁：每條故事線一篇 5–25 分鐘可以一口氣讀完的文章（docs/stories.md）。
 // 預設「下拉」：一頁往下滑，寬螢幕右邊固定列出每一節的大標（目前讀到的那節會亮起）；「Aa 顯示」可以改成「翻頁」（像書一樣一頁一頁翻）。
 // 上方有進度條、剩餘時間、目錄、顯示設定（下拉／翻頁、字級、出處）；每節結尾有「記住」一句話，文末有「考考自己」。
-// 研究模式與學習模式共用；全文打開才下載（public/data/stories/<id>.json）。
+// 全文打開才下載（public/data/stories/<id>.json）。
 import { lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 import type { Card, Index, StoryDoc, Storyline } from '../types';
 import { fmtRange, TYPE_COLOR, TYPE_ICON } from '../lib/format';
 import { THEME_LABEL, useThemePref, type ThemePref } from '../lib/theme';
+import { CardImages } from './Images';
+import { ensureCards } from '../lib/detail';
 import { readStoryRecall, saveStoryRecall, type RecallRec } from '../learn/progress';
 import './story-reader.css';
 import './story-map.css';
@@ -151,9 +153,11 @@ interface BodyProps {
   doc: StoryDoc; byId: Map<string, Card>; stopNo: Map<string, number>; pm: PlaceMatch | null;
   onOpen: (id: string) => void;
   rec: Record<string, RecallRec>; reveal: (i: number) => void; rate: (i: number, v: 0 | 1 | 2) => void;
+  /** 每一節要附圖的那張卡（卡片內文到了才畫得出來） */
+  pics: (string | null)[];
 }
 /** 全文各節：捲動時工具列與進度一直在變，這一塊用 memo 擋住，不跟著重畫 */
-const StoryBody = memo(function StoryBody({ doc, byId, stopNo, pm, onOpen, rec, reveal, rate }: BodyProps) {
+const StoryBody = memo(function StoryBody({ doc, byId, stopNo, pm, onOpen, rec, reveal, rate, pics }: BodyProps) {
   const plan = useMemo(() => quizPlan(doc.sections.length, doc.recall?.length ?? 0), [doc]);
   const stopChip = (id: string) => {
     const c = byId.get(id);
@@ -165,6 +169,7 @@ const StoryBody = memo(function StoryBody({ doc, byId, stopNo, pm, onOpen, rec, 
     <section key={i} className="sr-sec" aria-labelledby={`sr-h-${i}`}>
       <h2 id={`sr-h-${i}`} data-b=""><span className="sr-sec-n" aria-hidden>{i + 1}</span>{s.title}</h2>
       {s.cards.length > 0 && <div className="sr-stops" aria-label="這一節講的站">{s.cards.map(stopChip)}</div>}
+      {(() => { const im = byId.get(pics[i] ?? '')?.images?.[0]; return im && <div className="sr-img"><CardImages images={[im]} compact /></div>; })()}
       {s.blocks.map((b, j) => b.kind === 'quote'
         ? <blockquote key={j} data-b="" data-pl={placesIn(b.text, pm)}><Inline text={b.text} doc={doc} pm={pm} seen={new Set()} /></blockquote>
         : b.kind === 'key'
@@ -226,7 +231,7 @@ interface ReaderProps {
   onOpen: (id: string) => void;
   onStory?: (id: string) => void;
   onDive?: (id: string) => void;
-  /** 學習模式：考考自己的作答存進學習進度（saved＝這篇故事已存的；save＝存一題，null＝清掉）。研究模式沒給，閱讀頁自己讀寫 localStorage */
+  /** 考考自己的作答存進學習進度（saved＝這篇故事已存的；save＝存一題，null＝清掉）。沒給時閱讀頁自己讀寫 localStorage */
   recall?: { saved: Record<string, RecallRec>; save: (i: number, rec: RecallRec | null) => void };
 }
 
@@ -268,6 +273,17 @@ export function StoryReader({ story, index, onClose, onOpen, onStory, onDive, re
   const byId = useMemo(() => new Map(index.cards.map((c) => [c.id, c])), [index]);
   const stopNo = useMemo(() => new Map(story.stops.map((x, i) => [x.id, i + 1])), [story]);
 
+  // 每一節自動帶入對應卡片的第一張圖；一篇裡同一張圖只出現一次
+  const pics = useMemo(() => {
+    const used = new Set<string>();
+    return (doc?.sections ?? []).map((s) => {
+      const id = s.cards.find((c) => { const t = byId.get(c)?.thumb; return t && !used.has(t); });
+      if (id) used.add(byId.get(id)!.thumb!);
+      return id ?? null;
+    });
+  }, [doc, byId]);
+  useEffect(() => { ensureCards(pics, true); }, [pics]);
+  const picsN = pics.filter((id) => byId.get(id ?? '')?.images?.length).length;
   useEffect(() => { let on = true; setDoc(null); setFailed(false); restored.current = false; anchor.current = 0; setRecLocal(readStoryRecall(story.id)); setSrcOpen(false); setResumed(false); setFocus(null); setHot(''); loadStory(story.id).then((d) => on && setDoc(d)).catch(() => on && setFailed(true)); return () => { on = false; }; }, [story.id]);
 
   // 讓外層寫網址時知道閱讀頁開著（子元件的 effect 先跑，外層才寫網址）
@@ -425,14 +441,14 @@ export function StoryReader({ story, index, onClose, onOpen, onStory, onDive, re
     if (paged) { layoutKey.current = ''; view.current.scrollTop = 0; relayout(); }
     else {
       // 展開答案或來源只是內容變長，畫面留在原地；換字級、出處、模式或剛載入才回到原本那一段
-      const key = `${story.id}|${size}|${cite}|${paged}`;
+      const key = `${story.id}|${size}|${cite}|${paged}|${picsN}`;
       const moved = key !== layoutKey.current; layoutKey.current = key;
       endAnim(false); compute();
       const t = lay.current?.blocks[anchor.current];
       if (moved && t !== undefined && anchor.current > 0) view.current.scrollTop = t;
       measure();
     }
-  }, [doc, size, cite, paged, rec, srcOpen, relayout, measure, compute, endAnim, story.id]);
+  }, [doc, size, cite, paged, rec, srcOpen, picsN, relayout, measure, compute, endAnim, story.id]);
 
   useEffect(() => {
     const v = view.current;
@@ -535,7 +551,7 @@ export function StoryReader({ story, index, onClose, onOpen, onStory, onDive, re
   const bump = (d: number) => setSize((v) => { const n = Math.max(0, Math.min(SIZES.length - 1, v + d)); lsSet(SIZE_KEY, String(n)); return n; });
   const toggleCite = () => setCite((v) => { lsSet(CITE_KEY, v ? '0' : '1'); return !v; });
   const setMode = (p: boolean) => { lsSet(MODE_KEY, p ? 'page' : 'scroll'); setPaged(p); };
-  // 考考自己：看答案、自評都立刻存（學習模式進 useProgress，研究模式直接寫 localStorage）
+  // 考考自己：看答案、自評都立刻存（App 給的 useProgress；沒給就直接寫 localStorage）
   const recallRef = useRef(recall); recallRef.current = recall; // 函式身分要穩定（StoryBody 是 memo，捲動時不重畫）
   const saveRec = useCallback((i: number, r: RecallRec | null) => {
     if (recallRef.current) recallRef.current.save(i, r); else { saveStoryRecall(story.id, i, r); setRecLocal(readStoryRecall(story.id)); }
@@ -595,7 +611,7 @@ export function StoryReader({ story, index, onClose, onOpen, onStory, onDive, re
 
   const lastPage = pg.page >= pg.pages - 1;
   const coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
-  // 學習模式的外殼已經有（螢幕報讀用的）h1；閱讀頁是浮在上面的對話框，標題降成 h2，整頁維持只有一個 h1
+  // App 外殼已經有（螢幕報讀用的）h1；閱讀頁是浮在上面的對話框，標題降成 h2，整頁維持只有一個 h1
   const Title = (typeof document !== 'undefined' && document.querySelector('.learn') ? 'h2' : 'h1') as 'h1' | 'h2';
   const article = (
     <article className="sr-page" ref={pageEl} onClick={onArticleClick} style={paged ? { transform: `translate3d(${-pg.page * pg.step}px,0,0)` } : undefined}>
@@ -617,7 +633,7 @@ export function StoryReader({ story, index, onClose, onOpen, onStory, onDive, re
         )}
       </div>
 
-      {doc && <StoryBody doc={doc} byId={byId} stopNo={stopNo} pm={pm} onOpen={onOpen} rec={rec} reveal={reveal} rate={rate} />}
+      {doc && <StoryBody doc={doc} byId={byId} stopNo={stopNo} pm={pm} onOpen={onOpen} rec={rec} reveal={reveal} rate={rate} pics={pics} />}
 
       {doc && <StoryEnd doc={doc} rec={rec} srcOpen={srcOpen} reveal={reveal} rate={rate} toggleSrc={toggleSrc} onClose={onClose} next={next} onStory={onStory} dive={onDive ? (index.dives ?? []).find((d) => d.id === story.dive) : undefined} onDive={onDive} />}
     </article>

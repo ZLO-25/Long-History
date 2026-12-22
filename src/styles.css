@@ -37,7 +37,7 @@ a { color: var(--accent); }
 .map, .map-canvas { position: absolute; inset: 0; }
 .map-legend { position: absolute; left: 10px; bottom: 28px; z-index: 500; background: rgba(255,255,255,.92); border-radius: 6px; padding: 4px 8px; font-size: 12px; line-height: 1.6; max-width: min(460px, 60%); max-height: 45%; overflow: auto; }
 .map-legend.closed { padding: 0; }
-.ml-toggle { border: 0; background: none; font: inherit; font-weight: 600; padding: 2px 8px; cursor: pointer; color: var(--ink); }
+.ml-toggle { border: 0; background: none; font: inherit; font-size: 12px; font-weight: 600; padding: 2px 8px; cursor: pointer; color: var(--ink); }
 .map-legend.closed .ml-toggle { background: rgba(255,255,255,.92); border-radius: 6px; }
 .lg { display: inline-block; width: 18px; height: 0; vertical-align: middle; margin: 0 3px 0 8px; }
 .lg.road { border-top: 3px solid #8b4513; } .lg.sea { border-top: 3px dashed #2b6cb0; }

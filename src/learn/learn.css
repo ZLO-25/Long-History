@@ -7,8 +7,6 @@
 .lsearch-box { flex: 1; min-width: 180px; position: relative; }
 .lsearch-box input { width: 100%; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 15px; background: #fff; }
 /* 搜尋框下的「試試：」建議固定一行，三個各佔一份、太長就省略；換行的會被 max-height 切掉卻還留在版面外面，點不到 */
-.lsearch-box .suggest { font-size: 12px; color: var(--muted); margin-top: 2px; display: flex; gap: 10px; flex-wrap: nowrap; align-items: center; white-space: nowrap; overflow: hidden; line-height: 1.5; }
-.lsearch-box .suggest > .link { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: left; padding: 0; font-size: inherit; }
 .fs { display: inline-flex; gap: 2px; }
 
 .ld-main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); grid-template-rows: minmax(0, 1fr) auto; }
@@ -163,7 +161,7 @@
 .learn.mobile .hist-chip { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .learn.mobile .unit-title-row { flex-direction: column; } .learn.mobile .unit-title-row .btn { margin-top: 0; align-self: flex-start; }
 .learn.mobile .resume { flex-direction: column; align-items: stretch; }
-.learn.mobile .lsearch-box { order: 9; flex-basis: 100%; }
+.learn.mobile .lsearch-box { min-width: 0; }
 .learn.mobile .ltop .btn.sm { padding: 3px 6px; }
 .lm-main { flex: 1; min-height: 0; overflow-y: auto; }
 .learn.mobile .lcontent { border: 0; padding: 10px 14px 30px; overflow: visible; }

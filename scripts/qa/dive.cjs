@@ -22,6 +22,8 @@ const fs = require('fs');
   // 畫面上的年份寫法（同 src/lib/format.ts fmtYear）：負數年份顯示成「前 431」→ 「前431」
   const fy = (y) => (y < 0 ? `前${-y}` : String(y));
   const pre = (d) => (d.id === 'dive-sengoku' ? '' : d.id.replace(/^dive-/, '') + '-');
+  const openTl = async (pg) => { if (!(await pg.$('.tl-head'))) { await pg.click('.tl-toggle'); await pg.waitForSelector('.tl-head'); await pg.waitForTimeout(500); } }; // 內容頁的時間軸預設收起
+  const openDives = async (pg) => { await pg.click('.mainnav button:has-text("上課")'); await pg.click('.lesson-tabs button:has-text("深入專題")'); };
 
   // ---- 專題總數 ----
   const dives = ix.dives ?? [];
@@ -103,6 +105,7 @@ const fs = require('fs');
     const p = await b.newPage({ viewport: { width: 1280, height: 900 } }); watch(p);
     await p.goto(base + `?mode=research&dive=${d.id}`, { waitUntil: 'networkidle' }); await p.waitForTimeout(1500);
     ok((await p.textContent('.dive-view h2')).trim() === d.title, '網址 ?dive= 直接打開專題頁');
+    await openTl(p);
     // 早於前 800 年的專題（讀書專題）大時間軸不放大，改看深時間軸，由 sapiens.cjs 測
     if (d.range.start >= -800) ok((await p.textContent('.tl-head')).includes(fy(d.range.start)), `時間軸放大到專題年代（${d.range.start}）`);
     const laneLabels = await p.$$eval('.timeline .lane-label', (els) => els.map((e) => e.textContent));
@@ -129,6 +132,7 @@ const fs = require('fs');
       const nLabel = (await p.$$('.power-label')).length;
       ok(nLabel >= Math.min(sg ? 5 : 3, nMajor), `地圖上標了主要區塊名稱（縮小時只標最大的幾個）（${nLabel}／主要 ${nMajor}）`);
       ok((await p.$$('.power-label.minor')).length < nLabel || nMajor === 0, `縮小時 minor 區塊不搶標籤（minor 標了 ${(await p.$$('.power-label.minor')).length} 個）`);
+      await p.click('.map-legend.closed .ml-toggle'); // 圖例預設收起
       const legendTxt = (await p.textContent('.map-legend')) || '';
       if (!sg) ok(!/令制國|縣界/.test(legendTxt), '地圖圖例沒有寫死的戰國字樣');
       await p.screenshot({ path: `${out}/${pre(d)}dive-research-1280.png` });
@@ -154,7 +158,7 @@ const fs = require('fs');
       if (ev) {
         await p.click(`.dv-cv-events .chip:has-text("${ev.label}")`); await p.waitForTimeout(1000);
         ok(new URL(p.url()).searchParams.get('card') === ev.card, `曲線主視覺：點「${ev.label}」打開卡片`);
-        await p.click('.panel-nav .back'); await p.waitForTimeout(600);
+        await p.click('.lcontent button.back'); await p.waitForTimeout(600);
         ok((await p.$$('.dv-cv-now')).length === d.curves.series.length, '曲線主視覺：紅線標出目前年代');
       }
       await p.screenshot({ path: `${out}/${pre(d)}curve-1280.png` });
@@ -178,7 +182,7 @@ const fs = require('fs');
         await p.click('.dv-vcard >> nth=0'); await p.waitForTimeout(1200);
         ok(new URL(p.url()).searchParams.get('card') === vy[0].card, `航線主視覺：按「看卡片」打開「${vy[0].label}」`);
         await p.screenshot({ path: `${out}/${pre(d)}voyage-card-1280.png` });
-        await p.click('.panel-nav .back'); await p.waitForTimeout(600);
+        await p.click('.lcontent button.back'); await p.waitForTimeout(600);
         ok(!!(await p.$('.dive-view')), '航線主視覺：返回回到專題頁');
       }
     } else {
@@ -228,13 +232,13 @@ const fs = require('fs');
       ok((await p.$$('.card-page .pb-rel li')).length >= 1, '人物卡列出和其他人物的關係');
       ok(new URL(p.url()).searchParams.get('card') === first.id, '網址同步 ?card=');
       await p.screenshot({ path: `${out}/${pre(d)}person-research-1280.png` });
-      await p.click('.panel-nav .back'); await p.waitForTimeout(600);
+      await p.click('.lcontent button.back'); await p.waitForTimeout(600);
       ok(!!(await p.$('.dive-view')), '返回回到專題頁');
     } else {
       // 點一張專題卡再返回
       await p.click('.dv-card:not(.off)'); await p.waitForTimeout(1000);
       ok(!!(await p.$('.card-page')), '點專題卡打開卡片頁');
-      await p.click('.panel-nav .back'); await p.waitForTimeout(600);
+      await p.click('.lcontent button.back'); await p.waitForTimeout(600);
       ok(!!(await p.$('.dive-view')) && (!hasMap || (await p.$$('.power-label')).length > 0), '返回回到專題頁，主視覺還在');
     }
     await p.close();
@@ -317,16 +321,16 @@ const fs = require('fs');
   // ---- 專題清單與入口 ----
   const lp = await b.newPage({ viewport: { width: 1280, height: 900 } }); watch(lp);
   await lp.goto(base + '?mode=research', { waitUntil: 'networkidle' }); await lp.waitForTimeout(800);
-  await lp.click('header .btn:has-text("專題")'); await lp.waitForTimeout(500);
-  ok((await lp.$$('.di-item')).length === dives.length, `頂端「專題」按鈕打開專題清單（${dives.length} 筆）`);
+  await openDives(lp); await lp.waitForTimeout(500);
+  ok((await lp.$$('.di-item')).length === dives.length, `「上課」的「深入專題」分段打開專題清單（${dives.length} 筆）`);
   const metas = await lp.$$eval('.di-item .di-meta', (els) => els.map((e) => e.textContent));
   ok(metas.every((t) => !/\b0 位人物/.test(t)), `專題清單的卡數說明沒有「0 位人物」（${metas.join(' ／ ')}）`);
   await lp.screenshot({ path: `${out}/dive-index-1280.png` });
   await lp.goto(base + '?mode=learn', { waitUntil: 'networkidle' }); await lp.waitForTimeout(800);
-  await lp.click('.entry:has-text("深入專題")'); await lp.waitForTimeout(600);
-  ok((await lp.$$('.di-item')).length === dives.length, '學習首頁的「深入專題」入口卡打開專題清單（自動從 index.dives 產生）');
-  const lmetas = await lp.$$eval('.home-dives .di-meta', (els) => els.map((e) => e.textContent));
-  ok(lmetas.every((t) => !/\b0 位人物/.test(t)), '學習首頁的專題入口沒有「0 位人物」');
+  await openDives(lp); await lp.waitForTimeout(600);
+  ok((await lp.$$('.di-item')).length === dives.length, '專題清單自動從 index.dives 產生');
+  const lmetas = await lp.$$eval('.di-item .di-meta', (els) => els.map((e) => e.textContent));
+  ok(lmetas.every((t) => !/\b0 位人物/.test(t)), '從舊網址進來的專題清單也沒有「0 位人物」');
   await lp.close();
 
   ok(errs.length === 0, `沒有 JS 錯誤${errs.length ? '：' + errs.slice(0, 3).join(' | ') : ''}`);

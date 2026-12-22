@@ -1,4 +1,4 @@
-// node search.cjs baseUrl [截圖資料夾] → 兩個模式共用的搜尋（src/components/SearchResults.tsx）：規格 docs/unify-2026-12-plan.md「三」的驗收字、
+// node search.cjs baseUrl [截圖資料夾] → 全站搜尋（src/components/SearchResults.tsx）：規格 docs/unify-2026-12-plan.md「三」的驗收字、
 // 分組順序、命中原因高亮、?q= 網址、清空回原畫面、返回回到搜尋結果
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -21,7 +21,7 @@ const fs = require('fs');
   });
   const WORDS = ['羅馬為什麼滅亡', '1492', '蔡阿信', '辛亥革命', '赤壁', '工業革命', '白銀', '泉州', '罗马'];
   const ORDER = ['sg-units', 'sg-paths', 'sg-cards', 'sg-topics'];
-  for (const [mode, box, vp] of [['learn', '.lsearch-box input', { width: 1440, height: 900 }], ['learn', '.lsearch-box input', { width: 390, height: 844 }], ['research', 'input.search', { width: 1440, height: 900 }], ['research', 'input.search', { width: 390, height: 844 }]]) {
+  for (const [mode, box, vp] of [['learn', '.lsearch-box input', { width: 1440, height: 900 }], ['learn', '.lsearch-box input', { width: 390, height: 844 }], ['research', '.lsearch-box input', { width: 1440, height: 900 }], ['research', '.lsearch-box input', { width: 390, height: 844 }]]) {
     const tag = `${mode} ${vp.width}`;
     console.log(`\n== ${tag}`);
     const p = await b.newPage({ viewport: vp });

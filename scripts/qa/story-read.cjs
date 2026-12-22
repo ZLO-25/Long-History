@@ -239,8 +239,7 @@ const fs = require('fs');
     await p.waitForSelector('.sr-overlay', { state: 'detached' });
     ok(!new URL(p.url()).searchParams.get('read'), `[${tag}] Esc 關閉閱讀頁，網址拿掉 read`);
     // 清單打勾
-    await p.goto(`${base}?mode=${mode}${mode === 'learn' ? '&view=stories' : ''}`);
-    if (mode === 'research') { if (vw < 700) await p.getByRole('button', { name: /故事／主題|故事/ }).first().click().catch(() => {}); else await p.getByRole('button', { name: '故事線' }).first().click(); }
+    await p.goto(`${base}?mode=${mode}&view=stories`);
     await p.waitForSelector('.story-index .si-item');
     ok((await p.locator('.story-index .sr-badge').count()) === lines.filter((s) => s.read).length, `[${tag}] 故事線清單每條都標閱讀時間`);
     ok((await p.locator('.story-index .sr-badge.done').count()) >= 1, `[${tag}] 讀完的故事在清單上打勾`);

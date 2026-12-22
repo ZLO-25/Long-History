@@ -1,4 +1,4 @@
-// node peoples.cjs baseUrl → 人群圖層：開關、語系上色、語言點、國家卡、臺灣放大鏡、為什麼不畫人種、八條大遷徙（清單、單條、時間播放）、學習模式、手機、學習單元 unit-where-from
+// node peoples.cjs baseUrl → 人群圖層：開關、語系上色、語言點、國家卡、臺灣放大鏡、為什麼不畫人種、八條大遷徙（清單、單條、時間播放）、舊網址、手機、學習單元 unit-where-from
 const { chromium, devices } = require('playwright');
 (async () => {
   const base = process.argv[2];
@@ -13,17 +13,21 @@ const { chromium, devices } = require('playwright');
     return p;
   };
   const panelText = (p) => p.$eval('.people-panel', (x) => x.textContent);
+  // 人群開關收在地圖的「圖層」選單裡；打開時選單鈕寫「（開）」
+  const togglePeople = async (p) => { await p.click('.layer-menu > .menu-btn'); await p.click('.layer-menu .peoples-toggle'); };
+  const layerOn = async (p) => ((await p.textContent('.layer-menu > .menu-btn')) ?? '').includes('（開）');
 
   // 1. 研究模式：按「◎ 人群」打開圖層
   const p = await page(1280, 860);
   await p.goto(`${base}?mode=research`, { waitUntil: 'networkidle' });
   await p.waitForTimeout(1000);
-  await p.click('.peoples-toggle');
+  await togglePeople(p);
   await p.waitForTimeout(2500);
-  ok(await p.$eval('.peoples-toggle', (x) => x.classList.contains('on')), '按「◎ 人群」後按鈕變成打開');
+  ok(await layerOn(p), '圖層選單按「◎ 人群」後顯示打開');
   let t = await panelText(p);
   ok(t.includes('這個地方住的主要是哪些人'), '右欄出現人群圖層說明');
   ok(t.includes('南島語系') && t.includes('印歐語系') && t.includes('多個語系人數相近'), '說明頁列出語系圖例');
+  await p.click('.ml-toggle');
   ok(await p.$('.lg-peoples') !== null, '地圖圖例有人群（今天）區塊');
   ok(new URL(p.url()).searchParams.get('peoples') === 'intro', `網址跟著變成 ?peoples=intro（${p.url()}）`);
   const canvases = await p.$$eval('.leaflet-peoples-pane canvas', (xs) => xs.length);
@@ -70,8 +74,8 @@ const { chromium, devices } = require('playwright');
   await p.waitForTimeout(800);
   ok((await panelText(p)).includes('混血'), '說明頁的國家例子可以點進國家卡');
   // 關掉圖層 → 回到上一頁、案例地點回來
-  await p.click('.peoples-toggle'); await p.waitForTimeout(800);
-  ok(await p.$('.people-panel') === null || !(await p.$eval('.peoples-toggle', (x) => x.classList.contains('on'))), '再按一次「◎ 人群」關閉圖層');
+  await togglePeople(p); await p.waitForTimeout(800);
+  ok(await p.$('.people-panel') === null || !(await layerOn(p)), '再按一次「◎ 人群」關閉圖層');
   ok(p.errs.length === 0, `研究模式沒有錯誤${p.errs.length ? '：' + p.errs.slice(0, 3).join(' / ') : ''}`);
 
   // 4b. 八條大遷徙
@@ -111,7 +115,6 @@ const { chromium, devices } = require('playwright');
       const q = await cx.newPage();
       await q.route(/openfreemap/, (r) => r.abort());
       await q.goto(`${base}?mode=research&peoples=mig-${id}`, { waitUntil: 'networkidle' });
-      if (label === '手機') await q.locator('button', { hasText: /^地圖/ }).first().click();
       await q.waitForTimeout(2500);
       const r = await q.evaluate(() => {
         const all = [...document.querySelectorAll('.mig-stop')];
@@ -129,13 +132,13 @@ const { chromium, devices } = require('playwright');
     await cx.close();
   }
 
-  // 5. 學習模式
+  // 5. 舊網址 ?mode=learn
   const l = await page(1280, 860);
   await l.goto(`${base}?mode=learn&peoples=Japan`, { waitUntil: 'networkidle' });
   await l.waitForTimeout(3000);
   t = await panelText(l);
   ok(t.includes('日本語系') && t.includes('依國籍'), '學習模式：日本卡（語系、依國籍統計）');
-  ok(await l.$('.peoples-toggle.on') !== null, '學習模式：地圖上有「◎ 人群」且已打開');
+  ok(await layerOn(l), '舊網址：地圖的人群圖層已打開');
   ok(l.errs.length === 0, `學習模式沒有錯誤${l.errs.length ? '：' + l.errs.slice(0, 3).join(' / ') : ''}`);
 
   // 6. 手機
@@ -145,13 +148,12 @@ const { chromium, devices } = require('playwright');
   ok((await panelText(m)).includes('族群組成'), '手機：清單分頁顯示臺灣放大鏡');
   const over = await m.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   ok(over <= 1, `手機：沒有水平捲動（多出 ${over}px）`);
-  await m.click('nav.tabs button:has-text("地圖")'); await m.waitForTimeout(1500);
-  ok(await m.$('.peoples-toggle.on') !== null, '手機：地圖分頁的人群圖層是打開的');
+  ok(await layerOn(m), '手機：同一頁上方地圖的人群圖層是打開的');
   await m.goto(`${base}?mode=research&peoples=mig-bantu`, { waitUntil: 'networkidle' });
   await m.waitForTimeout(2500);
   ok((await panelText(m)).includes('班圖'), '手機：遷徙頁');
   ok(await m.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) <= 1, '手機：遷徙頁沒有水平捲動');
-  await m.click('nav.tabs button:has-text("地圖")'); await m.waitForTimeout(1500);
+  await m.waitForTimeout(500);
   const pb = await m.$eval('.mig-play', (x) => { const r = x.getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth; }).catch(() => false);
   ok(pb, '手機：時間播放列在畫面內');
   ok(m.errs.length === 0, `手機沒有錯誤${m.errs.length ? '：' + m.errs.slice(0, 3).join(' / ') : ''}`);
@@ -164,14 +166,14 @@ const { chromium, devices } = require('playwright');
   await u.locator('.pdot').nth(2).click(); await u.waitForTimeout(2500);
   ok((await u.$eval('.step-label', (x) => x.textContent)).includes('臺灣放大鏡'), '單元：步驟名稱寫出人群頁（臺灣放大鏡）');
   ok((await panelText(u)).includes('族群組成'), '單元：peoples 步驟顯示臺灣放大鏡');
-  ok(await u.$('.peoples-toggle.on') !== null, '單元：地圖的人群圖層跟著打開');
+  ok(await layerOn(u), '單元：地圖的人群圖層跟著打開');
   await u.click('.unit-peoples .mig-chip:has-text("南島語族")'); await u.waitForTimeout(1500);
   ok(await u.$('.unit-head') !== null && (await panelText(u)).includes('巴丹群島'), '單元：點遷徙在單元裡換頁，不離開單元');
   ok(await u.$('button:has-text("回到這一步")') !== null, '單元：有「回到這一步」按鈕');
   await u.locator('.pdot').nth(3).click(); await u.waitForTimeout(2000);
   ok(await u.$('.mig-play') !== null, '單元：遷徙步驟地圖有時間播放');
   await u.locator('.pdot').nth(7).click(); await u.waitForTimeout(1200);
-  ok(await u.$('.peoples-toggle.on') === null, '單元：讀卡片步驟關掉人群圖層');
+  ok(!(await layerOn(u)), '單元：讀卡片步驟關掉人群圖層');
   ok(u.errs.length === 0, `單元沒有錯誤${u.errs.length ? '：' + u.errs.slice(0, 3).join(' / ') : ''}`);
   const um = await page(390, 844);
   await um.goto(`${base}?mode=learn&unit=unit-where-from`, { waitUntil: 'networkidle' });
@@ -179,8 +181,8 @@ const { chromium, devices } = require('playwright');
   await um.locator('button', { hasText: /開始|繼續/ }).first().click(); await um.waitForTimeout(800);
   await um.locator('.pdot').nth(3).click(); await um.waitForTimeout(2000);
   await um.click('button:has-text("到地圖看")'); await um.waitForTimeout(1500);
-  ok(await um.$('.peoples-toggle.on') !== null && await um.$('.mig-play') !== null, '手機單元：「到地圖看」切到地圖，遷徙與播放列都在');
-  await um.click('nav.ltabs button:has-text("單元")'); await um.waitForTimeout(800);
+  ok(await layerOn(um) && await um.$('.mig-play') !== null, '手機單元：「到地圖看」打開地圖，遷徙與播放列都在');
+  await um.click('.m-over-bar button'); await um.waitForTimeout(800);
   await um.locator('.pdot').nth(9).click(); await um.waitForTimeout(1200);
   ok(await um.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) <= 1, '手機單元：比較表沒有水平捲動');
   ok(await um.$eval('.cmp td', (x) => x.getBoundingClientRect().width > 250).catch(() => false), '手機單元：比較表改成直排小卡');

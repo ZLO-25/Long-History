@@ -64,14 +64,15 @@ const fs = require('fs');
   // 故事線
   if (sl.length) {
     await p.goto(base + '?mode=research', { waitUntil: 'networkidle' }); await p.waitForTimeout(500);
-    await p.click('header .btn >> text=故事線'); await p.waitForTimeout(300);
+    await p.click('.mainnav button >> text=故事'); await p.waitForTimeout(600);
     ok((await p.$$('.story-index .si-item')).length === sl.length, `故事線清單列出 ${sl.length} 條`);
     await p.click('.story-index .si-item'); await p.waitForTimeout(1500);
     ok((await p.$$('.story-view .sv-stop')).length === sl[0].stops.length, `故事線頁列出 ${sl[0].stops.length} 站`);
     ok((await p.$$('.story-view .sv-bridge')).length === sl[0].stops.length - 1, '每兩站之間有說明');
     ok(p.url().includes('story=' + sl[0].id), '網址記住故事線');
     ok((await p.$$('.topic-mark')).length > 0, '地圖上有站序編號');
-    const dim = await p.$$eval('.timeline-wrap g.node', (es) => [es.length, es.filter((e) => e.classList.contains('dim')).length]);
+    if (!(await p.$('.tl-head'))) { await p.click('.tl-toggle'); await p.waitForTimeout(800); } // 內容頁的時間軸預設收起
+    const dim = await p.$$eval('.timeline g.node', (es) => [es.length, es.filter((e) => e.classList.contains('dim')).length]);
     ok(dim[1] > 0 && dim[1] < dim[0], `時間軸只亮故事線上的卡（${dim[0] - dim[1]} 亮）`);
     await p.screenshot({ path: `${out}/research-story-1280.png` });
     let bad = [];
@@ -106,8 +107,9 @@ const fs = require('fs');
   }
   if (sl.length) {
     await l.goto(base + '?mode=learn', { waitUntil: 'networkidle' }); await l.waitForTimeout(500);
-    ok((await l.$$('.home-stories .si-item')).length === sl.length, '學習首頁有故事線');
-    await l.click('.home-stories .si-item'); await l.waitForTimeout(1200);
+    await l.click('.mainnav button >> text=故事'); await l.waitForSelector('.story-index .si-item');
+    ok((await l.$$('.story-index .si-item')).length === sl.length, '主選單「故事」列出所有故事線');
+    await l.click('.story-index .si-item'); await l.waitForTimeout(1200);
     ok(l.url().includes('story='), '學習模式網址記住故事線');
     await l.screenshot({ path: `${out}/learn-story-1280.png` });
   }
@@ -123,8 +125,8 @@ const fs = require('fs');
     await m.screenshot({ path: `${out}/learn-story-390.png` });
     ok((await m.evaluate(() => document.documentElement.scrollWidth)) <= 390, '手機故事線頁沒有橫向捲動');
     await m.goto(base + '?mode=research', { waitUntil: 'networkidle' }); await m.waitForTimeout(400);
-    await m.click('nav.tabs button >> text=故事／主題'); await m.waitForTimeout(300);
-    ok(!!(await m.$('.story-index')), '手機研究模式「故事／主題」分頁打開故事線');
+    await m.click('.ltabs button >> text=故事'); await m.waitForTimeout(600);
+    ok(!!(await m.$('.story-index')), '手機「故事」分頁打開故事線');
   }
   await m.close();
 

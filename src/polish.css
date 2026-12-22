@@ -9,7 +9,6 @@
 
 /* 平板直向（769–1100px）：用單欄＋底部分頁（app/Shell 的 tablet），閱讀欄不被擠成 400 多 px；內文置中、最寬 780px */
 .learn.tablet .lcontent { padding: 14px max(22px, calc((100% - 780px) / 2)) 40px; }
-.learn.tablet .ltop .lsearch-box { order: 0; flex-basis: auto; }
 /* 地圖上的區域鈕（全球、歐洲、東亞…）靠右排，空間不夠就換行，不鑽到左上角縮放鈕底下 */
 @media (min-width: 769px) {
   .map-views { max-width: calc(100% - 64px); flex-wrap: wrap; justify-content: flex-end; }

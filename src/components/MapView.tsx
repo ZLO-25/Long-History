@@ -126,7 +126,7 @@ export function MapView({ index, cards, year, highlight, onPlace, onRoute, compa
     const ro = new ResizeObserver(() => { m.invalidateSize({ animate: false }); const s = m.getSize(); if (pendingFly.current && s.x >= 60 && s.y >= 60) { const f = pendingFly.current; pendingFly.current = null; f(); } });
     ro.observe(el.current!);
     // 縮放動畫還沒結束就拆掉地圖時，Leaflet 的收尾計時器會讀已經不存在的圖層：先把旗標關掉
-    return () => { ro.disconnect(); m.off('zoomend', topicZoom.current); (m as unknown as { _animatingZoom: boolean })._animatingZoom = false; m.remove(); };
+    return () => { ro.disconnect(); m.off('zoomend', topicZoom.current); (m as unknown as { _animatingZoom: boolean })._animatingZoom = false; m.remove(); map.current = undefined; };
   }, []);
 
   // 首頁和內容頁共用同一張地圖：回到首頁時，移回離開前的位置
@@ -295,7 +295,7 @@ export function MapView({ index, cards, year, highlight, onPlace, onRoute, compa
         const first = q.items[0];
         if (n === 1) { marker(first, true, false); continue; } // 同一張卡的幾個地點靠在一起：畫一個點就好
         L.marker([first.lat, first.lng], { icon: L.divIcon({ className: 'place-cluster', html: `<span>${n}</span>`, iconSize: [30, 30] }), keyboard: false })
-          .bindTooltip(`${q.items.slice(0, 4).map((p) => esc(p.name)).join('、')}${q.items.length > 4 ? '…' : ''}：${n} 張卡，點一下放大`)
+          .bindTooltip(`${q.items.slice(0, 4).map((p) => biHtml(p.name)).join('、')}${q.items.length > 4 ? '…' : ''}：${n} 張卡，點一下放大`)
           .on('click', () => m.flyToBounds(L.latLngBounds(q.items.map((p) => [p.lat, p.lng] as [number, number])), { maxZoom: Math.min(8, zoom + 2), padding: [60, 60], duration: 0.6 }))
           .addTo(g);
       }
@@ -693,7 +693,7 @@ export function MapView({ index, cards, year, highlight, onPlace, onRoute, compa
     if (m && p) m.flyTo([p.lat, p.lng], Math.max(m.getZoom(), 5), { duration: 0.6 });
   }, [todaySel]);
 
-  useEffect(() => { setTimeout(() => map.current?.invalidateSize(), 50); });
+  useEffect(() => { const t = setTimeout(() => map.current?.invalidateSize(), 50); return () => clearTimeout(t); });
 
   const layerItems: MenuItem[] = [];
   if (peoples) layerItems.push({ label: '◎ 人群', desc: '今天各地的人主要說哪一種語言', cls: 'peoples-toggle', pressed: peoplesOn, onClick: () => { const v = !peoplesOn; peoples.setOn(v); if (v) { peoples.onPick(PEOPLE_INTRO); map.current?.flyToBounds([[-40, -120], [65, 150]], { duration: 0.6 }); } } });

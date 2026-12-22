@@ -46,7 +46,7 @@ const DIVE = 'dive-sengoku';
     await seed(p, null);
     await open(p, '', null);
     await p.waitForTimeout(800);
-    ok(!reqs.some((u) => /MiniMap|leaflet|maplibre/.test(u)), '首頁沒有下載地圖程式（MiniMap／leaflet／maplibre）');
+    ok(!reqs.some((u) => /MiniMap/.test(u)), '首頁沒有下載小地圖程式（MiniMap）');
     await open(p, `unit=unit-rome-fall&step=2`, '.unit');
     await p.waitForTimeout(500);
     ok(!reqs.some((u) => /MiniMap/.test(u)), '沒有 mapq 的課沒有下載 MiniMap');

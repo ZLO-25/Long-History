@@ -49,7 +49,7 @@ const fs = require('fs');
         await p.goto(`${base}?mode=${mode}&story=${s.id}`);
         await p.locator(name === '頂端' ? '[data-testid=sv-dive-top] button' : '[data-testid=sv-terminus] button').first().click();
         await p.waitForSelector('.dive-view h2', { timeout: 15000 });
-        ok((await p.locator('.dive-view h2').first().innerText()).includes(dive.title) && new URL(p.url()).searchParams.get('dive') === s.dive && new URL(p.url()).searchParams.get('mode') === mode, `${tag}：按${name}進到專題 ${s.dive}，模式維持 ${mode}`);
+        ok((await p.locator('.dive-view h2').first().innerText()).includes(dive.title) && new URL(p.url()).searchParams.get('dive') === s.dive && !new URL(p.url()).searchParams.has('mode'), `${tag}：按${name}進到專題 ${s.dive}`);
       }
       await p.screenshot({ path: `${out}/${tag}-dive.png` });
     }

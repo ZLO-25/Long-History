@@ -1,5 +1,5 @@
 // node polish.cjs baseUrl [截圖資料夾] → 第 5 批「收尾」的自動檢查（docs/review-2026-11-15.md 第 5 級）：
-//  1 無障礙：換步後焦點在新步驟標題、答題回饋有 role=status、學習模式每個畫面剛好一個 h1
+//  1 無障礙：換步後焦點在新步驟標題、答題回饋有 role=status、每個畫面剛好一個 h1
 //  2 最小字級 12px（手機與桌機掃一輪）、出處上標可點範圍 >= 24×24
 //  3 平板直向：不用桌機三欄、閱讀欄 >= 600px、地圖區域鈕不被縮放鈕蓋住
 //  4 關係網人名不截斷、縮放後字 >= 12px
@@ -195,21 +195,23 @@ const FONTS = () => {
       const { ctx, p } = await open(w, h);
       await go(p, '?mode=learn');
       const r = await p.evaluate(() => ({ tablet: !!document.querySelector('.learn.mobile.tablet'), dock: !!document.querySelector('.ld-main'), cw: Math.round(document.querySelector('.lcontent')?.getBoundingClientRect().width ?? 0), tabs: [...document.querySelectorAll('.ltabs button')].map((x) => x.textContent) }));
-      ok(r.tablet && !r.dock && r.cw >= 600 && r.tabs.includes('地圖'), `[${w}×${h}] 學習模式用單欄＋分頁（不是桌機三欄）：閱讀欄 ${r.cw}px，分頁 ${r.tabs.join('、')}`);
+      ok(r.tablet && !r.dock && r.tabs.includes('地圖時間軸'), `[${w}×${h}] 平板直向用單欄＋底部分頁（不是桌機三欄）：分頁 ${r.tabs.join('、')}`);
       await go(p, '?mode=learn&unit=unit-taiwan-colony&step=3');
       const cw = await p.evaluate(() => Math.round(document.querySelector('.lcontent').getBoundingClientRect().width));
       ok(cw >= 600, `[${w}×${h}] 讀課時閱讀欄 ${cw}px >= 600`);
-      await p.locator('.ltabs button', { hasText: '地圖' }).click();
+      await p.locator('.to-map').click();
       await p.waitForSelector('.map-views button', { timeout: 15000 });
       await p.waitForTimeout(800);
       const m = await p.evaluate(() => {
         const z = document.querySelector('.leaflet-control-zoom')?.getBoundingClientRect();
-        const btns = [...document.querySelectorAll('.map-views button')].map((x) => ({ t: x.textContent, r: x.getBoundingClientRect() }));
+        const btns = [...document.querySelectorAll('.map-views .menu-btn')].map((x) => ({ t: x.textContent, r: x.getBoundingClientRect() }));
         const overlap = btns.filter((x) => z && x.r.width && !(x.r.right <= z.left || x.r.left >= z.right || x.r.bottom <= z.top || x.r.top >= z.bottom)).map((x) => x.t);
         const covered = btns.filter((x) => { const e = document.elementFromPoint(x.r.left + x.r.width / 2, x.r.top + x.r.height / 2); return !(e && (e.textContent === x.t)); }).map((x) => x.t);
-        return { n: btns.length, overlap, covered, east: btns.some((x) => x.t === '東亞') };
+        return { n: btns.length, overlap, covered };
       });
-      ok(m.east && !m.overlap.length && !m.covered.length, `[${w}×${h}] 地圖的「東亞」等區域鈕（${m.n} 顆）不被縮放鈕蓋住${m.overlap.length ? '；重疊：' + m.overlap : ''}${m.covered.length ? '；被蓋：' + m.covered : ''}`);
+      await p.click('.view-menu > .menu-btn');
+      m.east = !!(await p.$('.view-menu button:has-text("東亞")'));
+      ok(m.east && !m.overlap.length && !m.covered.length, `[${w}×${h}] 地圖的「看哪裡」（含東亞）等選單鈕（${m.n} 顆）不被縮放鈕蓋住${m.overlap.length ? '；重疊：' + m.overlap : ''}${m.covered.length ? '；被蓋：' + m.covered : ''}`);
       await p.screenshot({ path: `${out}/tablet-map-${w}.png` });
       await ctx.close();
     }
@@ -220,7 +222,7 @@ const FONTS = () => {
       await p.waitForSelector('.map-views button', { timeout: 15000 }).catch(() => {});
       const m = await p.evaluate(() => {
         const z = document.querySelector('.leaflet-control-zoom')?.getBoundingClientRect();
-        const btns = [...document.querySelectorAll('.map-views button')].map((x) => ({ t: x.textContent, r: x.getBoundingClientRect() })).filter((x) => x.r.width);
+        const btns = [...document.querySelectorAll('.map-views .menu-btn')].map((x) => ({ t: x.textContent, r: x.getBoundingClientRect() })).filter((x) => x.r.width);
         return { n: btns.length, overlap: btns.filter((x) => z && !(x.r.right <= z.left || x.r.left >= z.right || x.r.bottom <= z.top || x.r.top >= z.bottom)).map((x) => x.t) };
       });
       ok(m.n > 0 && !m.overlap.length, `[${w}×${h} ${mode}] 區域鈕 ${m.n} 顆不被縮放鈕蓋住${m.overlap.length ? '；重疊：' + m.overlap : ''}`);
@@ -510,7 +512,7 @@ const FONTS = () => {
     await p.screenshot({ path: `${out}/search-mongol.png` });
     // 研究模式：排序同樣精確在前
     await go(p, '?mode=research');
-    await p.fill('.search', '蒙古'); await p.waitForTimeout(1800);
+    await p.fill('.lsearch-box input', '蒙古'); await p.waitForTimeout(1800);
     const rn = await p.evaluate(() => [...document.querySelectorAll('.lsearch .lresult .nm')].map((e) => e.textContent).slice(0, 6));
     ok(!/奧蘭普/.test(rn[1] ?? ''), `研究模式搜「蒙古」前幾筆（${rn.join('、')}）第二筆也不是奧蘭普·德古熱`);
     await ctx.close();

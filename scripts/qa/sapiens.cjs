@@ -53,7 +53,8 @@ const fs = require('fs');
   const chip = p.locator('.timeline .tl-prehist');
   ok(await chip.count() === 1, '大時間軸有「史前」按鈕');
   ok(/史前 \d+/.test(await chip.innerText()), `按鈕寫出張數（${await chip.innerText()}）`);
-  const onAxis = await p.locator('.timeline .node').evaluateAll((ns) => ns.length);
+  // 全覽時一軌放不下的收成「+N」
+  const onAxis = await p.evaluate(() => document.querySelectorAll('.timeline .node').length + [...document.querySelectorAll('.timeline .tl-more')].reduce((n, e) => n + (Number(e.textContent.replace(/\D/g, '')) || 0), 0));
   ok(onAxis > 50, `其他卡仍畫在軸上（${onAxis}）`);
   await chip.click();
   await p.waitForSelector('.dive-view .deep-tl');
@@ -71,13 +72,15 @@ const fs = require('fs');
   await first.locator('.bk-reveal').click();
   ok(await first.locator('.bk-claim').count() === 1 && await first.locator('.bk-debate li').count() >= 2, '按「想好了」後出現書裡怎麼說、證據、另一種看法');
   await p.waitForTimeout(500);
+  await p.click('.ml-toggle'); // 圖例預設收起
   ok(/還沒有國家/.test(await p.locator('body').innerText()), '史前年代地圖不畫疆域，並說明「還沒有國家」');
   ok(await p.locator('.bk-jump .chip').count() === 20, '有 1–20 站跳轉列');
-  ok(await p.locator('.dv-anchors').innerText().then((t) => /深時間軸/.test(t) && /照書讀/.test(t) && /照順序讀/.test(t)), '頁內導覽有深時間軸、照書讀、照順序讀');
+  ok(await p.locator('.dv-anchors').innerText().then((t) => /深時間軸/.test(t) && /照書讀/.test(t) && /照順序讀|課/.test(t)), '頁內導覽有深時間軸、照書讀、課');
   ok(await p.locator('.bk-stance').count() >= 2, '另一種看法顯示立場標籤');
   ok(await p.locator('.bk-unit').count() === 4, '每一部標出學習單元');
   ok(/史前遷徙/.test(await p.locator('.map-legend').innerText()), '地圖圖例有「史前遷徙」');
   ok(/紅線：7 萬年前/.test(await p.locator('.deep-tl').innerText()), '深時間軸紅線旁寫出年代');
+  await p.click('.tl-toggle'); // 內容頁的時間軸預設收起
   ok(/史前/.test(await p.locator('.timeline .tl-year').innerText()), '大時間軸紅線年代分類寫「史前」');
   await p.locator('.dive-view').screenshot({ path: `${out}/dive-research-1280.png` }).catch(() => {});
   await p.screenshot({ path: `${out}/research-1280.png` });
@@ -98,7 +101,8 @@ const fs = require('fs');
   await l.goto(base + '?mode=learn&dive=dive-sapiens', { waitUntil: 'networkidle' });
   await l.waitForSelector('.dive-view .deep-tl');
   ok(await l.locator('.bk-ch').count() === 20, '學習模式也有 20 站');
-  ok(await l.locator('.ltimeline .tl-prehist').count() === 1, '學習模式時間軸也有「史前」按鈕');
+  await l.click('.tl-toggle');
+  ok(await l.locator('.timeline .tl-prehist').count() === 1, '學習模式時間軸也有「史前」按鈕');
   await l.locator('.bk-ch[open] .bk-reveal').click().catch(() => {});
   const lc = l.locator('.bk-ch[open] .dv-card:not(.off)');
   ok(await lc.count() >= 1, '學習模式第 1 站的證據卡可以開（已通過查核）');

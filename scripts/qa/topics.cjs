@@ -38,21 +38,22 @@ const fs = require('fs');
   const marks = await p.$$eval('.topic-mark', (es) => es.map((e) => e.textContent).join(' | '));
   const nums = marks.replace(/…/g, ' ').split(/[^0-9]+/).filter(Boolean).map(Number);
   ok(nums.includes(1) && Math.max(...nums) === ex.cards.length, `地圖上有路徑編號（${marks}）`);
-  const dim = await p.$$eval('.timeline-wrap g.node', (es) => [es.length, es.filter((e) => e.classList.contains('dim')).length]);
+  if (!(await p.$('.tl-head'))) { await p.click('.tl-toggle'); await p.waitForTimeout(800); } // 內容頁的時間軸預設收起
+  const dim = await p.$$eval('.timeline g.node', (es) => [es.length, es.filter((e) => e.classList.contains('dim')).length]);
   ok(dim[1] > 0 && dim[1] < dim[0], `時間軸只亮路徑上的卡（${dim[0] - dim[1]} 亮／${dim[0]}）`);
   await p.screenshot({ path: `${out}/research-topic-1280.png` });
   await p.click('.topic-view .tv-list li:nth-child(4) .tv-item'); await p.waitForTimeout(500);
   ok((await p.textContent('.card-page h2')).includes('紐約證券交易所'), '從路徑點第 4 張打開紐約證交所');
-  await p.click('.panel-nav .back'); await p.waitForTimeout(400);
+  await p.click('.lcontent button.back'); await p.waitForTimeout(400);
   ok(!!(await p.$('.topic-view')), '← 返回 回到路徑頁');
   // 全部標籤頁
-  await p.click('header .btn >> text=#標籤'); await p.waitForTimeout(300);
+  await p.goto(base, { waitUntil: 'networkidle' }); await p.click('.tools-menu > .menu-btn'); await p.click('.tools-menu button:has-text("#標籤")'); await p.waitForTimeout(300);
   const allChips = await p.$$eval('.topic-index .ti-chips .chip.topic', (es) => es.length);
   ok(allChips === topics.length, `全部標籤頁列出 ${allChips} 個（資料 ${topics.length}）`);
   await p.fill('.ti-filter', '銀行'); await p.waitForTimeout(200);
   ok((await p.$$eval('.topic-index .ti-chips .chip.topic', (es) => es.map((e) => e.textContent))).some((t) => t.startsWith('#銀行')), '標籤頁打「銀行」篩得出 #銀行與借貸');
   // 搜尋推薦標籤
-  await p.fill('.top .search', '交易所'); await p.waitForSelector('.topic-suggest .chip.topic', { timeout: 8000 }).catch(() => {});
+  await p.fill('.lsearch-box input', '交易所'); await p.waitForSelector('.topic-suggest .chip.topic', { timeout: 8000 }).catch(() => {});
   ok(!!(await p.$('.topic-suggest .chip.topic >> text=#交易所')), '研究模式搜尋「交易所」會推薦 #交易所');
   // 每個主題都打得開
   let bad = [];
@@ -76,9 +77,10 @@ const fs = require('fs');
   ok(new RegExp(`你讀過 \\d+／${ex.cards.length}`).test(await l.textContent('.tv-meta')), '顯示「你讀過 n／m」，m 是路徑上全部的卡');
   await l.screenshot({ path: `${out}/learn-topic-1280.png` });
   await l.goto(base + '?mode=learn', { waitUntil: 'networkidle' }); await l.waitForTimeout(500);
-  ok(!!(await l.$('.home-entries .entry >> text=#標籤')), '學習首頁有「#標籤」入口卡');
-  await l.click('.home-entries .entry >> text=#標籤'); await l.waitForSelector('.topic-index');
-  ok((await l.$$eval('.topic-index .ti-chips .chip.topic', (es) => es.length)) > 20, '點入口卡進 #標籤 清單頁');
+  await l.click('.tools-menu > .menu-btn');
+  ok(!!(await l.$('.tools-menu button:has-text("#標籤")')), '首頁「更多工具」有「#標籤」');
+  await l.click('.tools-menu button:has-text("#標籤")'); await l.waitForSelector('.topic-index');
+  ok((await l.$$eval('.topic-index .ti-chips .chip.topic', (es) => es.length)) > 20, '從「更多工具」進 #標籤 清單頁');
   await l.goto(base + '?mode=learn', { waitUntil: 'networkidle' }); await l.waitForTimeout(500);
   await l.fill('.lsearch-box input', '白銀'); await l.waitForTimeout(400);
   ok(!!(await l.$('.lsearch .topic-suggest .chip.topic >> text=#白銀')), '學習模式搜尋「白銀」會推薦 #白銀');
@@ -87,9 +89,9 @@ const fs = require('fs');
   // 手機
   const m = await b.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); watch(m);
   await m.goto(base + '?mode=research', { waitUntil: 'networkidle' }); await m.waitForTimeout(500);
-  await m.click('nav.tabs button >> text=故事／主題'); await m.waitForTimeout(300);
+  await m.click('.ltabs button >> text=故事'); await m.waitForTimeout(600);
   if (await m.$('.story-index')) { await m.click('.story-index button.link >> text=#標籤'); await m.waitForTimeout(300); }
-  ok(!!(await m.$('.topic-index')), '手機研究模式「故事／主題」分頁可到主題標籤');
+  ok(!!(await m.$('.topic-index')), '手機「故事」分頁可到主題標籤');
   await m.click('.topic-index .chip.topic >> text=#紙幣'); await m.waitForTimeout(500);
   ok(!!(await m.$('.topic-view .tv-map')), '手機路徑頁有「在地圖上看」');
   await m.click('.topic-view .tv-map'); await m.waitForTimeout(1500);

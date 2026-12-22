@@ -1,4 +1,4 @@
-// node links.cjs baseUrl → ① 沒有 mode 的分享連結進學習模式 ② 壞 id 顯示「找不到」＋回首頁 ③ 學習模式搜尋（問句、亂碼、推薦課、桌機「試試：」可點）④ 斷網不整頁換成錯誤頁
+// node links.cjs baseUrl → ① 沒有 mode 的分享連結打得開對應內容 ② 壞 id 顯示「找不到」＋回首頁 ③ 學習模式搜尋（問句、亂碼、推薦課、桌機「試試：」可點）④ 斷網不整頁換成錯誤頁
 const { chromium } = require('playwright');
 (async () => {
   const base = process.argv[2];
@@ -19,18 +19,16 @@ const { chromium } = require('playwright');
     await p.goto(base + qs, { waitUntil: 'networkidle' });
     await p.waitForSelector(sel, { timeout: 15000 }).catch(() => {});
     const r = await p.evaluate((sel) => ({ learn: !!document.querySelector('.learn'), has: !!document.querySelector(sel), mode: new URLSearchParams(location.search).get('mode') }), sel);
-    ok(r.learn && r.has && r.mode === 'learn', `${label}（${qs.slice(0, 40)}）→ 學習模式並顯示${label}`);
+    ok(r.learn && r.has && r.mode === null, `${label}（${qs.slice(0, 40)}）→ 顯示${label}`);
     await ctx.close();
   }
-  for (const qs of ['?card=war-nagashino', '?year=100', '?chain=chain-silk', '?q=羅馬', '?peoples=Taiwan']) {
+  for (const [qs, sel] of [['?card=war-nagashino', '.card-page'], ['?year=100', '.timeline'], ['?chain=chain-silk', '.lcontent h2'], ['?q=羅馬', '.lsearch'], ['?peoples=Taiwan', '.people-panel'], [`?mode=research&dive=${dive.id}`, '.dive-view']]) {
     const { ctx, p } = await fresh();
     await p.goto(base + qs, { waitUntil: 'networkidle' });
-    await p.waitForTimeout(500);
-    ok(await p.evaluate(() => !!document.querySelector('.app') && !document.querySelector('.learn')), `${qs} 沒有 mode → 維持研究模式`);
+    await p.waitForSelector(sel, { timeout: 15000 }).catch(() => {});
+    ok(!!(await p.$(sel)), `${qs} → 打開對應內容（${sel}）`);
     await ctx.close();
   }
-  { const { ctx, p } = await fresh(); await p.goto(`${base}?mode=research&dive=${dive.id}`, { waitUntil: 'networkidle' }); await p.waitForTimeout(500);
-    ok(await p.evaluate(() => !!document.querySelector('.app') && !document.querySelector('.learn')), '明確 mode=research 照舊進研究模式'); await ctx.close(); }
 
   console.log('\n== ② 壞 id ==');
   for (const [qs, what] of [['?mode=learn&unit=nope-unit', '課'], ['?unit=nope-unit', '課'], ['?mode=learn&card=nope-card', '卡片'], ['?mode=learn&story=nope-story&read=1', '故事'], ['?story=nope-story', '故事'], ['?dive=nope-dive', '深入專題'], ['?mode=research&card=nope-card', '卡片'], ['?card=nope-card', '卡片'], ['?mode=research&dive=nope', '深入專題'], ['?mode=research&story=nope', '故事']]) {
@@ -39,11 +37,11 @@ const { chromium } = require('playwright');
     await p.waitForSelector('.notfound', { timeout: 8000 }).catch(() => {});
     const r = await p.evaluate(() => ({ txt: document.querySelector('.notfound')?.textContent ?? '', fail: /下載失敗/.test(document.body.textContent) }));
     ok(r.txt.includes(what === '課' ? '找不到這一課' : `找不到這個${what}`) && !r.fail && !!(await p.$('.notfound button')), `${qs} → 「找不到${what === '課' ? '這一課' : '這個' + what}」＋回首頁鈕，沒有「下載失敗」`);
-    if (qs.includes('mode=learn&unit')) { await p.click('.notfound button'); await p.waitForSelector('.lhome'); ok(true, '按「回首頁」回到學習首頁'); }
+    if (qs.includes('mode=learn&unit')) { await p.click('.notfound button'); await p.waitForSelector('.lhome'); ok(true, '按「回首頁」回到首頁'); }
     await ctx.close();
   }
 
-  console.log('\n== ③ 學習模式搜尋 ==');
+  console.log('\n== ③ 搜尋 ==');
   for (const [label, vp] of [['手機', { width: 390, height: 844 }], ['桌機', { width: 1280, height: 900 }]]) {
     const { ctx, p } = await fresh(vp);
     await p.goto(`${base}?mode=learn`, { waitUntil: 'networkidle' });
@@ -71,14 +69,14 @@ const { chromium } = require('playwright');
     }
     await ctx.close();
   }
-  { // 研究模式搜尋不退步
+  { // 舊網址 ?mode=research 的搜尋
     const { ctx, p } = await fresh({ width: 1280, height: 900 });
     await p.goto(`${base}?mode=research`, { waitUntil: 'networkidle' });
-    await p.waitForSelector('input.search');
+    await p.waitForSelector('.lsearch-box input');
     for (const [txt, want] of [['napolen', '拿破崙'], ['蘇联', '蘇聯'], ['羅馬', '羅馬']]) {
-      await p.fill('input.search', ''); await p.fill('input.search', txt); await p.waitForTimeout(1500);
-      const t = await p.evaluate(() => document.querySelector('.panel')?.textContent ?? '');
-      ok(t.includes(want), `研究模式搜尋「${txt}」找得到${want}`);
+      await p.fill('.lsearch-box input', ''); await p.fill('.lsearch-box input', txt); await p.waitForTimeout(1500);
+      const t = await p.evaluate(() => document.querySelector('.lsearch')?.textContent ?? '');
+      ok(t.includes(want), `舊網址搜尋「${txt}」找得到${want}`);
     }
     await ctx.close();
   }
@@ -89,7 +87,7 @@ const { chromium } = require('playwright');
     await p.goto(`${base}?mode=learn`, { waitUntil: 'networkidle' });
     await p.evaluate(() => { window.__keep = 1; });
     await p.waitForTimeout(500);
-    await p.locator('.entry', { hasText: '依地區與主題' }).click(); await p.waitForSelector('.htile'); // 清單頁的 chunk 先載好；斷網後點 XX史才會需要載入「史頁面」的 chunk
+    await p.locator('.ltabs button', { hasText: '上課' }).click(); await p.locator('.lesson-tabs button', { hasText: '依地區與主題' }).click(); await p.waitForSelector('.htile'); // 清單頁的 chunk 先載好；斷網後點 XX史才會需要載入「史頁面」的 chunk
     await ctx.setOffline(true);
     await p.locator('.htile').filter({ hasText: hist.name }).first().click();
     await p.waitForTimeout(1500);
@@ -99,18 +97,23 @@ const { chromium } = require('playwright');
     await p.click('.chunk-err button');
     await p.waitForSelector('.hpage', { timeout: 10000 });
     ok(true, '恢復網路後按重試，XX史頁出現（瀏覽器記住了失敗的相依模組時，重試會整理頁面一次，網址不變）');
-    await p.evaluate(() => { window.__keep = 1; });
-    await p.locator('.hpage button.mystery').first().click();
+    await ctx.close();
+  }
+  { // 手機：讀課時斷網打開地圖（直接開課的網址時，地圖程式還沒下載）
+    const { ctx, p } = await fresh();
+    await p.goto(`${base}?unit=${unit.id}`, { waitUntil: 'networkidle' });
     await p.waitForSelector('.unit-intro, .unit');
     if (await p.$('.unit-intro button.btn.primary')) await p.click('.unit-intro button.btn.primary');
+    await p.waitForTimeout(800);
+    await p.evaluate(() => { window.__keep = 1; });
     await ctx.setOffline(true);
-    await p.click('.ltabs button:has-text("地圖")');
+    await p.click('.to-map');
     await p.waitForTimeout(1500);
-    r = await p.evaluate(() => ({ keep: window.__keep === 1, ltop: !!document.querySelector('.ltop'), err: document.querySelector('.chunk-err')?.textContent ?? '' }));
-    ok(r.keep && r.ltop && r.err.includes('現在沒有網路'), `單元進行中斷網切到地圖：留在原畫面，顯示沒有網路與重試（${r.err.slice(0, 20)}）`);
-    await p.click('.ltabs button:has-text("首頁")');
+    const r = await p.evaluate(() => ({ keep: window.__keep === 1, ltop: !!document.querySelector('.ltop'), err: document.querySelector('.chunk-err')?.textContent ?? '', map: !!document.querySelector('.m-over .leaflet-container') }));
+    ok(r.keep && r.ltop && (r.map || r.err.includes('現在沒有網路')), `課進行中斷網打開地圖：不整頁換成錯誤頁，${r.map ? '地圖已下載過、照常顯示' : '顯示沒有網路與重試'}`);
+    await p.click('.m-over-bar button');
     await p.waitForTimeout(300);
-    ok(await p.evaluate(() => !!document.querySelector('.unit')), '切回首頁分頁，單元還能用');
+    ok(await p.evaluate(() => !!document.querySelector('.unit')), '按返回回到課，還能用');
     await ctx.close();
   }
   await b.close();

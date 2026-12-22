@@ -189,7 +189,7 @@ const UNIT = 'unit-rome-fall', KEY = 'history-river-learn-v1';
   ok(!/還沒作答的地方/.test(res2), '全部作答後沒有「還沒作答」');
   // 首頁與紀錄顯示三級
   await p.locator('.brand').click(); // 站內回首頁：單元的完整資料已載入（直接開首頁時用的是 index.json 裡的骨架，那是真實單元而非測試用的改寫版）
-  await p.waitForSelector('.lhome'); await p.click('.home-pick .pick-more .btn >> text=看全部'); // 做完的課在首頁精選裡排後面，去「全部的課」看
+  await p.waitForSelector('.lhome'); await p.click('.home-pick .all-lessons'); // 做完的課在首頁精選裡排後面，去「全部的課」看
   await p.waitForSelector('.lists-page .mystery.done');
   const hm = await p.locator('.mystery.done .meta').first().innerText();
   ok(/學會/.test(hm), '「全部的課」列表顯示「學會」' + (/學會/.test(hm) ? '' : '：' + hm));

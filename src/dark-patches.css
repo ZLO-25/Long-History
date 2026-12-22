@@ -13,3 +13,7 @@
   :root[data-theme="dark"] .smap .sm-list button { background: #fff; color: #26231f !important; border-color: #ddd5c4; }
   :root[data-theme="dark"] .smap .sm-list button.hot { background: #fff4ec; color: #9a3412 !important; border-color: #c2410c; }
 }
+
+/* 首頁大圖上的字維持深底白字；時間軸的時代底色在深色下淡一點 */
+html[data-theme=dark] .tl-by, html[data-theme=dark] .tl-kind { background: rgba(0, 0, 0, .66); color: #fff; }
+html[data-theme=dark] .timeline .tl-era-bg { opacity: .07; }

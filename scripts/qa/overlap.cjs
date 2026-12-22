@@ -13,13 +13,13 @@ const { chromium } = require('playwright');
     await p.waitForTimeout(600);
     if (+w < 700) { await p.click('.ltabs button:text-is("時間軸")'); await p.waitForTimeout(400); }
     const chips = await p.$$eval('.ltl-head button.chip, button.chip', (bs) => bs.map((x) => x.textContent));
-    const lanes = await p.$$eval('.ltimeline .tl-head button.chip', (bs) => bs.map((x) => x.textContent)).catch(() => []);
-    const eras = await p.$$eval('.ltimeline .btn.sm', (bs) => bs.map((x) => x.textContent).filter((s) => s !== '全部'));
+    const lanes = await p.$$eval('.timeline .tl-head button.chip', (bs) => bs.map((x) => x.textContent)).catch(() => []);
+    const eras = await p.$$eval('.timeline .btn.sm', (bs) => bs.map((x) => x.textContent).filter((s) => s !== '全部'));
     const views = [null, ...lanes.map((l) => ['lane', l]), ...eras.map((e) => ['era', e])];
     for (const v of views) {
       const lane = v && v[1];
-      if (v && v[0] === 'lane') await p.click(`.ltimeline .tl-head button.chip:text-is("${lane}")`).catch(() => {});
-      if (v && v[0] === 'era') { await p.click(`.ltimeline .era-seg button:text-is("${lane}")`).catch(() => {}); await p.waitForTimeout(700); }
+      if (v && v[0] === 'lane') await p.click(`.timeline .tl-head button.chip:text-is("${lane}")`).catch(() => {});
+      if (v && v[0] === 'era') { await p.click(`.timeline .era-seg button:text-is("${lane}")`).catch(() => {}); await p.waitForTimeout(700); }
       await p.waitForTimeout(250);
       const res = await p.evaluate(() => {
         const svg = document.querySelector('svg[aria-label="三軌時間軸"]');

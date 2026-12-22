@@ -1,4 +1,4 @@
-// node layout.cjs baseUrl [截圖資料夾] → 桌機版分隔線：拖曳、重整後記住、收起時間軸、鍵盤、重設；小視窗不擠爆；手機沒有分隔線
+// node layout.cjs baseUrl [截圖資料夾] → 桌機版分隔線：拖曳、重整後記住、收起時間軸、鍵盤、「版面」選單恢復預設；小視窗不擠爆；手機沒有分隔線
 const { chromium } = require('playwright');
 (async () => {
   const base = process.argv[2];
@@ -13,25 +13,26 @@ const { chromium } = require('playwright');
     await p.waitForTimeout(200);
   };
   const size = (sel) => p.$eval(sel, (e) => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; });
-  // 研究模式
+  // 首頁（舊網址 ?mode=research）
+  const map = '.dock-cell[data-panel="map"]';
   await p.goto(base + '?mode=research', { waitUntil: 'networkidle' }); await p.waitForTimeout(800);
-  console.log('研究 初始 panel', await size('.dock-cell[data-panel="side"]'), 'tl', await size('.dock-cell[data-panel="tl"]'), 'map', await size('.map-wrap'));
-  await drag('.d-main > .splitter.col', -200, 0);
-  await drag('.d-main > .splitter.row', 0, -120);
-  console.log('研究 拖後 panel', await size('.dock-cell[data-panel="side"]'), 'tl', await size('.dock-cell[data-panel="tl"]'), 'map', await size('.map-wrap'), '重設鈕', !!(await p.$('.layout-reset')));
+  console.log('研究 初始 panel', await size('.dock-cell[data-panel="side"]'), 'tl', await size('.dock-cell[data-panel="tl"]'), 'map', await size(map));
+  await drag('.ld-main > .splitter.col', -200, 0);
+  await drag('.ld-main > .splitter.row', 0, -120);
+  console.log('研究 拖後 panel', await size('.dock-cell[data-panel="side"]'), 'tl', await size('.dock-cell[data-panel="tl"]'), 'map', await size(map), '版面選單', !!(await p.$('.layout-menu')));
   await p.screenshot({ path: (process.argv[3] || 'docs/screenshots/layout') + '/research-dragged.png' });
   await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(800);
   console.log('研究 重整後 panel', await size('.dock-cell[data-panel="side"]'), 'tl', await size('.dock-cell[data-panel="tl"]'), 'localStorage', await p.evaluate(() => localStorage.getItem('history-river-layout-v1')));
   await p.click('.dock-cell[data-panel="tl"] .tl-toggle'); await p.waitForTimeout(200);
-  console.log('研究 收起 tl', await size('.dock-cell[data-panel="tl"]'), 'map', await size('.map-wrap'));
+  console.log('研究 收起 tl', await size('.dock-cell[data-panel="tl"]'), 'map', await size(map));
   await p.screenshot({ path: (process.argv[3] || 'docs/screenshots/layout') + '/research-tl-closed.png' });
   await p.click('.dock-cell[data-panel="tl"] .tl-toggle'); await p.waitForTimeout(200);
   // 鍵盤
-  await p.focus('.d-main > .splitter.col'); await p.keyboard.press('ArrowLeft'); await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(100);
+  await p.focus('.ld-main > .splitter.col'); await p.keyboard.press('ArrowLeft'); await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(100);
   console.log('研究 鍵盤後 panel', await size('.dock-cell[data-panel="side"]'));
-  await p.click('.layout-reset'); await p.waitForTimeout(200);
-  console.log('研究 重設後 panel', await size('.dock-cell[data-panel="side"]'), 'tl', await size('.dock-cell[data-panel="tl"]'), '重設鈕', !!(await p.$('.layout-reset')));
-  // 學習模式
+  await p.click('.layout-menu > .menu-btn'); await p.click('.layout-menu button:has-text("恢復預設版面")'); await p.waitForTimeout(200);
+  console.log('研究 重設後 panel', await size('.dock-cell[data-panel="side"]'), 'tl', await size('.dock-cell[data-panel="tl"]'));
+  // 內容頁
   await p.goto(base + '?mode=learn&history=taiwan', { waitUntil: 'networkidle' }); await p.waitForTimeout(800);
   console.log('學習 初始 content', await size('.lcontent'), 'map', await size('.ld-map'), 'tl', await size('.ld-tl'));
   await drag('.ld-main > .splitter.col', 180, 0);

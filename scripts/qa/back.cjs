@@ -1,4 +1,4 @@
-// node back.cjs baseUrl → 學習模式的瀏覽器「上一頁」（手機的返回手勢）：每一步都還在站內、畫面正確，最後回到首頁，不會跳出網站
+// node back.cjs baseUrl → 瀏覽器「上一頁」（手機的返回手勢）：每一步都還在站內、畫面正確，最後回到首頁，不會跳出網站
 // 流程：首頁 → 臺灣史 → 單元 → 開始 → 第 2 步 → 點卡片裡的主題標籤 → 點一張卡；再用瀏覽器上一頁一步步退回。
 // 另測：畫面上的「← 返回」和瀏覽器上一頁結果一致；直接用 ?mode=learn&unit=… 進來按「← 返回」回首頁（不離站）；故事閱讀頁的那一筆紀錄沒壞。
 const { chromium } = require('playwright');
@@ -25,7 +25,8 @@ const { chromium } = require('playwright');
   const len0 = await p.evaluate(() => history.length);
 
   // ---- 往前走 ----
-  await p.locator('.entry', { hasText: '依地區與主題' }).click(); await p.waitForSelector('.htile');
+  await p.locator('.all-lessons').click(); await p.waitForSelector('.lesson-tabs');
+  await p.locator('.lesson-tabs button', { hasText: '依地區與主題' }).click(); await p.waitForSelector('.htile');
   await p.locator('.htile').filter({ hasText: '臺灣史' }).first().click();
   await p.waitForSelector('.hpage');
   const hid = (await q()).history;
@@ -37,7 +38,7 @@ const { chromium } = require('playwright');
   await p.click('.unit-intro button.btn.primary');
   await p.waitForSelector('.pdot');
   const lenUnit = await p.evaluate(() => history.length);
-  ok(lenUnit === len0 + 3, `進「依地區與主題」清單、XX史、單元各多一筆紀錄（${len0} → ${lenUnit}）`);
+  ok(lenUnit === len0 + 4, `進「全部的課」、「依地區與主題」、XX史、單元各多一筆紀錄（${len0} → ${lenUnit}）`);
   // 單元內換步：不新增紀錄（replaceState）
   const nDots = await p.$$eval('.pdot', (x) => x.length);
   await p.locator('.pdot').nth(1).click(); await p.waitForTimeout(200);
@@ -60,7 +61,7 @@ const { chromium } = require('playwright');
   await p.waitForSelector('.lc-head');
   const cid = (await q()).card;
   ok(!!cid, `卡片頁：網址 card=${cid}`);
-  ok((await p.evaluate(() => history.length)) === len0 + 5, '主題頁、卡片頁各多一筆（共 5 筆：史清單、史、單元、主題、卡片）');
+  ok((await p.evaluate(() => history.length)) === len0 + 6, '主題頁、卡片頁各多一筆（共 6 筆：全部的課、史清單、史、單元、主題、卡片）');
   await inSite('走到卡片');
 
   // ---- 瀏覽器上一頁，逐步退回 ----
@@ -77,12 +78,15 @@ const { chromium } = require('playwright');
   await inSite('上一頁 → 依地區與主題清單');
   ok(!!(await p.$('.htile')) && (await q()).view === 'histories', '回到「依地區與主題」清單頁，網址 view=histories');
   await back();
+  await inSite('上一頁 → 全部的課');
+  ok((await q()).view === 'lessons', '回到「全部的課」分段');
+  await back();
   await inSite('上一頁 → 首頁');
   const qh = await q();
   ok(!!(await p.$('.lhome')) && !qh.unit && !qh.history, `回到首頁，網址沒有殘留 history=（${JSON.stringify(qh)}）`);
   ok(!!(await p.$('.ltop')), '首頁頁首還在');
   // 往前：下一頁走回臺灣史頁
-  await p.goForward(); await p.waitForTimeout(500); await p.goForward(); await p.waitForTimeout(500);
+  await p.goForward(); await p.waitForTimeout(500); await p.goForward(); await p.waitForTimeout(500); await p.goForward(); await p.waitForTimeout(500);
   ok(!!(await p.$('.hpage')) && (await q()).history === 'taiwan', '下一頁：回到臺灣史頁');
   await inSite('下一頁');
 
@@ -90,20 +94,25 @@ const { chromium } = require('playwright');
   await p.locator('.hpage button.mystery').first().click();
   await p.waitForSelector('.unit-intro, .unit');
   const len1 = await p.evaluate(() => history.length);
-  await p.click('.lcontent > button.back');
+  await p.click('.lcontent button.back');
   await p.waitForTimeout(500);
   ok(!!(await p.$('.hpage')) && !(await q()).unit, '「← 返回」：單元 → 臺灣史頁');
-  await p.click('.lcontent > button.back');
+  await p.click('.lcontent button.back');
   await p.waitForTimeout(500);
   ok(!!(await p.$('.htile')), '「← 返回」：臺灣史頁 → 依地區與主題清單');
-  await p.click('.lcontent > button.back');
+  // 「上課」是主選單的頁面，沒有「← 返回」，回首頁按頁首或底部的「地圖時間軸」
+  ok(!(await p.$('.lcontent button.back')), '上課的清單頁沒有「← 返回」');
+  await p.click('.ltabs button:has-text("地圖時間軸")');
   await p.waitForTimeout(500);
-  ok(!!(await p.$('.lhome')), '「← 返回」：清單 → 首頁');
+  ok(!!(await p.$('.lhome')), '底部分頁「地圖時間軸」：清單 → 首頁');
   ok((await q()).history === undefined, '回首頁後網址沒有 history=');
   await inSite('按畫面返回');
-  // 返回走的是 history.back()：上一頁之後可以「下一頁」回到單元
-  await p.goForward(); await p.waitForTimeout(400); await p.goForward(); await p.waitForTimeout(400); await p.goForward(); await p.waitForTimeout(500);
-  ok(!!(await p.$('.unit-intro, .unit')) && (await q()).unit === uid, '返回是真的「上一頁」：下一頁可以回到單元');
+  // 返回走的是 history.back()：退回之後可以「下一頁」回到原來的畫面
+  await p.locator('.lhome .today-lesson .tl-card').click(); await p.waitForSelector('.unit-intro, .unit');
+  const u2 = (await q()).unit;
+  await p.click('.lcontent button.back'); await p.waitForSelector('.lhome');
+  await p.goForward(); await p.waitForTimeout(500);
+  ok(!!(await p.$('.unit-intro, .unit')) && (await q()).unit === u2, '返回是真的「上一頁」：下一頁可以回到單元');
   void len1;
 
   // ---- 故事閱讀頁自己那一筆紀錄沒壞 ----
@@ -129,7 +138,7 @@ const { chromium } = require('playwright');
   await p2.evaluate(() => { window.__keep = 1; });
   await p2.waitForSelector('.unit-intro, .unit');
   const len2 = await p2.evaluate(() => history.length);
-  await p2.click('.lcontent > button.back');
+  await p2.click('.lcontent button.back');
   await p2.waitForSelector('.lhome');
   ok(await p2.evaluate(() => window.__keep === 1 && new URLSearchParams(location.search).get('unit') === null), '直接開 ?unit=…：按「← 返回」回到首頁，沒有離站');
   ok((await p2.evaluate(() => history.length)) === len2, '回首頁用改寫的，不多放一筆紀錄');
@@ -138,7 +147,7 @@ const { chromium } = require('playwright');
   await p3.goto(`${base}?mode=learn&card=${cid}`, { waitUntil: 'networkidle' });
   await p3.evaluate(() => { window.__keep = 1; });
   await p3.waitForSelector('.lc-head');
-  await p3.click('.lcontent > button.back');
+  await p3.click('.lcontent button.back');
   await p3.waitForSelector('.lhome');
   ok(await p3.evaluate(() => window.__keep === 1), '直接開 ?card=…：按「← 返回」回首頁');
 

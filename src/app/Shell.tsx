@@ -20,7 +20,7 @@ import { ensureCards, ensureUnits, cardLoaded, unitLoaded, coreReady, loadMatch,
 import { PeoplePanel, MapView, Timeline, HistoriesPage, LessonsPage, CurriculumPage, LessonTabs, MePage, AboutPage, UnitMeta, StorylineView, StorylineIndex, DiveView, DiveIndex, UnitPlayer, CardPage, HistoryPage, MyMap, LearnRecord, SimView, Capstone, PlacePanel, RoutePanel, ChainPanel, EconPanel, TodayPanel, StructureMatch, ChainList, TodayList, preload, TL_H } from '../chunks';
 import { CoreWait, DetailWait, NotFound, Skel } from '../ui';
 import { MIN_YEAR, MAX_YEAR, ERAS, eraOf } from '../lib/timeScale';
-import { yr } from '../lib/format';
+import { fmtYear } from '../lib/format';
 import { Header, SECTIONS, type Section } from './Header';
 import { HomePanel, type HomeTab } from './HomePanel';
 import type { MenuItem } from './Menu';
@@ -459,7 +459,7 @@ export function Shell({ index }: { index: Index }) {
     <div className="crumbs">
       {showBack && <button className="back" onClick={back}>← 返回</button>}
       {layout === 'split' && h && view.kind !== 'history' && <button className="chip hist-chip" onClick={() => push({ kind: 'history' })} title="目前選的史">📚 {h.name}</button>}
-      {isMobile && layout === 'split' && !inlineMapKind(view.kind) && <button className="back to-map" onClick={onMap}>🗺 在地圖上看</button>}
+      {isMobile && layout === 'split' && !inlineMapKind(view.kind) && <button className="btn sm to-map" onClick={onMap}>🗺 在地圖上看</button>}
     </div>
   );
   const content = layout === 'home' ? null : <>{crumbs}{ready ? contentRaw() : <DetailWait index={index} />}</>;
@@ -551,7 +551,7 @@ function YearSlider({ year, setYear }: { year: number; setYear: (y: number) => v
         {ERAS.map((e) => <button key={e.name} className={cur === e.name ? 'on' : ''} aria-pressed={cur === e.name} onClick={() => setYear(e.a === 0 ? 1 : e.a)}>{e.name}</button>)}
       </div>
       <label className="year-slider">
-        <span>年代 <b>{yr(year)}</b></span>
+        <span>年代 <b>{fmtYear(year)}</b></span>
         <input type="range" min={MIN_YEAR} max={MAX_YEAR} step={1} value={year} onChange={(e) => setYear(Number(e.target.value) || 1)} />
       </label>
     </div>

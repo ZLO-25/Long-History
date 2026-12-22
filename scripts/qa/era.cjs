@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
   const ok = (cond, msg) => { console.log((cond ? '✓ ' : '✗ ') + msg); if (!cond) fail++; };
   const pressed = (p, scope) => p.$$eval(`${scope} .era-seg button[aria-pressed="true"]`, (els) => els.map((e) => e.textContent));
   const range = (p, scope) => p.$eval(`${scope} .era-range`, (e) => e.textContent);
-  for (const [mode, scope, w, pre] of [['research', '.timeline', 1280, null], ['learn', '.ltimeline', 1280, null], ['learn', '.ltimeline', 390, '.ltabs button:has-text("時間軸")']]) {
+  for (const [mode, scope, w, pre] of [['research', '.timeline', 1280, null], ['learn', '.timeline', 1280, null], ['learn', '.m-over .timeline', 390, '.tl-full']]) {
     const p = await b.newPage({ viewport: { width: w, height: 800 } });
     const errs = []; p.on('pageerror', (e) => { if (!/appendChild/.test(String(e))) errs.push(String(e)); });
     await p.goto(`${base}?mode=${mode}`, { waitUntil: 'networkidle' }); await p.waitForTimeout(800);
@@ -49,10 +49,9 @@ const { chromium } = require('playwright');
     ok(errs.length === 0, `${tag} 沒有程式錯誤 ${errs.join(' ')}`);
     await p.close();
   }
-  // 手機研究模式：滑桿下的時代按鈕
+  // 手機首頁：滑桿上的時代按鈕
   const p = await b.newPage({ viewport: { width: 390, height: 800 } });
   await p.goto(`${base}?mode=research`, { waitUntil: 'networkidle' }); await p.waitForTimeout(600);
-  await p.click('.tabs button:has-text("地圖")'); await p.waitForTimeout(300);
   await p.click('.m-era button:has-text("近代早期")'); await p.waitForTimeout(300);
   ok(JSON.stringify(await p.$$eval('.m-era button[aria-pressed="true"]', (e) => e.map((x) => x.textContent))) === '["近代早期"]', '研究 390px 點近代早期後亮起');
   ok((await p.$eval('.year-slider b', (e) => e.textContent)) === '1500', '研究 390px 年代跳到 1500');

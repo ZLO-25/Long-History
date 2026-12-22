@@ -30,7 +30,7 @@ const { chromium } = require('playwright');
       if (mm) { const m = mm.getBoundingClientRect(); out.overlapMain = inp.bottom > m.top + 1 && inp.top < m.bottom; }
       return out;
     });
-    ok(r.n >= 6, `[${tag}] 頁首有 ${r.n} 個可見控制項`);
+    ok(r.n >= 4, `[${tag}] 頁首有 ${r.n} 個可見控制項`);
     ok(!r.covered.length, `[${tag}] 每顆都點得到${r.covered.length ? '；被蓋住：' + r.covered.join('、') : ''}`);
     ok(!r.tall.length, `[${tag}] 按鈕高度都 < 60px${r.tall.length ? '；' + r.tall.join('、') : ''}`);
     ok(!r.outside.length, `[${tag}] 頁首的東西都在頁首裡${r.outside.length ? '；跑出去：' + r.outside.join('、') : ''}`);
@@ -46,10 +46,11 @@ const { chromium } = require('playwright');
     await p.goto(`${base}?mode=learn`, { waitUntil: 'networkidle' });
     await p.waitForSelector('.ltop');
     await check(p, '首頁（歡迎框還開著）');
-    const closeIntro = p.locator('.intro button.btn.primary');
+    const closeIntro = p.locator('.intro-x');
     if (await closeIntro.count()) await closeIntro.click();
     await check(p, '關掉歡迎框');
-    await p.locator('.entry', { hasText: '依地區與主題' }).click(); await p.waitForSelector('.htile');
+    const histories = async () => { await p.locator('.ltabs button', { hasText: '上課' }).click(); await p.locator('.lesson-tabs button', { hasText: '依地區與主題' }).click(); await p.waitForSelector('.htile'); };
+    await histories();
     await p.locator('.htile').filter({ hasText: '臺灣史' }).first().click();
     await p.waitForSelector('.hpage');
     await check(p, '臺灣史頁');
@@ -76,7 +77,7 @@ const { chromium } = require('playwright');
     await p.click('.brand');
     await p.waitForSelector('.lhome');
     await check(p, '回首頁');
-    await p.locator('.entry', { hasText: '依地區與主題' }).click(); await p.waitForSelector('.htile');
+    await histories();
     await p.locator('.htile').filter({ hasText: '臺灣史' }).first().click();
     await p.waitForSelector('.hpage');
     await check(p, '再進臺灣史頁');
@@ -84,8 +85,9 @@ const { chromium } = require('playwright');
     await p.waitForSelector('.unit');
     await check(p, '再進單元');
     if (viewport.width <= 768) {
-      await p.click('.ltabs button:has-text("地圖")');
-      await check(p, '切到地圖分頁');
+      await p.click('.ltabs button:has-text("地圖時間軸")');
+      await p.waitForSelector('.m-home');
+      await check(p, '切到地圖時間軸分頁');
     }
     await ctx.close();
   }

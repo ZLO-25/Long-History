@@ -18,7 +18,7 @@ const BASE = process.argv[2] || 'http://localhost:4173/';
   await p.goto(BASE + '?mode=research', { waitUntil: 'load' });
   await p.waitForSelector('.timeline svg', { timeout: 60000 });
   await p.waitForTimeout(1500);
-  console.log(`研究模式可互動 ${Date.now() - t0}ms`);
+  console.log(`首頁可互動 ${Date.now() - t0}ms`);
   report('載入', await take());
   const tl = await p.$('.timeline svg'); const r = await tl.boundingBox();
   for (let i = 0; i < 8; i++) { await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await p.mouse.wheel(0, -200); await p.waitForTimeout(60); }
@@ -30,10 +30,10 @@ const BASE = process.argv[2] || 'http://localhost:4173/';
   await p.mouse.move(m.x + m.width / 2, m.y + m.height / 2); await p.mouse.down();
   for (let i = 0; i < 30; i++) await p.mouse.move(m.x + m.width / 2 + i * 8, m.y + m.height / 2 + i * 3);
   await p.mouse.up(); await p.waitForTimeout(800); report('地圖平移', await take());
-  await p.fill('input.search', ''); await p.type('input.search', '羅馬帝國', { delay: 80 });
+  await p.fill('.lsearch-box input', ''); await p.type('.lsearch-box input', '羅馬帝國', { delay: 80 });
   await p.waitForTimeout(1500); report('搜尋打字', await take());
   const first = await p.$('.result-list button, .results button, li button');
   if (first) { await first.click(); await p.waitForTimeout(1000); report('開卡', await take()); }
-  await p.goto(BASE + '?mode=learn'); await p.waitForTimeout(2500); report('學習首頁', await take());
+  await p.goto(BASE + '?mode=learn'); await p.waitForTimeout(2500); report('重開首頁', await take());
   await b.close();
 })();

@@ -150,7 +150,7 @@ export function DiveView({ index, id, year, setYear, currentId, powerYear, setPo
     </details>
   );
   const curveSec = d.visual === 'curve' && d.curves && (
-    <details className="dv-sec dv-power dv-curve-sec" id={`dv-power-${d.id}`}>
+    <details className="dv-sec dv-power dv-curve-sec" id={`dv-power-${d.id}`} open>
       <summary><h3>{d.curves.title}<small className="muted">{d.curves.subtitle}</small></h3></summary>
       <DiveCurve curves={d.curves} range={d.range} year={year} setYear={setYear} onOpen={onOpen} byId={m} />
     </details>

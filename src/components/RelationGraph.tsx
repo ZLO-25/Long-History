@@ -49,7 +49,7 @@ export function RelationGraph({ index, persons, year, onOpen, currentId, years, 
     ro.observe(el); return () => ro.disconnect();
   }, []);
   // 寬螢幕：左右各留約 120px 給人名；窄螢幕（<480px）改成較方的畫布、較大的字，縮放後仍約 16px
-  const W = narrow ? 440 : 580, H = narrow ? 440 : 380, R = narrow ? 118 : 140, cx = W / 2, cy = H / 2, nameOff = narrow ? 26 : 22;
+  const W = narrow ? 440 : 580, H = narrow ? 440 : 392, R = narrow ? 118 : 140, cx = W / 2, cy = H / 2, nameOff = narrow ? 26 : 22;
   const nodes = useMemo(() => [...persons].sort((a, b) => a.time.start - b.time.start).map((c, i, arr) => {
     const t = -Math.PI / 2 + (2 * Math.PI * i) / arr.length;
     return { c, x: cx + R * Math.cos(t), y: cy + R * Math.sin(t), t };

@@ -147,12 +147,16 @@ export function Timeline({ cards: cardsIn, allCards, year, setYear, selectedId, 
       const chipX = (b: number) => Math.min(width - CHIP_W - 2, x(Math.min(b, MAX_YEAR)) - CHIP_W);
       if (max) { for (let i = 0; i < max; i++) rows.push([]); for (const e of ERAS) rows[max - 1].push([chipX(e.b) - 2, chipX(e.b) + CHIP_W]); }
       const hidden = new Map<string, number>();
-      const placed: { c: Card; x0: number; x1: number; row: number; label: string; lx: number }[] = [];
+      const placed: { c: Card; x0: number; x1: number; row: number; label: string; lx: number; left?: boolean }[] = [];
       for (const c of items) {
         const x0 = x(c.time.start), x1 = Math.max(x(c.time.end), x0 + 6);
         let label = showFull && !lanesDef ? c.summary_line : c.name;
         // 橫條從軌道名稱那一欄外面開始時，文字改貼在欄的右緣，不要被蓋掉
         const lx = Math.max(x1 + 4, G + 4);
+        // 全覽時，目前故事線／主題／選取的卡一定要畫出來：名稱縮短、放不下就多開一列、靠右邊緣的名稱改寫在左邊
+        const must = !!max && (c.id === selectedId || !!focusIds?.includes(c.id));
+        if (must && label.length > 8) label = `${label.slice(0, 8)}…`;
+        let left = false;
         let end = lx + label.length * LABEL_PX + 8;
         // 全覽時橫條最長只佔一小段（長期的現象才不會一張就佔掉整列）
         const bx1 = max ? Math.min(x1, x0 + 28) : x1;
@@ -160,18 +164,20 @@ export function Timeline({ cards: cardsIn, allCards, year, setYear, selectedId, 
         if (max) end = tx + label.length * LABEL_PX + 8;
         let row: number;
         if (max) {
-          const start = Math.max(x0, G);
-          row = end <= width + 4 && x1 >= G ? rows.findIndex((r) => r.every(([a, b]) => end <= a || start >= b)) : -1;
+          let start = Math.max(x0, G);
+          if (must && end > width + 4) { left = true; start = x0 - label.length * LABEL_PX - 8; end = Math.max(bx1, x0 + 6); }
+          row = (must || end <= width + 4) && x1 >= G ? rows.findIndex((r) => r.every(([a, b]) => end <= a || start >= b)) : -1;
+          if (row === -1 && must && x1 >= G) row = rows.push([]) - 1;
           if (row === -1) { const e = ERAS.find((q) => c.time.start < q.b) ?? ERAS[ERAS.length - 1]; hidden.set(e.name, (hidden.get(e.name) ?? 0) + 1); continue; }
           rows[row].push([start, end]);
         } else {
           row = rows.findIndex((r) => r[0][1] <= x0);
           if (row === -1) { row = rows.length; rows.push([[x0, end]]); } else rows[row] = [[x0, end]];
         }
-        placed.push({ c, x0, x1: bx1, row, label, lx: tx });
+        placed.push({ c, x0, x1: bx1, row, label, lx: left ? x0 - 4 : tx, left });
       }
       for (const e of ERAS) { const n = hidden.get(e.name); if (n && chipX(e.b) >= G) chips.push({ x: chipX(e.b), n, name: e.name, a: e.a, b: e.b }); }
-      return { track, laneLabel, placed, chips, rows: Math.max(1, rows.length) };
+      return { track, laneLabel, placed, chips, rows: Math.max(1, rows.length), chipRow: max ? max - 1 : Math.max(0, rows.length - 1) };
     });
     function score(c: Card) { return c.importance * 100 + (refs.get(c.id) ?? 0) * 10 + (focusIds?.includes(c.id) ? 1000 : 0) + (c.id === selectedId ? 2000 : 0); }
   }, [cards, t, base, showFull, overview, width, lanesDef, refs, focusIds, selectedId]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -305,7 +311,7 @@ export function Timeline({ cards: cardsIn, allCards, year, setYear, selectedId, 
               {overview && ERAS.map((e) => { const a = Math.max(G, x(e.a)), b = Math.min(width, x(Math.min(e.b, MAX_YEAR)));
                 return b > a && <rect key={e.name} x={a + 1} y={1} width={Math.max(0, b - a - 2)} height={h - 2} fill={e.color} opacity={0.22} className="tl-era-bg" />; })}
               {lanesDef && <rect x={0} y={0} width={3} height={h} className="lane-bar" />}
-              <g clipPath="url(#tl-clip)">{ln.placed.map(({ c, x0, x1, row, label, lx }) => {
+              <g clipPath="url(#tl-clip)">{ln.placed.map(({ c, x0, x1, row, label, lx, left }) => {
                 if (x1 < -200 || x0 > width + 10) return null;
                 const y = topPad + row * ROW_H + 2;
                 const sel = c.id === selectedId;
@@ -315,12 +321,12 @@ export function Timeline({ cards: cardsIn, allCards, year, setYear, selectedId, 
                     onMouseEnter={(e) => showTip(c, e.currentTarget)} onMouseLeave={hideTip} onFocus={(e) => showTip(c, e.currentTarget)} onBlur={hideTip}
                     tabIndex={0} role="button" aria-label={`${c.name}，${fmtRange(c.time.start, c.time.end)}`} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hideTip(); onOpen(c.id); } }} transform={`translate(${x0},${y})`}>
                     <rect width={x1 - x0} height={ROW_H - 6} rx={3} fill={TYPE_COLOR[c.type]} opacity={sel ? 1 : 0.85} />
-                    <text x={Math.max(Math.max(x1 - x0, 6) + 4, lx - x0)} y={ROW_H - 9}>{label}</text>
+                    <text x={left ? -4 : Math.max(Math.max(x1 - x0, 6) + 4, lx - x0)} textAnchor={left ? 'end' : undefined} y={ROW_H - 9}>{label}</text>
                   </g>
                 );
               })}
               {ln.chips.map((ch) => (
-                <g key={ch.name} className="tl-more" transform={`translate(${ch.x},${topPad + (ln.rows - 1) * ROW_H + 2})`} onClick={() => goEra(ch.name, ch.a, ch.b)} role="button" aria-label={`${ch.name}${ln.laneLabel}還有 ${ch.n} 件，放大看`}>
+                <g key={ch.name} className="tl-more" transform={`translate(${ch.x},${topPad + ln.chipRow * ROW_H + 2})`} onClick={() => goEra(ch.name, ch.a, ch.b)} role="button" aria-label={`${ch.name}${ln.laneLabel}還有 ${ch.n} 件，放大看`}>
                   <title>{`${ch.name}・${ln.laneLabel}還有 ${ch.n} 件，點一下放大`}</title>
                   <rect width={CHIP_W - 2} height={ROW_H - 6} rx={7} /><text x={(CHIP_W - 2) / 2} y={ROW_H - 9} textAnchor="middle">+{ch.n}</text>
                 </g>))}

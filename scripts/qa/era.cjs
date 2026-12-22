@@ -23,7 +23,7 @@ const { chromium } = require('playwright');
     const blank = await p.evaluate(({ scope, bb }) => {
       for (const fx of [0.6, 0.5, 0.7, 0.4, 0.8, 0.3, 0.9]) for (let dy = bb.height - 4; dy > 40; dy -= 4) {
         const x = bb.x + bb.width * fx, y = bb.y + dy, e = document.elementFromPoint(x, y);
-        if (e && e.closest(`${scope} svg`) && !e.closest('.lnode, .cluster, .era, .bg-lane, .axis-bg, .lcursor-tag, .cursor-tag')) return { x, y };
+        if (e && e.closest(`${scope} svg`) && !e.closest('.node, .tl-more, .lnode, .cluster, .era, .bg-lane, .axis-bg, .lcursor-tag, .cursor-tag')) return { x, y };
       }
       return null;
     }, { scope, bb });

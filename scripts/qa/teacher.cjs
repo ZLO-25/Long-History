@@ -77,7 +77,7 @@ const SHOTS = process.env.SHOTS || 'docs/screenshots';
   ok(await p.getByRole('menuitem', { name: /從第 3 步開始/ }).count() === 1 && await p.getByRole('menuitem', { name: /這一課的連結/ }).count() === 1, '複製連結有「這一課的連結」與「從第 3 步開始的連結」');
   await p.getByRole('menuitem', { name: /從第 3 步開始/ }).click();
   const clip = await p.evaluate(() => navigator.clipboard.readText());
-  ok(new RegExp(`\\?mode=learn&unit=${UNIT}&step=3$`).test(clip), `複製出來的是從這一步開始的連結：${clip}`);
+  ok(new RegExp(`\\?unit=${UNIT}&step=3$`).test(clip), `複製出來的是從這一步開始的連結：${clip}`);
   await go(`unit=${UNIT}&step=99`, '.unit-intro');
   ok(await p.locator('.unit-intro').count() === 1 && !/step=/.test(p.url()), 'step 超出範圍 → 封面，網址不留 step');
   await go(`unit=${UNIT}&step=abc`, '.unit-intro');

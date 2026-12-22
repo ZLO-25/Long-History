@@ -22,7 +22,7 @@ const { chromium } = require('playwright');
     ok(r.learn && r.has && r.mode === null, `${label}（${qs.slice(0, 40)}）→ 顯示${label}`);
     await ctx.close();
   }
-  for (const [qs, sel] of [['?card=war-nagashino', '.card-page'], ['?year=100', '.timeline'], ['?chain=chain-silk', '.lcontent h2'], ['?q=羅馬', '.lsearch'], ['?peoples=Taiwan', '.people-panel'], [`?mode=research&dive=${dive.id}`, '.dive-view']]) {
+  for (const [qs, sel] of [['?card=war-nagashino', '.card-page'], ['?year=100', '.year-slider b:text-is("100")'], ['?chain=chain-silk', '.lcontent h2'], ['?q=羅馬', '.lsearch'], ['?peoples=Taiwan', '.people-panel'], [`?mode=research&dive=${dive.id}`, '.dive-view']]) {
     const { ctx, p } = await fresh();
     await p.goto(base + qs, { waitUntil: 'networkidle' });
     await p.waitForSelector(sel, { timeout: 15000 }).catch(() => {});

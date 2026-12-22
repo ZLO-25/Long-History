@@ -15,5 +15,6 @@
 }
 
 /* 首頁大圖上的字維持深底白字；時間軸的時代底色在深色下淡一點 */
-html[data-theme=dark] .cover-by, html[data-theme=dark] .cover-kind { background: rgba(0, 0, 0, .66); color: #fff; }
+:root[data-theme=dark] .cover-by, :root[data-theme=dark] .cover-kind { background: rgba(0, 0, 0, .66) !important; color: #fff !important; }
+:root[data-theme=dark] .cover-icon { color: #fff !important; }
 html[data-theme=dark] .timeline .tl-era-bg { opacity: .07; }

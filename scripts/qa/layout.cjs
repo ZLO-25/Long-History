@@ -34,6 +34,7 @@ const { chromium } = require('playwright');
   console.log('研究 重設後 panel', await size('.dock-cell[data-panel="side"]'), 'tl', await size('.dock-cell[data-panel="tl"]'));
   // 內容頁
   await p.goto(base + '?mode=learn&history=taiwan', { waitUntil: 'networkidle' }); await p.waitForTimeout(800);
+  await p.click('.dock-cell[data-panel="tl"] .tl-toggle'); await p.waitForSelector('.tl-head'); await p.waitForTimeout(300); // 內容頁的時間軸預設收起，先展開才有橫向分隔線
   console.log('學習 初始 content', await size('.lcontent'), 'map', await size('.ld-map'), 'tl', await size('.ld-tl'));
   await drag('.ld-main > .splitter.col', 180, 0);
   await drag('.ld-main > .splitter.row', 0, -100);

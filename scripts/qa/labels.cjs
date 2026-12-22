@@ -11,7 +11,8 @@ const CJK = /[㐀-鿿]/, LATIN = /[A-Za-z]/;
   const fails = [];
   const ok = (cond, msg) => { console.log(`${cond ? '✓' : '✗'} ${msg}`); if (!cond) fails.push(msg); };
 
-  await p.goto(`${base}?mode=research`, { waitUntil: 'networkidle' });
+  // 帶 year：首頁停在預設的地中海視野（不帶時地圖跟著「今天的一課」走）
+  await p.goto(`${base}?mode=research&year=1`, { waitUntil: 'networkidle' });
   await p.waitForTimeout(1200);
   const basemap = await p.evaluate(() => ['basemap-vector', 'basemap-raster'].find((c) => document.querySelector('.leaflet-container')?.classList.contains(c)));
   ok(!!basemap, `底圖已載入（${basemap}）`);

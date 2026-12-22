@@ -72,6 +72,16 @@ learn:
 crosscheck: { date: 2026-10-25, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "首查：協定第 4 條引文截斷漏掉美元；已補全並複查通過" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/9/9d/Morgenthau_Bretton_Woods_opening_1944.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Morgenthau_Bretton_Woods_opening_1944.jpg"
+    title: "布列敦森林會議開幕"
+    creator: "美國政府（攝影者不詳）"
+    year: "1944"
+    holder: "美國國家檔案館"
+    license: "Public domain"
+    caption: "1944 年 7 月，美國財政部長摩根索在會議開幕時向各國代表致詞，背後是一排各國國旗。戰爭還沒結束，44 個同盟國就在這裡商量戰後的金錢規則。"
+    kind: "當時"
 ---
 
 ## F1 是什麼、解決什麼問題

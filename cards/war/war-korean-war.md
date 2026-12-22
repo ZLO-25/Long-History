@@ -78,6 +78,16 @@ learn:
 crosscheck: { date: 2026-10-31, by: 獨立查核（claude-sonnet-5-5 另一次呼叫，未參與寫作，比對抓取的來源原文）, result: 通過, notes: "逐項核對可取得的來源（s1、s2、s3、s5、s6、s7、s8）與公認史實，未發現明確事實錯誤或捏造引文。重點如下：1950-06-25 開戰、06-28 漢城失守、06-27 第 83 號決議且蘇聯缺席、09-15 仁川登陸、10-19 平壤陷落與志願軍渡江、1951-01 漢城再失守、1951-04-11 麥克阿瑟被撤換、DMZ 約 4 公里，都與來源一致。美韓條約第 3 條引文與 s8 逐字相符，簽署日與生效日（1954-11-17）正確。中美條約 1954-12-02 簽訂、1955-03-03 生效，與 s7 相符。第七艦隊轉向的說法與 s6 相符。聯合國軍 21 國對 16 國的差異已標明。s4 抓不到原文，「南韓未簽字」等說法只能憑公認史實確認。座標大致合理。" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Lopez_scaling_seawall.jpg/960px-Lopez_scaling_seawall.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Lopez_scaling_seawall.jpg"
+    title: "仁川登陸：美軍攀上海堤"
+    creator: "美國海軍陸戰隊（攝影者不詳）"
+    year: "1950"
+    holder: "美國海軍歷史暨遺產司令部"
+    license: "Public domain"
+    caption: "1950 年 9 月 15 日，美國海軍陸戰隊用木梯爬上仁川的海堤。這次登陸扭轉了戰局。"
+    kind: "當時"
 ---
 
 ## A1 交戰方與聯盟結構

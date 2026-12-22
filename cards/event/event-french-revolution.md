@@ -79,6 +79,15 @@ learn:
 verification: 交叉確認
 lens_status: 依公開資料推論，未對照原書
 crosscheck: { date: 2026-11-07, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "1) 重開 s1 英文維基（accessed 改 2026-11-07）：第三等級 610 人（教士 303、貴族 322）、5/5、6/17、網球場宣誓在隔天、7/14、8/26、10/5、1791/6/20 夜出逃、1792/4/20、8/10、1793/1/21、公安委員會 4/6、1795/11 督政府、1799/11/9、1788 年一半收入付債、人口 2,100 萬到 2,800 萬、11/2 沒收教會財產擔保指券、代表中沒有農民或工匠，皆相符。2) s2 WHE：第三等級 578 人（貴族 282、教士 303）、800–1,200 萬人貧困、九月屠殺 1,100–1,400、斷頭台 16,594、總死亡約 4.5 萬、英西荷加入同盟、廢封建與人權宣言是最持久成果、未能阻止專制，皆相符；610／578 兩說並列維持。3) 九月屠殺英文維基寫 1,100–1,600，已並列；共和成立英文維基寫 9/22，改為 9 月 21–22 日並加 s1。4) 哈拉瑞：開 s3 Roy Tang 摘錄，確為《人類大歷史》Chapter 9〈The Arrow of History〉原文，直接寫『Ever since the French Revolution…』與『The entire political history of the world since 1789…』，屬直接談法國大革命的話，保留並改寫成直接引述、來源標題補上章名；依 validate 規則 lens_status 維持『依公開資料推論，未對照原書』。5) s7 d/324 引文逐字相符。6) s5、s6 見恐怖統治卡；s8 McPhee、s9、s10 本次未重開。7) 座標巴黎、凡爾賽、瓦倫、旺代示意點合理。" }
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Le_Serment_du_Jeu_de_paume.jpg/960px-Le_Serment_du_Jeu_de_paume.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Le_Serment_du_Jeu_de_paume.jpg"
+    title: "網球場宣誓（草圖）"
+    creator: "雅克-路易．大衛（Jacques-Louis David）"
+    year: "1791"
+    license: "Public domain"
+    caption: "平民代表聚在室內球場，舉手宣誓。畫家大衛在事件約兩年後畫下這幅草圖；自稱國民議會的代表，正是革命的起點。"
+    kind: "當時"
 ---
 
 ## C1 背景

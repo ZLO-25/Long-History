@@ -15,7 +15,8 @@
 .tl-card:hover { border-color: #d69e2e; }
 .tl-card .q { font-weight: 700; font-size: 1.08em; line-height: 1.45; padding: 4px 12px 0; }
 .tl-card .meta { font-size: .82em; color: var(--muted); padding: 0 12px; }
-.tl-img { aspect-ratio: auto; height: clamp(120px, 17vh, 200px); }
+.tl-img { aspect-ratio: auto; height: clamp(120px, 17vh, 200px); max-width: 420px; margin: 0 auto; } /* 平板的欄很寬：限寬，直幅人像才看得到臉 */
+.tl-card .tl-img img { object-position: center 30%; }
 .tl-actions { display: flex; align-items: stretch; gap: 8px; margin: 8px 0 4px; }
 .tl-actions .btn { margin: 0; }
 .tl-actions .btn:first-child { flex: 1; }

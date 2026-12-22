@@ -184,11 +184,21 @@ a { color: var(--accent); }
 .map-views { position: absolute; top: 10px; right: 10px; z-index: 500; display: flex; gap: 4px; }
 .map-views button { background: #fff; border: 1px solid #999; border-radius: 4px; padding: 3px 8px; font-size: 13px; cursor: pointer; }
 .map-views button:hover { background: #f0f0f0; }
+.map-views .menu-pop button { display: flex; flex-direction: column; align-items: flex-start; border: 0; border-radius: 8px; padding: 6px 10px; text-align: left; }
+.map-views .menu-pop button.on { background: #efeafb; }
+.place-cluster span { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: #2c5282; color: #fff; font-size: 13px; font-weight: 700; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); box-sizing: border-box; }
+.dock-cell > .ld-tl .tl-head { padding-right: 130px; }
 .track-filter { display: flex; gap: 4px; flex-wrap: wrap; margin: 6px 0; }
 .lg.unknown { border-top: 3px dotted #555; }
 
 /* 第 3 期：經濟曲線 */
-.econ-toggle { display: inline-flex; align-items: center; gap: 2px; margin-left: auto; flex-wrap: wrap; }
+.econ-toggle { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; white-space: nowrap; }
+.econ-toggle select { font: inherit; border: 1px solid var(--line); border-radius: 6px; background: #fff; padding: 2px 4px; }
+.lane-tw { fill: #eef6ee; }
+.tl-era-bg { pointer-events: none; }
+.tl-more { cursor: pointer; } .tl-more rect { fill: #fff; stroke: #8a857a; } .timeline .tl-more text { font-size: 11.5px; font-weight: 700; fill: #3f3b35; }
+.tl-more:hover rect { fill: #f3efe4; }
+@media (pointer: coarse) { .econ-toggle select { min-height: 36px; } }
 .chip.on { background: var(--accent); color: #fff; border-color: var(--accent); }
 .lane-econ { fill: #fbfaf6; stroke: var(--line); }
 .econ-grid { stroke: var(--line); stroke-dasharray: 2 3; }
@@ -218,7 +228,7 @@ a { color: var(--accent); }
 .m-chain { max-height: 45vh; border-top: 1px solid var(--line); }
 
 /* 第 4 期：今日對照層 */
-.today-toggle.on { background: #553c9a !important; color: #fff !important; border-color: #553c9a !important; }
+
 .today-mk i { position: absolute; left: 1px; top: 1px; width: 12px; height: 12px; background: #553c9a; border: 2px solid #fff; transform: rotate(45deg); box-shadow: 0 1px 3px rgba(0,0,0,.4); }
 .today-mk span { position: absolute; left: 18px; top: -4px; white-space: nowrap; font-size: 11.5px; font-weight: 700; color: #322659; background: rgba(255,255,255,.85); padding: 0 4px; border-radius: 4px; line-height: 1.35; }
 .today-mk em { display: block; font-style: normal; font-weight: 400; font-size: 10px; color: #553c9a; }
@@ -305,7 +315,10 @@ h2 .en, .muted .en, .link .en { font-size: .78em; color: #777; font-weight: 400;
    每個區塊外面包一層 .dock-cell：上面一條 .dock-bar，下面是原本的區塊（地圖、卡片欄、時間軸…） */
 .dock-main { position: relative; }
 .dock-cell { display: flex; flex-direction: column; min-width: 0; min-height: 0; position: relative; isolation: isolate; background: var(--panel); }
-.dock-cell > :nth-child(2) { flex: 1; min-height: 0; min-width: 0; }
+.dock-cell > .dock-body { flex: 1; min-height: 0; min-width: 0; }
+.dock-float-extra { position: absolute; right: 8px; top: 4px; z-index: 600; }
+.dock-float-extra .tl-toggle { position: static; }
+.dock-cell.collapsed > .dock-float-extra { position: static; display: flex; justify-content: flex-end; padding: 3px 8px; }
 .dock-cell > .map-wrap, .dock-cell > .ld-map { position: relative; }
 .dock-cell > .panel, .dock-cell > .lcontent { border: 0; }
 .dock-cell.slot-c { border-top: 1px solid var(--line); }

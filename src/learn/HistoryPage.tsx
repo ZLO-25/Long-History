@@ -1,7 +1,7 @@
 // 某個「XX史」：謎題列表（依年代排）＋這個史的卡片
 import type { Card, History, Index } from '../types';
 import type { Progress } from './progress';
-import { MysteryList } from './LearnHome';
+import { MysteryList } from './MysteryList';
 import { ERA_BINS, unitsOf, unitYear } from './util';
 import { DiveEntries } from '../components/DiveEntries';
 import { fmtYear, TYPE_COLOR, TYPE_ICON, TYPE_VAR } from '../lib/format';

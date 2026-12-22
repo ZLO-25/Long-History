@@ -1,4 +1,4 @@
-// 一課的學習單（紙本）與教師解答：?mode=learn&unit=<id>&print=sheet｜key
+// 一課的學習單（紙本）與教師解答：?unit=<id>&print=sheet｜key
 // 學習單：題目＋作答線，不含答案、不含卡片全文。解答版：正解、解析、參考說法與 points。
 // 打亂的順序用固定種子（和畫面上的一樣）：同一課每次印出來都相同
 import { Fragment, type ReactNode } from 'react';
@@ -41,7 +41,7 @@ export default function Worksheet({ index, id, answerKey }: { index: Index; id: 
   const u = index.units.find((x) => x.id === id);
   if (!u) return <p>找不到這一課（{id}）。</p>;
   const byId = (cid: string) => index.cards.find((c) => c.id === cid);
-  const url = `${location.origin}${location.pathname}?mode=learn&unit=${u.id}`;
+  const url = `${location.origin}${location.pathname}?unit=${u.id}`;
   let qn = 0;
   const key = (children: ReactNode) => (answerKey ? <div className="ws-key"><b>教師用</b>{children}</div> : null);
 

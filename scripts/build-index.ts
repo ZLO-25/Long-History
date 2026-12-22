@@ -244,6 +244,13 @@ if (econIssues.length) console.warn(`注意：經濟數列／物資鏈／今日�
 // 首頁、故事線、進度點都還能算。
 const LEARN_CORE = ['histories', 'track', 'understand', 'why_care'];
 const detail: Record<string, any> = {};
+// 清單與「今天的一課」的縮圖：只放精簡的一段（Commons 的「a/ab/檔名」），網頁再組出縮圖網址（src/lib/thumb.ts）。
+// 原圖比縮圖小、或不是一般的點陣圖時，放完整網址
+const thumbOf = (im: any): string => {
+  const m = /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/(?:thumb\/)?([0-9a-f]\/[0-9a-f]{2}\/[^/]+\.(?:jpe?g|png))(?:\/\d+px-[^/]+)?$/i.exec(im.url);
+  return m && !(im.w && im.w < 500) ? m[1] : im.url;
+};
+const firstImage = (id: string): any => (cards as any[]).find((c) => c.id === id)?.images[0];
 const coreCards = cards.map((c: any) => {
   // 2026-11-12 再瘦身：只有開卡才看的欄位也移到 detail。aliases_show（別名顯示順序，只有 CardDetail 用）、
   // images（圖片，只有 CardDetail／LearnCard 用）、counterparts_none（沒有對照的理由，只有 Counterparts 用）、
@@ -259,14 +266,22 @@ const coreCards = cards.map((c: any) => {
     d.learn = lr;
   }
   detail[c.id] = d;
-  return { ...rest, sections: [], sources: [], causes: [], effects: [], today_hook: '', non_analogous: '', aliases_show: [], images: [], counterparts_none: '', lens: { lilu: '', harari: '' }, learn: learnCore };
+  return { ...rest, ...(images[0] ? { thumb: thumbOf(images[0]) } : {}), sections: [], sources: [], causes: [], effects: [], today_hook: '', non_analogous: '', aliases_show: [], images: [], counterparts_none: '', lens: { lilu: '', harari: '' }, learn: learnCore };
 });
 const STEP_CORE = ['type', 'id', 'depth', 'card', 'cards', 'ref', 'sim'];
 const unitDetail: Record<string, any> = {};
+// 課的圖＝課裡第一張有圖的卡的第一張圖（順序同 src/learn/util.ts unitCards）；大圖要標圖的身分與作者、授權
+const unitImage = (u: any) => {
+  for (const s of u.steps as any[]) for (const id of [s.type === 'card' ? s.id : s.card, ...(s.cards ?? []), s.a?.card, s.b?.card]) {
+    const im = id && firstImage(id);
+    if (im) return { img: thumbOf(im), imgKind: im.kind as string | undefined, imgBy: `${im.creator}・${String(im.license).replace(/[（(].*$/, '').trim()}`, imgAlt: im.title as string };
+  }
+  return {};
+};
 const coreUnits = (index.units as any[]).map((u) => {
   const { steps, crosscheck, ...rest } = u;
   unitDetail[u.id] = { steps, crosscheck };
-  return { ...rest, steps: steps.map((s: any) => {
+  return { ...rest, ...unitImage(u), steps: steps.map((s: any) => {
     const o: any = {};
     for (const k of STEP_CORE) if (s[k] !== undefined) o[k] = s[k];
     if (s.type === 'check') o.items = (s.items ?? []).map((q: any) => ({ kind: q.kind }));
@@ -284,14 +299,14 @@ const detailBody = JSON.stringify({ cards: detail, units: unitDetail });
 fs.writeFileSync(path.join(ROOT, 'public', 'index.json'), JSON.stringify({ ...index, cards: coreCards, units: coreUnits }));
 // 效能：public/home.json（約 20 KB gzip）＝學習首頁與清單頁（故事線、深入專題、主題標籤）畫得出來、點得動所需的最小資料，不含任何一張卡片。
 // 網頁同時抓 home.json 與 index.json：home.json 一到（加上程式）就畫首頁，index.json 到了再無縫換成完整資料（src/lib/detail.ts initStub／adoptCore）。
-// 欄位只放首頁／清單頁真的讀的：LearnHome、LearnApp 標題列、StorylineIndex、DiveIndex／DiveEntries、TopicIndex。
+// 欄位只放首頁／清單頁真的讀的：app/HomePanel、app/Shell、StorylineIndex、DiveIndex／DiveEntries、TopicIndex。
 // 這些欄位的讀取者若有增減，請同步 src/lib/detail.ts 的 stubFromHome。
 {
   const learnIds = new Set(cards.filter((c: any) => c.learn).map((c: any) => c.id));
   const homeData = {
     generated: index.generated,
     histories: index.histories,
-    units: (index.units as any[]).map((u) => ({ id: u.id, title: u.title, histories: u.histories, mystery: u.mystery, minutes: u.minutes, minutes_must: u.minutes_must, minutes_all: u.minutes_all, nsteps: u.steps.length, level: u.level, curriculum: u.curriculum })),
+    units: (index.units as any[]).map((u) => ({ id: u.id, title: u.title, histories: u.histories, mystery: u.mystery, minutes: u.minutes, minutes_must: u.minutes_must, minutes_all: u.minutes_all, nsteps: u.steps.length, level: u.level, curriculum: u.curriculum, ...unitImage(u) })),
     coverage: (index as any).coverage,
     storylines: (index.storylines as any[]).map((s) => ({ id: s.id, title: s.title, question: s.question, read: s.read ?? null, ...(s.dive ? { dive: s.dive } : {}), stops: s.stops.map((x: any) => x.id), level: s.level, curriculum: s.curriculum })),
     dives: (index.dives as any[]).map((d) => {

@@ -1,0 +1,2 @@
+.thumb { display: inline-flex; flex: none; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 6px; overflow: hidden; background: #ece7db; font-size: 20px; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }

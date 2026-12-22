@@ -22,21 +22,17 @@ interface ViewProps {
   /** 勢力圖：目前打開哪一年（null＝關） */
   powerYear: number | null; setPowerYear: (y: number | null) => void;
   onOpen: (id: string) => void; onStory: (id: string) => void; onAll: () => void;
-  unitHref?: (id: string) => string; onUnit?: (id: string) => void; onMap?: () => void;
+  onUnit: (id: string) => void; onMap?: () => void;
  
-  /** 學習模式：單元排在最前面、勢力圖預設收合 */
-  learn?: boolean;
-  /** 畫面上真的有放大到這段年代的時間軸（只有研究模式桌機版有）才會寫「時間軸已放大」 */
-  timelineZoomed?: boolean;
-  /** 學習模式：專題的總結任務（有 capstone 才會呼叫；進度在學習模式那邊） */
+  /** 專題的總結任務（有 capstone 才會呼叫；學習進度由 App 管） */
   renderCapstone?: (d: Dive) => import('react').ReactNode;
   /** 航線專題：清單裡選中的航線（地圖高亮、飛過去）；第一下只選，要按「看卡片」才開卡 */
   voyageSel?: string | null; setVoyageSel?: (r: string | null) => void;
 }
 
-export function DiveView({ index, id, year, setYear, currentId, powerYear, setPowerYear, onOpen, onStory, onAll, unitHref, onUnit, onMap, learn, timelineZoomed, renderCapstone, voyageSel, setVoyageSel }: ViewProps) {
+export function DiveView({ index, id, year, setYear, currentId, powerYear, setPowerYear, onOpen, onStory, onAll, onUnit, onMap, renderCapstone, voyageSel, setVoyageSel }: ViewProps) {
   // 從專題點進卡片再按「返回」時，專題頁會重新掛載：打開的站和捲動位置記在 sessionStorage，回來時還原
-  const posKey = `dive-pos-${id}${learn ? '-learn' : ''}`;
+  const posKey = `dive-pos-${id}-learn`;
   const saved = (() => { try { return JSON.parse(sessionStorage.getItem(posKey) ?? 'null') as { ch: number | null; scroll: number } | null; } catch { return null; } })();
   const [openCh, setOpenChState] = useState<number | null>(() => saved ? saved.ch : findDive(index, id)?.book?.chapters[0]?.no ?? null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -76,17 +72,17 @@ export function DiveView({ index, id, year, setYear, currentId, powerYear, setPo
   const unitList = d.units.map((uid) => (index.units ?? []).find((x) => x.id === uid)).filter((u): u is NonNullable<typeof u> => !!u);
   const storyList = d.storylines.map((sid) => (index.storylines ?? []).find((x) => x.id === sid)).filter((x): x is NonNullable<typeof x> => !!x);
   const unitBtn = (u: typeof unitList[number], i: number) => {
-    const start = learn && i === 0;
+    const start = i === 0;
     const lbl = <>{start && <b className="dv-start">從這裡開始</b>}<span>{unitList.length > 1 && <>第 {i + 1} 課・</>}《{u.title}》</span><small>必讀約 {u.minutes_must ?? u.minutes} 分鐘</small></>;
     const cls = `dv-story unit ${start ? 'start' : ''}`;
-    return onUnit ? <button key={u.id} className={cls} onClick={() => onUnit(u.id)}>{lbl}</button> : unitHref ? <a key={u.id} className={cls} href={unitHref(u.id)}>{lbl}</a> : null;
+    return <button key={u.id} className={cls} onClick={() => onUnit(u.id)}>{lbl}</button>;
   };
   const readSec = (storyList.length > 0 || unitList.length > 0) && (
     <section className="dv-sec dv-read" id={`dv-read-${d.id}`}>
-      <h3>{learn ? '課（照順序讀）' : '照順序讀'}<small className="muted">{learn ? '有問題、有決策題的導讀，從第 1 課開始' : '故事線＝沿著前因後果走；課＝有問題、有決策題的導讀'}</small></h3>
+      <h3>課（照順序讀）<small className="muted">有問題、有決策題的導讀，從第 1 課開始</small></h3>
       {unitList.length > 0 && <div className="dv-chips">{unitList.map(unitBtn)}</div>}
       {storyList.length > 0 && <>
-        {learn && unitList.length > 0 && <h4 className="dv-sub">想沿著前因後果走：故事線</h4>}
+        {unitList.length > 0 && <h4 className="dv-sub">想沿著前因後果走：故事線</h4>}
         <div className="dv-chips">{storyList.map((s) => <button key={s.id} className="dv-story" onClick={() => onStory(s.id)}>故事線《{s.title}》<small>{s.stops.length} 站{s.read && `・📖 故事約 ${s.read.minutes} 分鐘`}</small></button>)}</div>
       </>}
     </section>
@@ -153,7 +149,7 @@ export function DiveView({ index, id, year, setYear, currentId, powerYear, setPo
     </details>
   );
   const curveSec = d.visual === 'curve' && d.curves && (
-    <details className="dv-sec dv-power dv-curve-sec" id={`dv-power-${d.id}`} open={!learn}>
+    <details className="dv-sec dv-power dv-curve-sec" id={`dv-power-${d.id}`}>
       <summary><h3>{d.curves.title}<small className="muted">{d.curves.subtitle}</small></h3></summary>
       <DiveCurve curves={d.curves} range={d.range} year={year} setYear={setYear} onOpen={onOpen} byId={m} />
     </details>
@@ -176,19 +172,19 @@ export function DiveView({ index, id, year, setYear, currentId, powerYear, setPo
       ))}
     </section>
   );
-  const anchors: [string, string, boolean][] = [['dv-read', learn ? '課' : '照順序讀', !!readSec], ['dv-legacy', d.legacy?.title ?? '今日影子', !!legacySec], ['dv-compare', d.compare?.[0]?.title ?? '對照表', !!compareSec], ['dv-power', d.curves && d.visual === 'curve' ? d.curves.title : d.visual === 'routes' && d.voyages ? d.voyages.title : ui.title, !!(powerSec || curveSec || voyageSec)], ['dv-persons', '人物', !!personSec], ['dv-cards', '卡片', true], ['dv-capstone', '總結任務', !!(d.capstone && renderCapstone)]];
+  const anchors: [string, string, boolean][] = [['dv-read', '課', !!readSec], ['dv-legacy', d.legacy?.title ?? '今日影子', !!legacySec], ['dv-compare', d.compare?.[0]?.title ?? '對照表', !!compareSec], ['dv-power', d.curves && d.visual === 'curve' ? d.curves.title : d.visual === 'routes' && d.voyages ? d.voyages.title : ui.title, !!(powerSec || curveSec || voyageSec)], ['dv-persons', '人物', !!personSec], ['dv-cards', '卡片', true], ['dv-capstone', '總結任務', !!(d.capstone && renderCapstone)]];
   const bookAnchors: [string, string, boolean][] = d.book ? [['dv-deep', '深時間軸', true], ['dv-book', `照書讀 ${d.book.chapters.length} 站`, true]] : [];
-  // 航線專題的學習模式：課 → 航線圖 → 人物 → 今日影子 → 對照 → 卡片（其他專題順序不變）
-  const routesLearn = !!learn && d.visual === 'routes' && !d.book && !!voyageSec;
+  // 航線專題：課 → 航線圖 → 人物 → 今日影子 → 對照 → 卡片（其他專題順序不變）
+  const routesLearn = d.visual === 'routes' && !d.book && !!voyageSec;
   const routesOrder = ['dv-read', 'dv-power', 'dv-persons', 'dv-legacy', 'dv-compare', 'dv-cards', 'dv-capstone'];
-  const ordered = [...bookAnchors, ...(routesLearn ? routesOrder.map((k) => anchors.find((a) => a[0] === k)!) : learn || d.book ? anchors : [anchors[3], anchors[4], anchors[5], anchors[0], anchors[1], anchors[2], anchors[6]])];
+  const ordered = [...bookAnchors, ...(routesLearn ? routesOrder.map((k) => anchors.find((a) => a[0] === k)!) : anchors)];
   return (
     <div className="dive-view" ref={rootRef}>
       <nav className="dv-crumb" aria-label="麵包屑"><button className="link" onClick={onAll}>深入專題</button> <span aria-hidden>›</span> <span>{d.title}</span></nav>
       <h2>{d.title}</h2>
       <p className="dv-q">❓ {d.question}</p>
       {d.blurb && <p className="dv-blurb">{cleanNote(d.blurb)}</p>}
-      <p className="muted small">{fmtRange(d.range.start, d.range.end)}・{events.length} 張卡{persons.length > 0 && `、${persons.length} 位人物`}{d.range.start < -800 ? '・年代太長，大時間軸放不下，看下面的深時間軸' : timelineZoomed ? '・時間軸已放大到這段年代' : ''}{onMap && <>・<button className="link" onClick={onMap}>在地圖上看</button></>}</p>
+      <p className="muted small">{fmtRange(d.range.start, d.range.end)}・{events.length} 張卡{persons.length > 0 && `、${persons.length} 位人物`}{d.range.start < -800 ? '・年代太長，大時間軸放不下，看下面的深時間軸' : ''}{onMap && <>・<button className="link" onClick={onMap}>在地圖上看</button></>}</p>
       <nav className="dv-anchors" aria-label="深入專題頁內導覽">{ordered.filter((x) => x[2]).map(([k, label]) => <button key={k} className="chip" onClick={() => goto(k)}>{label}</button>)}</nav>
       {d.book && (
         <section className="dv-sec" id={`dv-deep-${d.id}`}>
@@ -198,7 +194,7 @@ export function DiveView({ index, id, year, setYear, currentId, powerYear, setPo
       )}
       {d.book && <BookView dive={d} book={d.book} byId={m} cardBtn={(c) => cardBtn(c, marks.get(c.name))} open={openCh} setOpen={setOpenCh} unitBtn={(uid) => { const i = unitList.findIndex((u) => u.id === uid); return i >= 0 ? unitBtn(unitList[i], i) : null; }} />}
 
-      {routesLearn ? <>{readSec}{voyageSec}{personSec}{legacySec}{compareSec}{cardSec}</> : learn || d.book ? <>{readSec}{legacySec}{compareSec}{powerSec}{curveSec}{voyageSec}{personSec}{cardSec}</> : <>{powerSec}{curveSec}{voyageSec}{personSec}{cardSec}{readSec}{legacySec}{compareSec}</>}
+      {routesLearn ? <>{readSec}{voyageSec}{personSec}{legacySec}{compareSec}{cardSec}</> : <>{readSec}{legacySec}{compareSec}{powerSec}{curveSec}{voyageSec}{personSec}{cardSec}</>}
       {d.capstone && renderCapstone?.(d)}
       <p className="dv-note muted small">深入專題只是把這段時代的卡片聚在一起放大看；每張卡仍然在整條長河、地圖和#標籤裡，可以隨時跳出去比較別的時代。</p>
     </div>

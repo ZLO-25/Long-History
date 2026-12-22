@@ -1,5 +1,6 @@
 // Leaflet 地圖：歷代疆域（示意）＋道路／航線＋卡片地點；隨年代同步更新
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
+import { Menu, type MenuItem } from '../app/Menu';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './map-base.css';
@@ -20,8 +21,10 @@ interface Props {
   onPlace: (key: string) => void; onRoute: (id: string) => void; compact?: boolean;
   chain?: { chain: Chain; t: number } | null;
   todayOn?: boolean; setTodayOn?: (v: boolean) => void; onToday?: (id: string) => void; todaySel?: string | null;
-  // 第 6 期學習模式：其他史的卡淡化成背景小點；多一個「東亞」視野；圖例加上疆域示意的說明
-  bgCards?: Card[]; learn?: boolean; home?: [[number, number], [number, number]] | null;
+  // 目前選的史：其他史的卡淡化成背景小點；home＝一開始框住的範圍
+  bgCards?: Card[]; home?: [[number, number], [number, number]] | null;
+  /** 記住中心與縮放（首頁離開再回來要一樣） */
+  memo?: MutableRefObject<{ center: [number, number]; zoom: number } | null>;
   // 深入專題：主視覺（勢力圖／領土圖，public/data/dives/<file>）；人物卡的人生軌跡（依年份連線）
   power?: { file: string; title: string; legend?: string; files?: string[] } | null; onCard?: (id: string) => void;
   trail?: { lat: number; lng: number; year: number; name: string }[] | null;
@@ -29,12 +32,13 @@ interface Props {
   peoples?: { on: boolean; setOn: (v: boolean) => void; sel: string | null; onPick: (id: string) => void } | null;
 }
 
-// 地圖視野：地中海／中國／歐亞
-const VIEWS: { label: string; bounds: [[number, number], [number, number]] }[] = [
-  { label: '地中海', bounds: [[29, -10], [48, 42]] },
-  { label: '中國', bounds: [[20, 95], [45, 125]] },
-  { label: '歐亞', bounds: [[18, -10], [52, 125]] },
-  { label: '全球', bounds: [[-40, -120], [65, 150]] },
+// 「看哪裡 ▾」的視野
+const VIEWS: { label: string; desc: string; bounds: [[number, number], [number, number]] }[] = [
+  { label: '東亞', desc: '中國、朝鮮半島、日本、臺灣', bounds: [[0, 95], [45, 145]] },
+  { label: '地中海', desc: '希臘、羅馬、埃及、西亞', bounds: [[29, -10], [48, 42]] },
+  { label: '中國', desc: '黃河到長江流域', bounds: [[20, 95], [45, 125]] },
+  { label: '歐亞', desc: '從歐洲一路到東亞', bounds: [[18, -10], [52, 125]] },
+  { label: '全球', desc: '整個世界', bounds: [[-40, -120], [65, 150]] },
 ];
 // 今日對照層的視野：大致涵蓋巴拿馬到東亞
 const TODAY_VIEW: [[number, number], [number, number]] = [[-5, -85], [55, 125]];
@@ -57,7 +61,7 @@ const loadPower = (file: string) => {
 // 古道資料（data/awmc-roads.geojson）的範圍：[南, 西], [北, 東]
 const ROADS_BOUNDS = L.latLngBounds([23.9, -9.3], [56.6, 52.9]);
 
-export function MapView({ index, cards, year, highlight, onPlace, onRoute, compact, chain, todayOn, setTodayOn, onToday, todaySel, bgCards, learn, home, power, onCard, trail, peoples }: Props) {
+export function MapView({ index, cards, year, highlight, onPlace, onRoute, compact, chain, todayOn, setTodayOn, onToday, todaySel, bgCards, home, memo, power, onCard, trail, peoples }: Props) {
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map>();
   const topicZoom = useRef<() => void>(() => {});
@@ -75,7 +79,7 @@ export function MapView({ index, cards, year, highlight, onPlace, onRoute, compa
     : snapInfo.none ? `${fmtYear(year)}：還沒有國家，不畫疆域`
     : `疆域示意：${fmtYear(year)} 年${snapInfo.year && snapInfo.year !== year ? `（用最接近的 ${fmtYear(snapInfo.year)} 年世界疆域快照）` : ''}${snapInfo.covered ? '（深入專題地圖範圍內以該地圖為準）' : ''}`;
   const [powerBox, setPowerBox] = useState<L.LatLngBounds | null>(null);
-  const [legendOpen, setLegendOpen] = useState(!compact && !power);
+  const [legendOpen, setLegendOpen] = useState(false);
   // 打開專題勢力圖時圖例先收起來，免得蓋住主角區域（顏色說明在專題頁）
   const legendPower = power?.file ?? null;
   useEffect(() => { if (legendPower) setLegendOpen(false); }, [legendPower]);
@@ -97,7 +101,8 @@ export function MapView({ index, cards, year, highlight, onPlace, onRoute, compa
     else m.flyToBounds(b, o);
   };
   useEffect(() => {
-    const m = L.map(el.current!, { zoomControl: true, worldCopyJump: true, preferCanvas: false, zoomSnap: 0.5 }).setView(compact ? [38, 18] : [39, 20], compact ? 4 : 4);
+    const m = L.map(el.current!, { zoomControl: true, worldCopyJump: true, preferCanvas: false, zoomSnap: 0.5 }).setView(memo?.current?.center ?? (compact ? [38, 18] : [39, 20]), memo?.current?.zoom ?? 4);
+    if (memo) m.on('moveend', () => { const c = m.getCenter(); if (m.getSize().x > 60) memo.current = { center: [c.lat, c.lng], zoom: m.getZoom() }; });
     m.setMaxZoom(12);
     // 底圖不帶文字，地名由 labelLayer 畫成繁中＋英文（見 lib/basemap.ts、lib/labelLayer.ts）
     m.attributionControl.setPrefix(false).addAttribution('疆域 historical-basemaps｜古道 AWMC／Barrington Atlas｜古地名 Pleiades');
@@ -238,34 +243,56 @@ export function MapView({ index, cards, year, highlight, onPlace, onRoute, compa
     return [...m.values()];
   }, [cards]);
   const dimKeys = useMemo(() => (highlight.dim && (highlight.marks ?? []).length ? new Set((highlight.marks ?? []).map((x) => x.key)) : null), [highlight]);
+  // 縮小時只畫「這一年正在發生」的地點，靠得太近的併成一顆數字泡泡；放大（5 級以上）才把其他年代的地點淡淡畫出來
+  const [zoom, setZoom] = useState(memo?.current?.zoom ?? 4);
+  useEffect(() => { const m = map.current!; const z = () => setZoom(m.getZoom()); z(); m.on('zoomend', z); return () => { m.off('zoomend', z); }; }, []);
   useEffect(() => {
-    const g = layers.current?.places;
-    if (!g) return;
+    const g = layers.current?.places, m = map.current;
+    if (!g || !m) return;
     g.clearLayers();
-    // 學習模式：不屬於目前這個史的卡，只畫灰色小點當背景
+    // 不屬於目前這個史的卡，只畫灰色小點當背景
     const own = new Set(places.map((p) => p.key));
-    for (const c of bgCards ?? []) for (const l of c.place.locations) {
+    if (zoom >= 5) for (const c of bgCards ?? []) for (const l of c.place.locations) {
       if (own.has(l.key)) continue;
       L.circleMarker([l.lat, l.lng], { radius: 3, color: '#999', weight: 1, fillColor: '#bbb', fillOpacity: 0.6, interactive: true })
         .bindTooltip(`${c.name} <span class="en">${cardEn(c)}</span>（其他史）`).addTo(g);
     }
-    for (const p of places) {
+    const marker = (p: (typeof places)[number], on: boolean, off: boolean) => {
       const act = p.cards.filter((c) => activeAt(c, year));
-      const on = act.length > 0;
-      const off = !!dimKeys && !dimKeys.has(p.key); // 專題頁：不屬於專題的地點調淡
       const main = (act[0] ?? p.cards[0]).type;
       const mk = L.circleMarker([p.lat, p.lng], {
-        radius: off ? 3 : on ? 7 + Math.min(4, p.cards.length) : 4 + Math.min(3, p.cards.length),
-        color: '#fff', weight: off ? 0.5 : 1.5, fillColor: TYPE_COLOR[main], fillOpacity: off ? 0.18 : on ? 0.95 : 0.35,
+        radius: off ? 3 : on ? 7 + Math.min(4, p.cards.length) : 3.5,
+        color: '#fff', weight: off || !on ? 0.5 : 1.5, fillColor: TYPE_COLOR[main], fillOpacity: off ? 0.18 : on ? 0.95 : 0.3,
         dashArray: p.precision === 'schematic' ? '2 2' : undefined,
       });
       mk.bindTooltip(`${biHtml(p.name)}（今 ${biHtml(p.modern)}）・${p.cards.length} 張卡${p.precision === 'schematic' ? '・位置示意' : ''}`);
       mk.on('click', () => cb.current.onPlace(p.key));
       mk.addTo(g);
+    };
+    if (dimKeys) for (const p of places) marker(p, p.cards.some((c) => activeAt(c, year)), !dimKeys.has(p.key)); // 專題頁：不屬於專題的地點調淡
+    else {
+      const on: typeof places = [];
+      for (const p of places) if (p.cards.some((c) => activeAt(c, year))) on.push(p); else if (zoom >= 5) marker(p, false, false);
+      const groups: { pt: L.Point; items: typeof places }[] = [];
+      for (const p of on.sort((a, b) => b.cards.length - a.cards.length)) {
+        const pt = m.project([p.lat, p.lng], zoom);
+        const near = zoom < 6 ? groups.find((q) => q.pt.distanceTo(pt) < 28) : undefined;
+        if (near) near.items.push(p); else groups.push({ pt, items: [p] });
+      }
+      for (const q of groups) {
+        if (q.items.length === 1) { marker(q.items[0], true, false); continue; }
+        const n = new Set(q.items.flatMap((p) => p.cards.filter((c) => activeAt(c, year)))).size;
+        const first = q.items[0];
+        if (n === 1) { marker(first, true, false); continue; } // 同一張卡的幾個地點靠在一起：畫一個點就好
+        L.marker([first.lat, first.lng], { icon: L.divIcon({ className: 'place-cluster', html: `<span>${n}</span>`, iconSize: [30, 30] }), keyboard: false })
+          .bindTooltip(`${q.items.slice(0, 4).map((p) => esc(p.name)).join('、')}${q.items.length > 4 ? '…' : ''}：${n} 張卡，點一下放大`)
+          .on('click', () => m.flyToBounds(L.latLngBounds(q.items.map((p) => [p.lat, p.lng] as [number, number])), { maxZoom: Math.min(8, zoom + 2), padding: [60, 60], duration: 0.6 }))
+          .addTo(g);
+      }
     }
     // 鍵盤：地圖上幾百個圓點不放進 Tab 順序（同一批卡在清單、專題頁都能用鍵盤開）
     g.eachLayer((l) => (l as L.Path).getElement?.()?.setAttribute('tabindex', '-1'));
-  }, [places, year, bgCards, dimKeys]);
+  }, [places, year, bgCards, dimKeys, zoom]);
 
   // 學習模式：換一條史時，先框住這條史的範圍
   const homeKey = home ? home.flat().join() : '';
@@ -658,14 +685,16 @@ export function MapView({ index, cards, year, highlight, onPlace, onRoute, compa
 
   useEffect(() => { setTimeout(() => map.current?.invalidateSize(), 50); });
 
+  const layerItems: MenuItem[] = [];
+  if (peoples) layerItems.push({ label: '◎ 人群', desc: '今天各地的人主要說哪一種語言', cls: 'peoples-toggle', pressed: peoplesOn, onClick: () => { const v = !peoplesOn; peoples.setOn(v); if (v) { peoples.onPick(PEOPLE_INTRO); map.current?.flyToBounds([[-40, -120], [65, 150]], { duration: 0.6 }); } } });
+  if (setTodayOn) layerItems.push({ label: '◆ 今日對照層', desc: '今天的咽喉要道（每筆標資料截至）', cls: 'today-toggle', pressed: !!todayOn, onClick: () => { const v = !todayOn; setTodayOn(v); if (v) map.current?.flyToBounds(TODAY_VIEW, { duration: 0.6 }); } });
+
   return (
     <div className="map">
       <div ref={el} className="map-canvas" />
       <div className="map-views">
-        {learn && <button onClick={() => map.current?.flyToBounds([[0, 95], [45, 145]], { duration: 0.6 })}>東亞</button>}
-        {VIEWS.map((v) => <button key={v.label} onClick={() => map.current?.flyToBounds(v.bounds, { duration: 0.6 })}>{v.label}</button>)}
-        {peoples && <button className={`peoples-toggle ${peoplesOn ? 'on' : ''}`} aria-pressed={peoplesOn} onClick={() => { const v = !peoplesOn; peoples.setOn(v); if (v) { peoples.onPick(PEOPLE_INTRO); map.current?.flyToBounds([[-40, -120], [65, 150]], { duration: 0.6 }); } }} title="今天各地主要是哪些人：國家依多數人母語的語系上色，點國家看族群與語言（每筆都標資料年份）">◎ 人群</button>}
-        {setTodayOn && <button className={`today-toggle ${todayOn ? 'on' : ''}`} onClick={() => { const v = !todayOn; setTodayOn(v); if (v) map.current?.flyToBounds(TODAY_VIEW, { duration: 0.6 }); }} title="疊上今天的咽喉要道（每筆都標資料截至）">◆ 今日對照層</button>}
+        <Menu label="看哪裡 ▾" title="看哪裡：把地圖移到一個地區" cls="view-menu" items={VIEWS.map((v) => ({ label: v.label, desc: v.desc, onClick: () => map.current?.flyToBounds(v.bounds, { duration: 0.6 }) }))} />
+        {(peoples || setTodayOn) && <Menu label={`圖層 ▾${peoplesOn || todayOn ? '（開）' : ''}`} title="圖層：在地圖上多疊一層資料" cls="layer-menu" items={layerItems} />}
       </div>
       {migSel && migYears.length > 1 && <div className="mig-play" role="group" aria-label="遷徙時間播放">
         <button className="btn sm" onClick={() => setMigPlay((v) => !v)} aria-pressed={migPlay}>{migPlay ? '❚❚ 暫停' : '▶ 播放'}</button>
@@ -677,7 +706,7 @@ export function MapView({ index, cards, year, highlight, onPlace, onRoute, compa
         {legendOpen && <>
         <div>{snapLabel}</div>
         <div className="map-names-note">地名：中文＋英文（灰字＝今天的國家、城市）</div>
-        {learn && !peoplesOn && <div className="learn-map-note">疆域都是示意：古代國界不像今天是一條清楚的線，很多地方是勢力越往外越淡，或好幾方都說是自己的。</div>}
+        {!peoplesOn && <div className="learn-map-note">疆域都是示意：古代國界不像今天是一條清楚的線，很多地方是勢力越往外越淡，或好幾方都說是自己的。</div>}
         {!peoplesOn && <><div><i className="lg road" />主要大道 <i className="lg sea" />航線 <i className="lg wall" />長城 <i className="lg unknown" />路線不詳（只知道經過哪些站）</div>
         {era !== 'M' && <div><i className="lg awmc" />巴林頓地圖集古道（{ERA_LABEL[era]}）・虛線＝大致路線</div>}
         {(highlight.routes.some((id) => index.routes.find((r) => r.id === id)?.kind === 'migration') || year < -3000) && <div><i className="lg migr" />史前遷徙（示意）：只連有遺址根據的點，線不是實際走法</div>}</>}

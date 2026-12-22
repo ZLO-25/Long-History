@@ -110,7 +110,7 @@ export function pathsOf(index: Index, cardId: string): PathHit[] {
 
 interface PathNavProps extends OpenProps {
   card: Card;
-  onUnit?: (id: string) => void; unitHref?: (id: string) => string;
+  onUnit?: (id: string) => void;
   onStory: (id: string) => void;
   /** 正在這個單元裡讀，就不再列它 */
   hereUnit?: string;
@@ -118,7 +118,7 @@ interface PathNavProps extends OpenProps {
   onDive?: (id: string) => void;
 }
 
-export function PathNav({ card, index, onOpen, onUnit, unitHref, onStory, hereUnit, onDive }: PathNavProps) {
+export function PathNav({ card, index, onOpen, onUnit, onStory, hereUnit, onDive }: PathNavProps) {
   const hits = pathsOf(index, card.id).filter((h) => !(h.kind === 'unit' && h.id === hereUnit));
   const dives = onDive ? (index.dives ?? []).filter((d) => d.cards.includes(card.id)) : [];
   if (!hits.length && !dives.length) return null;
@@ -144,7 +144,7 @@ export function PathNav({ card, index, onOpen, onUnit, unitHref, onStory, hereUn
               <span className="pn-kind">{h.kind === 'unit' ? '課' : '故事線'}</span>
               {h.kind === 'story' ? <button className="link pn-name" onClick={() => onStory(h.id)}>《{h.title}》</button>
                 : onUnit ? <button className="link pn-name" onClick={() => onUnit(h.id)}>《{h.title}》</button>
-                : unitHref ? <a className="link pn-name" href={unitHref(h.id)}>《{h.title}》</a> : <span className="pn-name">《{h.title}》</span>}
+                : <span className="pn-name">《{h.title}》</span>}
               <span className="pn-where">
                 <span className="pn-dots" aria-hidden>
                   {Array.from({ length: h.total }, (_, i) => <i key={i} className={i + 1 === h.pos ? 'on' : i + 1 < h.pos ? 'past' : ''} />)}

@@ -1,7 +1,7 @@
-// 站內跳轉：不用把每個按鈕都接到 LearnApp——寫一筆網址，再通知 LearnApp 的 popstate（它會照網址重建畫面堆疊）
+// 站內跳轉：不用把每個按鈕都接到 App——寫一筆網址，再通知 App 的 popstate（它會照網址重建畫面堆疊）
 import type { ReactNode } from 'react';
 
-export const learnHref = (q: Record<string, string>) => `${location.pathname}?${new URLSearchParams({ mode: 'learn', ...q })}`;
+export const learnHref = (q: Record<string, string>) => `${location.pathname}?${new URLSearchParams(q)}`;
 export function gotoLearn(q: Record<string, string>) {
   history.pushState(null, '', learnHref(q));
   window.dispatchEvent(new PopStateEvent('popstate'));

@@ -139,7 +139,7 @@ export function saveTimeNow(id: string, time: number) {
 }
 
 // ---- 故事「考考自己」的存取（不經過 useProgress）----
-// 學習模式由 LearnApp 的 useProgress 存（Story.tsx 的 recallApi）；研究模式沒有那個 hook，閱讀頁直接讀寫同一個 localStorage 鍵，兩邊資料互通
+// 站內由 app/Shell 的 useProgress 存（Story.tsx 的 recallApi）；沒給 recallApi 時閱讀頁直接讀寫同一個 localStorage 鍵，兩邊資料互通
 function readRaw(): Progress { return read(); }
 export function readStoryRecall(id: string): Record<string, RecallRec> { return readRaw().stories?.[id]?.recall ?? {}; }
 export function saveStoryRecall(id: string, i: number, rec: RecallRec | null) {

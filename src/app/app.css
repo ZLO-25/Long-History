@@ -1,0 +1,34 @@
+/* 單一 App 的版面（其餘沿用 learn/learn.css） */
+.mainnav { display: flex; gap: 2px; }
+.mainnav button { border: 0; background: none; padding: 7px 11px; border-radius: 8px; font: inherit; white-space: nowrap; }
+.mainnav button:hover { background: #f3efe6; }
+.mainnav button.on { background: #2f855a; color: #fff; font-weight: 700; }
+.ltop .brand { font-weight: 800; }
+.lsearch-box { max-width: 560px; margin-left: auto; }
+.lsearch-box .suggest { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 1100; flex-direction: column; align-items: flex-start; gap: 0; white-space: normal; overflow: visible; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.18); padding: 6px 12px; font-size: 14px; }
+.lsearch-box:focus-within .suggest { display: flex; }
+.lsearch-box .suggest > .link { min-height: 36px; white-space: normal; text-decoration: none; }
+.home-side { overflow-y: auto; background: var(--panel); min-width: 0; }
+.dock-cell > .home-side { border-left: 1px solid var(--line); }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+.crumbs .back { margin: 0; }
+.crumbs .to-map { margin-left: auto; }
+.lplain.page-center > * { max-width: 900px; margin-left: auto; margin-right: auto; }
+.seg.lesson-tabs { display: flex; width: fit-content; max-width: 100%; margin: 4px auto 0 0; flex-wrap: wrap; }
+.lplain.page-center > .seg.lesson-tabs { margin-left: auto; margin-right: auto; width: 100%; max-width: 900px; border: 0; background: none; border-radius: 0; border-bottom: 2px solid var(--line); }
+.lesson-tabs button { font-size: 15px; padding: 8px 16px; }
+.me-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+/* 手機 */
+.m-home-map { position: relative; height: 40vh; min-height: 240px; }
+.m-home-map .map { position: absolute; inset: 0; }
+.tl-full { display: block; width: calc(100% - 24px); margin: 4px 12px 6px; }
+.m-inline-map { position: relative; height: 42vh; min-height: 240px; border-bottom: 1px solid var(--line); }
+.m-over { position: fixed; inset: 0; z-index: 1500; display: flex; flex-direction: column; background: var(--panel); }
+.m-over-bar { display: flex; align-items: center; gap: 12px; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+.m-over .lm-map { flex: 1; min-height: 0; }
+.lm-tl { flex: 1; min-height: 0; overflow: auto; }
+.year-slider-wrap { background: var(--panel); padding: 6px 0 2px; }
+@media (pointer: coarse) {
+  .mainnav button, .hp-tabs button, .lesson-tabs button { min-height: 40px; }
+}
+@media print { .mainnav, .crumbs, .menu { display: none !important; } }

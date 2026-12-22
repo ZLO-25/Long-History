@@ -55,7 +55,7 @@ export function buildPayload(u: Pick<Unit, 'id' | 'title' | 'steps'>, p: UnitPro
   return { v: 1, n: who?.name?.trim() || undefined, c: who?.cls?.trim() || undefined, s: who?.no?.trim() || undefined, u: u.id, t: u.title, lv: lv ?? undefined, tm: p?.time, da: p?.doneAt, at: new Date().toISOString().slice(0, 10), rc: p?.recap?.trim() || undefined, a };
 }
 export const encodePayload = (pl: Payload) => pack(pl, 'HR1');
-export const teacherLink = (code: string) => `${location.origin}${location.pathname}?mode=learn&view=teacher#code=${code}`;
+export const teacherLink = (code: string) => `${location.origin}${location.pathname}?view=teacher#code=${code}`;
 
 /** 解出來的資料要有基本形狀才收 */
 export function checkPayload(x: unknown): Payload {

@@ -1,18 +1,84 @@
-// 學習首頁各入口的清單頁（延後載入）：XX史清單、全部的課、課綱對照；以及課封面上的年級與課綱小欄（UnitMeta）。
+// 清單頁（延後載入）：上課的分段、我的、關於、XX史清單、全部的課、課綱對照；以及課封面上的年級與課綱小欄（UnitMeta）。
 // 這些頁都只用 home.json 就有的欄位（史的 h.n、課的 level／curriculum），不必等卡片資料；課綱條目文字另抓 data/curriculum.json（lib/curriculum.ts）。
 import { useMemo, useState } from 'react';
 import type { History, Index, Storyline, Unit } from '../types';
 import type { Progress } from './progress';
-import { LevelTag, MysteryList } from './LearnHome';
+import { LevelTag, MysteryList } from './MysteryList';
 import { hasLevels, levelMatch, unitsOf, type LevelPick } from './util';
 import { useCurriculum } from '../lib/curriculum';
+import { LLink } from './nav';
+import { homeReview } from './review';
 import './home-extra.css';
+import './review.css';
 
 const GROUPS: [string, (h: History) => boolean][] = [
   ['臺灣', (h) => h.track === '臺灣'], ['東亞', (h) => h.track === '東亞'], ['世界', (h) => h.track === '世界' || h.track === '全部'], ['跨地區主題', (h) => h.track === '專題'],
 ];
 const REGIONS: [string, string][] = [['all', '全部地區'], ['臺灣', '臺灣'], ['東亞', '東亞'], ['世界', '世界'], ['專題', '跨地區主題']];
 const LEVEL_TABS: [LevelPick, string][] = [['all', '全部'], ['國中', '國中'], ['高中', '高中']];
+
+/** 「上課」頁的三個分段 */
+export function LessonTabs({ view, onTab }: { view: string; onTab: (k: 'lessons' | 'dives' | 'histories') => void }) {
+  return (
+    <div className="seg lesson-tabs" role="tablist" aria-label="上課">
+      {([['lessons', '全部的課'], ['dives', '深入專題'], ['histories', '依地區與主題']] as const).map(([k, l]) =>
+        <button key={k} role="tab" aria-selected={view === k} className={view === k ? 'on' : ''} onClick={() => view !== k && onTab(k)}>{l}</button>)}
+    </div>
+  );
+}
+
+/** 「我的」：複習、紀錄、地圖、段考、老師檢視的入口 */
+export function MePage({ index, p, onGo }: { index: Index; p: Progress; onGo: (k: 'review' | 'record' | 'mymap' | 'exam' | 'teacher') => void }) {
+  const rv = homeReview(p);
+  const done = index.units.filter((u) => p.units[u.id]?.done).length;
+  const cards = Object.keys(p.cards).length;
+  const rows: [Parameters<typeof onGo>[0], string, string][] = [
+    ['review', '🔁 今天的複習', rv.due > 0 ? `${rv.due} 題等著你，大約 3 分鐘` : rv.legacy > 0 ? `有 ${rv.legacy} 課該複習了` : '今天沒有要複習的'],
+    ['record', '📒 學習紀錄', done ? `走完 ${done}／${index.units.length} 課；看作答與匯出` : '做過的課、寫過的回答都在這裡'],
+    ['mymap', '🗺 我的歷史地圖', cards ? `你看過 ${cards} 張卡` : '看過的卡片會在地圖上亮起來'],
+    ['exam', '📝 段考複習', '勾幾課，只出題'],
+    ['teacher', '👩‍🏫 老師檢視', '貼上學生的分享碼，一次看全班'],
+  ];
+  return (
+    <div className="lists-page">
+      <h2>我的</h2>
+      <p className="muted">學習紀錄只存在這台裝置的瀏覽器裡，不會上傳。</p>
+      <div className="me-grid">
+        {rows.map(([k, l, d]) => <button key={k} className="htile" onClick={() => onGo(k)}><b>{l}</b><span>{d}</span></button>)}
+      </div>
+    </div>
+  );
+}
+
+/** 「？／關於這個網站」：為什麼要學歷史、目前講得深的和還沒有的 */
+export function AboutPage({ index, onCurriculum }: { index: Index; onCurriculum?: () => void }) {
+  return (
+    <div className="lists-page about-page">
+      <h2>關於這個網站</h2>
+      <p>「歷史長河」把歷史放在地圖和時間軸上，給國中、高中生自己探索。每一課從一個問題開始，卡片上寫得到哪裡查證。</p>
+      <details className="method-box" open>
+        <summary>📜 為什麼要學歷史？這裡的課怎麼帶你讀</summary>
+        <ol className="steps3">
+          <li><b>先有問題</b><span>每一課從一個謎題（開頭的那個問題）開始。不是先背年代，而是先好奇「為什麼會這樣」。</span></li>
+          <li><b>把自己放進去</b><span>做決定的那一步，先別看選項，寫下「如果我是他，只知道這些，我會怎麼做」。</span></li>
+          <li><b>看成敗，也看代價</b><span>再看他實際怎麼做、後來怎樣、代價由誰付。盛的時候找衰的種子，衰的時候找轉機。</span></li>
+          <li><b>回到自己</b><span>最後問：這段經驗，對我自己的選擇有什麼用？沒有標準答案。</span></li>
+        </ol>
+        <p className="muted small">這四步參考臺大歷史系呂世浩老師公開談過的讀史方法：「古人的歷史是拿來用的」（<a href="http://tedxtaipei.com/talks/2014-shih-hao-lu/" target="_blank" rel="noreferrer">TEDxTaipei 演講介紹</a>）；讀史要「觀史如身在其中……必掩卷自思，使我遇此等事，當作何處之」（他引宋代呂祖謙，<a href="https://www.5070.com.tw/i5070/userfiles/evtrpt/3cp/201406112.pdf" target="_blank" rel="noreferrer">〈《史記》中的智慧〉文稿</a>）；他也提醒思辨根本沒有「標準答案」，「不要把老師的答案當成是『標準答案』」（<a href="https://www.coursera.org/learn/qin-shi-huang" target="_blank" rel="noreferrer">Coursera 秦始皇課程介紹</a>）。把這些話整理成四個步驟，是本站自己的設計，不代表呂老師本人的課程安排。</p>
+      </details>
+      {index.coverage && (
+        <section className="coverage">
+          <h3>{index.coverage.title}</h3>
+          <p className="muted small">目前共 {index.coverage.totals.units} 課、{index.coverage.totals.cards} 張學習卡、{index.coverage.totals.dives} 個深入專題、{index.coverage.totals.storylines} 條故事線。</p>
+          <p><b>講得比較深：</b>{index.coverage.deep.map((d) => `${d.label}（${d.units} 課、${d.cards} 張卡${d.dives ? `、${d.dives} 個深入專題` : ''}）`).join('、')}。</p>
+          <p><b>還沒有或很少（正在補）：</b>{index.coverage.gaps.map((g) => `${g.label}（${g.units ? `${g.units} 課` : '沒有課'}、${g.cards} 張卡）`).join('、')}。</p>
+        <p className="muted small">{index.coverage.note}{onCurriculum && <> 想知道哪些課綱條目已經有對應的課？<button className="link" onClick={onCurriculum}>看課綱對照 →</button></>}</p>
+        <p className="muted small">老師想派作業？每一課封面可以印學習單，學生做完可以產生分享碼。<LLink className="link" q={{ view: 'teacher' }}>👩‍🏫 老師檢視 →</LLink></p>
+        </section>
+      )}
+    </div>
+  );
+}
 
 /** 依地區與主題：所有「XX史」。沒有任何課的排到最後 */
 export function HistoriesPage({ index, p, onHistory }: { index: Index; p: Progress; onHistory: (id: string) => void }) {

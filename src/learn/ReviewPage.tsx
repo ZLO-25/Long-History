@@ -1,4 +1,4 @@
-// 今天的 3 分鐘複習（?mode=learn&view=review）：一次一題。延後載入（Extra.tsx）；題目內容用 ensureUnits 按需載入
+// 今天的 3 分鐘複習（?view=review）：一次一題。延後載入（Extra.tsx）；題目內容用 ensureUnits 按需載入
 import { useEffect, useMemo, useState } from 'react';
 import type { Index, Unit } from '../types';
 import type { Progress } from './progress';

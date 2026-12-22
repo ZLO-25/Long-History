@@ -172,7 +172,7 @@ export function UnitPlayer({ unit: u, index, prog, setProg, onCard: onCardRaw, o
   // 複製這一課的連結（老師派作業、同學互傳）
   const [copied, setCopied] = useState(false);
   const [menu, setMenu] = useState(false);
-  const baseUrl = `${location.origin}${location.pathname}?mode=learn&unit=${u.id}`;
+  const baseUrl = `${location.origin}${location.pathname}?unit=${u.id}`;
   const copyLink = async (url = baseUrl) => {
     setMenu(false);
     try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1500); }

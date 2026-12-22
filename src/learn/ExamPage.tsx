@@ -1,11 +1,11 @@
-// 段考複習（?mode=learn&view=exam[&units=id1,id2]）：勾幾課 → 只出題（不讀卡片）→ 答對率、每課成績、錯題清單。延後載入（Extra.tsx）
+// 段考複習（?view=exam[&units=id1,id2]）：勾幾課 → 只出題（不讀卡片）→ 答對率、每課成績、錯題清單。延後載入（Extra.tsx）
 // 只出會自動對答案的題（選擇、排序）；讀完小題（自評）不放進段考。對錯不寫進課內的 r 紀錄，答錯的題加進複習排程（examMiss）
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Index, Unit } from '../types';
 import type { Progress } from './progress';
 import { ensureUnits, unitLoaded } from '../lib/detail';
 import { Skel } from '../ui';
-import { LevelTag } from './LearnHome';
+import { LevelTag } from './MysteryList';
 import { hasLevels, levelMatch, type LevelPick } from './util';
 import { ReviewQ, answerText, letterOf, optionOrder } from './ReviewQ';
 import { LLink, learnHref } from './nav';

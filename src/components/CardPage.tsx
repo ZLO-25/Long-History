@@ -22,16 +22,12 @@ interface Props {
   card: Card; index: Index; history: History | null;
   onOpen: (id: string) => void; onTopic: (name: string) => void; onStory: (id: string) => void; onDive: (id: string) => void; onUnit: (id: string) => void;
   onHistory?: (id: string) => void;
-  // 研究面板：畫面上有就直接打開；沒給（學習模式）就連到研究模式
-  onTag?: (tag: string) => void; onPlace?: (key: string) => void; onRoute?: (id: string) => void; onChain?: (id: string) => void; onToday?: (id: string) => void;
+  // 地圖與時間軸上的工具：地點、路線、物資鏈、結構對照、今日對照
+  onTag: (tag: string) => void; onPlace: (key: string) => void; onRoute: (id: string) => void; onChain: (id: string) => void; onToday: (id: string) => void;
 }
 
-const researchUrl = (key: string, value: string) => `${location.pathname}?mode=research&${key}=${encodeURIComponent(value)}`;
-
-/** 有 callback 就是按鈕，沒有就是連到研究模式的連結 */
-function Jump({ to, value, on, className, title, children }: { to: string; value: string; on?: (v: string) => void; className: string; title?: string; children: ReactNode }) {
-  return on ? <button type="button" className={className} title={title} onClick={() => on(value)}>{children}</button>
-    : <a className={className} title={title} href={researchUrl(to, value)}>{children}</a>;
+function Jump({ value, on, className, title, children }: { value: string; on: (v: string) => void; className: string; title?: string; children: ReactNode }) {
+  return <button type="button" className={className} title={title} onClick={() => on(value)}>{children}</button>;
 }
 
 export function CardPage({ card: c, index, history, onOpen, onTopic, onStory, onDive, onUnit, onHistory, onTag, onPlace, onRoute, onChain, onToday }: Props) {
@@ -171,7 +167,7 @@ export function CardPage({ card: c, index, history, onOpen, onTopic, onStory, on
                 <ul className="locs">
                   {c.place.locations.map((l, li) => (
                     <li key={`${l.key}-${li}`}>
-                      <Jump to="place" value={l.key} on={onPlace} className="link"><Bi name={l.name_ancient} /></Jump>
+                      <Jump value={l.key} on={onPlace} className="link"><Bi name={l.name_ancient} /></Jump>
                       <span className="muted">（今 <Bi name={l.name_modern} />）</span>
                       {l.role && <span> — {l.role}</span>}
                       {l.precision !== 'exact' && <span className="tag-muted">{PRECISION_LABEL[l.precision]}</span>}
@@ -181,14 +177,14 @@ export function CardPage({ card: c, index, history, onOpen, onTopic, onStory, on
                 </ul>
               </dd></>}
             {c.routes.length > 0 && <><dt>路線</dt><dd>{c.routes.map((id) =>
-              <Jump key={id} to="route" value={id} on={onRoute} className="chip">{index.routes.find((r) => r.id === id)?.name ?? id}</Jump>)}</dd></>}
+              <Jump key={id} value={id} on={onRoute} className="chip">{index.routes.find((r) => r.id === id)?.name ?? id}</Jump>)}</dd></>}
             {chains.length > 0 && <><dt>物資鏈</dt><dd>{chains.map((x) =>
-              <Jump key={x.id} to="chain" value={x.id} on={onChain} className="btn sm primary chain-btn">▶ 播放物資鏈：{x.name}</Jump>)}</dd></>}
+              <Jump key={x.id} value={x.id} on={onChain} className="btn sm primary chain-btn">▶ 播放物資鏈：{x.name}</Jump>)}</dd></>}
             {c.structure_tags.length > 0 && <><dt title="發生了什麼樣的模式；點了做跨時代的結構對照">結構標籤</dt>
-              <dd>{c.structure_tags.map((t) => <Jump key={t} to="tag" value={t} on={onTag} className="chip tag" title="用這個標籤做結構對照">{t}</Jump>)}</dd></>}
+              <dd>{c.structure_tags.map((t) => <Jump key={t} value={t} on={onTag} className="chip tag" title="用這個標籤做結構對照">{t}</Jump>)}</dd></>}
           </dl>
         </section>
-        {hasToday && <TodayRefs card={c} index={index} onToday={onToday ?? ((id) => location.assign(researchUrl('today', id)))} onChain={onChain ?? ((id) => location.assign(researchUrl('chain', id)))} />}
+        {hasToday && <TodayRefs card={c} index={index} onToday={onToday} onChain={onChain} />}
         {fws.map((f) => (
           <section key={f.id} className="cd-sec framework">
             <h3>框架提醒：{f.name}</h3>

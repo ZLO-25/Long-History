@@ -1,4 +1,4 @@
-// 三個區塊的「停靠／浮動／新視窗」外框
+// 三個區塊的「停靠／浮動／新視窗」外框。停靠時沒有標題列（畫面乾淨），浮動／新視窗／交換位置放在頁首的「版面 ▾」選單（layoutMenu）
 //
 //   每個區塊有三種狀態：
 //   ┌─────────┐   ▣ 浮動    ┌─────────┐   ⧉ 新視窗   ┌──────────────┐
@@ -13,6 +13,7 @@ import { createPortal } from 'react-dom';
 import { Splitter } from './Splitter';
 import { dockGrid, SLOTS, usePopouts, validOrder, type Slot } from '../lib/dock';
 import { rowSize, type useLayout, type Geo, type Layout } from '../lib/layout';
+import type { MenuItem } from '../app/Menu';
 
 type Mode = 'r' | 'l';
 const KEYS = {
@@ -21,12 +22,12 @@ const KEYS = {
 } as const;
 
 // L：呼叫端唯一的一份 useLayout()（同一頁只能有一份，不然兩份會互相覆蓋 localStorage）
-export function useDock<T extends string>(mode: Mode, def: readonly T[], L: ReturnType<typeof useLayout>) {
+export function useDock<T extends string>(mode: Mode, def: readonly T[], L: ReturnType<typeof useLayout>, pops: ReturnType<typeof usePopouts<any>>) {
   const { layout, set, reset } = L;
   const k = KEYS[mode];
   const order = useMemo(() => validOrder<T>(layout[k.order], def), [layout, k, def]);
   const float = (layout[k.float] ?? {}) as Partial<Record<T, Geo>>;
-  const { wins, popOut, dock: unpop, dockAll } = usePopouts<T>();
+  const { wins, popOut, dock: unpop, dockAll } = pops as ReturnType<typeof usePopouts<T>>;
   const setFloat = useCallback((id: T, g: Geo | null) => {
     const cur = { ...((layout[k.float] ?? {}) as Record<string, Geo>) };
     if (g) cur[id] = g; else delete cur[id];
@@ -83,13 +84,6 @@ export function DockLayout<T extends string>(props: LayoutProps<T>) {
     el.style.zIndex = String(30 + zs.current.length);
   };
 
-  const toFloat = (id: T, el: HTMLElement | null) => {
-    const m = mainRef.current!.getBoundingClientRect(), r = el?.getBoundingClientRect() ?? m;
-    const w = Math.round(Math.max(320, Math.min(r.width, m.width * 0.6))), h = Math.round(Math.max(200, Math.min(Math.max(r.height, 220), m.height * 0.6)));
-    const x = Math.round(Math.min(Math.max(0, r.left - m.left + 30), m.width - w)), y = Math.round(Math.min(Math.max(0, r.top - m.top + 30), m.height - h));
-    dock.setFloat(id, { x, y, w, h });
-  };
-
   return (
     <main ref={mainRef} className={`${props.mainClass} dock-main ${g.cFull ? 'c-full' : ''}`} style={g.style}>
       {g.showCol && <Splitter dir="col" grow={colSized === 'b' ? 'neg' : 'pos'} label={`調整${panels[dock.order[colSized === 'a' ? 0 : 1]].title}寬度`} min={colMin}
@@ -102,13 +96,13 @@ export function DockLayout<T extends string>(props: LayoutProps<T>) {
       {g.empty && <div className="dock-empty" style={{ gridArea: 'x' }}>{props.emptyNote ?? '三個區塊都移到其他視窗了。'}<button className="btn" onClick={dock.resetAll}>⟲ 全部放回</button></div>}
       {dock.order.map((id, i) => {
         const slot = SLOTS[i], p = panels[id], st = where(id);
+        // 停靠時沒有標題列；浮動小窗要有一條可以拖、可以放回的，另一個視窗裡要有「放回主視窗」
         const bar = (inPopup: boolean) => (
-          <DockBar title={p.title} state={inPopup ? 'pop' : st} extra={p.extra}
-            onSwap={(s) => dock.swap(id, s)} onKeyMove={(d) => dock.swap(id, SLOTS[(i + d + 3) % 3])}
-            onFloat={(el) => toFloat(id, el)} onGeo={(geo) => dock.setFloat(id, geo)} onDock={() => { if (inPopup) dock.unpop(id); else dock.setFloat(id, null); }}
+          <DockBar title={p.title} state={inPopup ? 'pop' : 'float'} extra={p.extra}
+            onGeo={(geo) => dock.setFloat(id, geo)} onDock={() => { if (inPopup) dock.unpop(id); else dock.setFloat(id, null); }}
             onPop={(el) => dock.popOut(id, p.title, el)} onFront={(el) => front(id, el)} bounds={() => mainRef.current!.getBoundingClientRect()} />
         );
-        const body = <div className={p.cls}>{p.node}</div>;
+        const body = <div className={`dock-body ${p.cls}`}>{p.node}</div>;
         if (st === 'pop') {
           const win = dock.wins[id]!;
           return createPortal(
@@ -124,7 +118,7 @@ export function DockLayout<T extends string>(props: LayoutProps<T>) {
         return (
           <div key={id} className={`dock-cell ${st === 'float' ? 'floating' : `slot-${slot}`} ${auto ? 'auto-h' : ''} ${slot === 'c' && collapsed ? 'collapsed' : ''}`}
             data-panel={id} data-slot={st === 'dock' ? slot : undefined} style={style}>
-            {bar(false)}{body}
+            {st === 'float' ? bar(false) : p.extra && <span className="dock-float-extra">{p.extra}</span>}{body}
             {st === 'float' && <ResizeGrip onGeo={(geo2) => dock.setFloat(id, geo2)} bounds={() => mainRef.current!.getBoundingClientRect()} />}
           </div>
         );
@@ -134,63 +128,74 @@ export function DockLayout<T extends string>(props: LayoutProps<T>) {
 }
 
 interface BarProps {
-  title: string; state: 'dock' | 'float' | 'pop'; extra?: ReactNode;
-  onSwap: (s: Slot) => void; onKeyMove: (d: 1 | -1) => void;
-  onFloat: (el: HTMLElement | null) => void; onGeo: (g: Geo) => void; onDock: () => void;
+  title: string; state: 'float' | 'pop'; extra?: ReactNode;
+  onGeo: (g: Geo) => void; onDock: () => void;
   onPop: (el: HTMLElement | null) => void; onFront: (el: HTMLElement) => void;
   bounds: () => DOMRect;
 }
-function DockBar({ title, state, extra, onSwap, onKeyMove, onFloat, onGeo, onDock, onPop, onFront, bounds }: BarProps) {
-  const drag = useRef<{ x: number; y: number; cell: HTMLElement; ox: number; oy: number; moved: boolean; target: HTMLElement | null } | null>(null);
+function DockBar({ title, state, extra, onGeo, onDock, onPop, onFront, bounds }: BarProps) {
+  const drag = useRef<{ x: number; y: number; cell: HTMLElement; ox: number; oy: number; moved: boolean } | null>(null);
   const cellOf = (e: { currentTarget: Element }) => e.currentTarget.closest('.dock-cell') as HTMLElement;
   const onDown = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (e.button !== 0 || state === 'pop') return;
     const cell = cellOf(e);
     e.currentTarget.setPointerCapture(e.pointerId);
-    drag.current = { x: e.clientX, y: e.clientY, cell, ox: cell.offsetLeft, oy: cell.offsetTop, moved: false, target: null };
-    if (state === 'float') onFront(cell);
+    drag.current = { x: e.clientX, y: e.clientY, cell, ox: cell.offsetLeft, oy: cell.offsetTop, moved: false };
+    onFront(cell);
   };
   const onMove = (e: React.PointerEvent<HTMLButtonElement>) => {
     const d = drag.current; if (!d) return;
     const dx = e.clientX - d.x, dy = e.clientY - d.y;
     if (!d.moved && Math.abs(dx) + Math.abs(dy) < 5) return;
     if (!d.moved) { d.moved = true; document.body.classList.add('dock-dragging'); d.cell.classList.add('dock-src'); }
-    if (state === 'float') {
-      // 直接改位置，不重畫 React
-      const b = bounds();
-      d.cell.style.left = `${Math.round(Math.min(Math.max(0, d.ox + dx), b.width - 80))}px`;
-      d.cell.style.top = `${Math.round(Math.min(Math.max(0, d.oy + dy), b.height - 30))}px`;
-    } else {
-      const t = (document.elementFromPoint(e.clientX, e.clientY)?.closest('.dock-cell[data-slot]') as HTMLElement | null) ?? null;
-      const target = t && t !== d.cell ? t : null;
-      if (target !== d.target) { d.target?.classList.remove('drop-target'); target?.classList.add('drop-target'); d.target = target; }
-    }
+    // 直接改位置，不重畫 React
+    const b = bounds();
+    d.cell.style.left = `${Math.round(Math.min(Math.max(0, d.ox + dx), b.width - 80))}px`;
+    d.cell.style.top = `${Math.round(Math.min(Math.max(0, d.oy + dy), b.height - 30))}px`;
   };
   const onUp = () => {
     const d = drag.current; drag.current = null; if (!d) return;
-    document.body.classList.remove('dock-dragging'); d.cell.classList.remove('dock-src'); d.target?.classList.remove('drop-target');
-    if (!d.moved) return;
-    if (state === 'float') onGeo({ x: d.cell.offsetLeft, y: d.cell.offsetTop, w: d.cell.offsetWidth, h: d.cell.offsetHeight });
-    else if (d.target?.dataset.slot) onSwap(d.target.dataset.slot as Slot);
+    document.body.classList.remove('dock-dragging'); d.cell.classList.remove('dock-src');
+    if (d.moved) onGeo({ x: d.cell.offsetLeft, y: d.cell.offsetTop, w: d.cell.offsetWidth, h: d.cell.offsetHeight });
   };
-  const onKey = (e: React.KeyboardEvent) => {
-    if (state !== 'dock') return;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); onKeyMove(1); }
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); onKeyMove(-1); }
-  };
-  const tip = state === 'dock' ? `拖到另一個區塊上，兩個交換位置（鍵盤：← →）` : state === 'float' ? '拖曳移動這個小窗' : title;
+  const tip = state === 'float' ? '拖曳移動這個小窗' : title;
   return (
     <div className="dock-bar">
-      <button className="dock-handle" title={tip} aria-label={`${title}：${tip}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onKeyDown={onKey}>
-        {state !== 'pop' && <span className="grip" aria-hidden>⠿</span>}{title}
+      <button className="dock-handle" title={tip} aria-label={`${title}：${tip}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+        {state === 'float' && <span className="grip" aria-hidden>⠿</span>}{title}
       </button>
       <span className="dock-extra">{extra}</span>
-      {state === 'dock' && <button className="dock-btn" onClick={(e) => onFloat(cellOf(e))} title="變成頁面裡的浮動小窗，可以自由拖動、拉大小">▣ 浮動</button>}
       {state === 'float' && <button className="dock-btn" onClick={onDock} title="放回原本的位置">⊟ 放回</button>}
-      {state !== 'pop' && <button className="dock-btn" onClick={(e) => onPop(cellOf(e))} title="拉出成新的瀏覽器視窗（例如放到第二個螢幕），內容會和這裡同步">⧉ 新視窗</button>}
+      {state === 'float' && <button className="dock-btn" onClick={(e) => onPop(cellOf(e))} title="拉出成新的瀏覽器視窗">⧉ 新視窗</button>}
       {state === 'pop' && <button className="dock-btn" onClick={onDock} title="把這個區塊放回主視窗">↩ 放回主視窗</button>}
     </div>
   );
+}
+
+/** 「版面 ▾」選單：每個區塊浮動／開新視窗／放回，加上交換位置與恢復預設。開新視窗要在點擊當下同步呼叫，不然會被瀏覽器擋掉 */
+export function layoutMenu<T extends string>(dock: DockState<T>, names: Record<T, string>): MenuItem[] {
+  const cell = (id: T) => document.querySelector<HTMLElement>(`.dock-cell[data-panel="${id}"]`);
+  const toFloat = (id: T) => {
+    const el = cell(id), main = el?.parentElement; if (!el || !main) return;
+    const m = main.getBoundingClientRect(), r = el.getBoundingClientRect();
+    const w = Math.round(Math.max(320, Math.min(r.width, m.width * 0.6))), h = Math.round(Math.max(200, Math.min(Math.max(r.height, 220), m.height * 0.6)));
+    dock.setFloat(id, { x: Math.round(Math.min(Math.max(0, r.left - m.left + 30), m.width - w)), y: Math.round(Math.min(Math.max(0, r.top - m.top + 30), m.height - h)), w, h });
+  };
+  const items: MenuItem[] = [];
+  for (const id of dock.def) {
+    const name = names[id];
+    if (dock.wins[id]) items.push({ label: `收回${name}`, desc: '放回主視窗', onClick: () => dock.unpop(id) });
+    else {
+      if (dock.float[id]) items.push({ label: `放回${name}`, desc: '回到原本的位置', onClick: () => dock.setFloat(id, null) });
+      else items.push({ label: `浮動${name}`, desc: '變成可以拖動、拉大小的小窗', onClick: () => toFloat(id) });
+      items.push({ label: `${name}開新視窗`, desc: '例如放到第二個螢幕', onClick: () => dock.popOut(id, name, cell(id)) });
+    }
+  }
+  const [a, b, c] = dock.order;
+  items.push({ label: '左右交換', desc: `${names[a]}和${names[b]}換位置`, onClick: () => dock.swap(a, 'b') });
+  items.push({ label: '上下交換', desc: `${names[a]}和${names[c]}換位置`, onClick: () => dock.swap(a, 'c') });
+  items.push({ label: '恢復預設版面', desc: '大小、位置、小窗全部還原', onClick: dock.resetAll });
+  return items;
 }
 
 function ResizeGrip({ onGeo, bounds }: { onGeo: (g: Geo) => void; bounds: () => DOMRect }) {

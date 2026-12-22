@@ -43,6 +43,8 @@ export interface Card {
   /** 人物卡才有 */
   person: Person | null; relations: Relation[];
   images: CardImage[];
+  /** index.json 才有：第一張圖的縮圖（src/lib/thumb.ts） */
+  thumb?: string;
 }
 
 // 前因／後果：id＝對方卡片（null＝尚無卡片，只有 name）
@@ -127,6 +129,8 @@ export interface Unit {
   level?: LessonLevel; curriculum?: string[];
   /** 回顧後的「回到自己」反思題：把這段歷史的選擇連到學生自己的生活（不放新史實） */
   reflect?: string;
+  /** 建置時帶入：課裡第一張有圖的卡的縮圖、圖的身分、作者與授權、圖名 */
+  img?: string; imgKind?: CardImage['kind']; imgBy?: string; imgAlt?: string;
 }
 export interface Route {
   id: string; name: string; kind: 'road' | 'sea' | 'wall' | 'migration'; start: number; end: number;
@@ -212,7 +216,7 @@ export interface HomeData {
   generated: string;
   coverage?: Coverage;
   histories: History[];
-  units: (Pick<Unit, 'id' | 'title' | 'histories' | 'mystery' | 'minutes' | 'minutes_must' | 'minutes_all' | 'level' | 'curriculum'> & { nsteps: number })[];
+  units: (Pick<Unit, 'id' | 'title' | 'histories' | 'mystery' | 'minutes' | 'minutes_must' | 'minutes_all' | 'level' | 'curriculum' | 'img' | 'imgKind' | 'imgBy' | 'imgAlt'> & { nsteps: number })[];
   storylines: { id: string; title: string; question: string; read: StoryRead | null; dive?: string; stops: string[]; level?: LessonLevel; curriculum?: string[] }[];
   dives: (Pick<Dive, 'id' | 'title' | 'question' | 'range' | 'histories' | 'units' | 'visual' | 'focus_year'> & { power_title?: string; stat: NonNullable<Dive['stat']> })[];
   topicLayers: { name: string; icon: string; topics: { name: string; plain: string; n: number; nl: number }[] }[];

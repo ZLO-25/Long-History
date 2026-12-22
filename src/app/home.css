@@ -1,0 +1,36 @@
+/* 首頁右欄與手機首頁 */
+.home-panel { display: flex; flex-direction: column; min-height: 0; }
+.hp-head { position: sticky; top: 0; z-index: 8; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; padding: 8px 12px 0; background: var(--panel); border-bottom: 1px solid var(--line); }
+.hp-tabs { display: flex; }
+.hp-tabs button { border: 0; background: none; padding: 8px 10px; font: inherit; border-bottom: 3px solid transparent; white-space: nowrap; color: var(--muted); }
+.hp-tabs button.on { border-bottom-color: #2f855a; color: var(--ink); font-weight: 700; }
+.tools-menu { margin-bottom: 4px; }
+.hp-body { padding: 10px 12px 30px; }
+.home-panel .intro { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 12px; margin: 0 0 10px; line-height: 1.5; }
+.home-panel .intro span { flex: 1; }
+.intro-x { border: 0; background: none; font: inherit; min-width: 32px; min-height: 32px; border-radius: 6px; }
+.home-panel .resume { margin: 0 0 10px; }
+.today-lesson h2 { font-size: 1.1em; margin: 0 0 6px; }
+.tl-card { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 0 0 8px; text-align: left; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; font: inherit; color: inherit; }
+.tl-card:hover { border-color: #d69e2e; }
+.tl-card .q { font-weight: 700; font-size: 1.08em; line-height: 1.45; padding: 4px 12px 0; }
+.tl-card .meta { font-size: .82em; color: var(--muted); padding: 0 12px; }
+.tl-img { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: clamp(120px, 17vh, 200px); background: #ece7db; overflow: hidden; }
+.tl-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.tl-kind { position: absolute; left: 8px; top: 8px; font-size: 12px; font-weight: 700; background: rgba(0,0,0,.66); color: #fff; border-radius: 4px; padding: 1px 6px; }
+.tl-by { position: absolute; right: 0; bottom: 0; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; background: rgba(0,0,0,.55); color: #fff; padding: 1px 6px; }
+.tl-noimg { font-size: 44px; }
+.tl-actions { display: flex; gap: 8px; margin: 8px 0 4px; }
+.tl-actions .btn:first-child { flex: 1; }
+.hp-sub { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.hp-sub h3 { font-size: 1em; margin: 0; }
+.all-lessons { width: 100%; }
+.home-panel .filters { padding: 0 0 6px; background: none; gap: 4px 12px; }
+.year-list .vgroup h4 { margin: 12px 0 4px; font-size: 13px; color: var(--muted); }
+.yl-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 10px; align-items: center; width: 100%; text-align: left; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 5px 8px; margin: 4px 0; font: inherit; color: inherit; content-visibility: auto; contain-intrinsic-size: auto 62px; }
+.yl-row:hover { border-color: var(--accent); }
+.yl-thumb { grid-row: span 2; display: inline-flex; border-left: 4px solid; padding-left: 4px; }
+.yl-name { font-weight: 600; line-height: 1.4; align-self: end; }
+.yl-time { font-size: 12.5px; color: var(--muted); align-self: start; }
+.mystery.with-thumb { flex-direction: row; align-items: center; gap: 10px; }
+.mystery-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }

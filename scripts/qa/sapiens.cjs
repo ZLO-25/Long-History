@@ -102,6 +102,7 @@ const fs = require('fs');
   await l.waitForSelector('.dive-view .deep-tl');
   ok(await l.locator('.bk-ch').count() === 20, '學習模式也有 20 站');
   await l.click('.tl-toggle');
+  await l.waitForSelector('.timeline svg'); // 時間軸是展開後才載入
   ok(await l.locator('.timeline .tl-prehist').count() === 1, '學習模式時間軸也有「史前」按鈕');
   await l.locator('.bk-ch[open] .bk-reveal').click().catch(() => {});
   const lc = l.locator('.bk-ch[open] .dv-card:not(.off)');

@@ -1,6 +1,6 @@
 // 第 6 期：自主學習模式。和研究模式共用同一批卡片資料，只是呈現方式不同
 // 網址：?mode=learn&history=japan&unit=unit-xxx&card=war-xxx&sim=bubble&view=mymap｜histories｜lessons｜curriculum
-import { Fragment, useDeferredValue, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DockLayout, useDock } from '../components/Dock';
 import { useLayout, colSize } from '../lib/layout';
 import { SkipLink } from '../components/SkipLink';
@@ -10,8 +10,9 @@ type LPanel = 'content' | 'map' | 'tl';
 const L_PANELS: readonly LPanel[] = ['content', 'map', 'tl'];
 import type { Card, Index } from '../types';
 import { PEOPLE_INTRO } from '../lib/peoples';
-import { createSearch, learnSearch, learnKeywords, matchTopics, useSearchLibs, loadSearchLibs } from '../lib/search';
-import { TopicView, TopicIndex, topicMarks, findTopic } from '../components/Topics';
+import { createSearch, searchAll, useSearchLibs, loadSearchLibs } from '../lib/search';
+import { SearchResults } from '../components/SearchResults';
+import { TopicView, TopicIndex, topicMarks } from '../components/Topics';
 import { findStory, storyMarks, keepRead } from '../lib/storyLite';
 import { findDive, diveMarks, diveRoutes, diveRouteColors, hasPowerVisual, powerFor, diveYear, prehistDive } from '../lib/dive';
 import { useIsMobile, useTabletPortrait } from '../lib/useIsMobile';
@@ -20,8 +21,8 @@ import { AaPanel } from './AaPanel';
 import { useProgress, withRecall, type RecallRec } from './progress';
 import { scheduleUnit } from './review';
 import { ensureCards, ensureUnits, cardLoaded, unitLoaded, coreReady } from '../lib/detail';
-import { historyOf, inHistory, learnCards } from './util';
-import { PeoplePanel, MapView, HistoriesPage, LessonsPage, CurriculumPage, UnitMeta, StorylineView, StorylineIndex, DiveView, DiveIndex, UnitPlayer, LearnCard, HistoryPage, LearnTimeline, MyMap, LearnRecord, SimView, Capstone, preload, TL_H } from '../chunks';
+import { historyOf, inHistory } from './util';
+import { PeoplePanel, MapView, HistoriesPage, LessonsPage, CurriculumPage, UnitMeta, StorylineView, StorylineIndex, DiveView, DiveIndex, UnitPlayer, CardPage, HistoryPage, LearnTimeline, MyMap, LearnRecord, SimView, Capstone, preload, TL_H } from '../chunks';
 import { CoreWait, DetailWait, NotFound, Skel } from '../ui';
 import { LearnExtra, type ExtraView } from './Extra';
 import './learn.css';
@@ -99,8 +100,8 @@ export function LearnApp({ index, onResearch }: { index: Index; onResearch: () =
   const [focus, setFocus] = useState<string | null>(null);
   // 學習單元「看人群地圖」那一步要在地圖上顯示的人群頁（離開單元就清掉）
   const [unitPeople, setUnitPeople] = useState<string | null>(null);
-  const [query, setQuery] = useState('');
-  const all = useMemo(() => learnCards(index), [index.cards]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [query, setQuery] = useState(() => params.get('q') ?? '');
+  const all = index.cards; // 所有卡片都能開（沒有學習版的顯示「簡要版」）
   const histCards = useMemo(() => all.filter((c) => inHistory(c, h)), [all, h]);
   // 選了某一條史，地圖就先框住這條史的卡片所在範圍（世界通史維持原本視野）
   const home = useMemo(() => {
@@ -168,6 +169,7 @@ export function LearnApp({ index, onResearch }: { index: Index; onResearch: () =
     if (view.kind === 'peoples') q.set('peoples', view.id);
     if (view.kind === 'mymap') q.set('view', 'mymap');
     if (view.kind === 'record') q.set('view', 'record');
+    if (query.trim()) q.set('q', query);
     const mode = navMode.current; navMode.current = 'replace';
     const lh: LH = { stack, hid, i: (curLH()?.i ?? 0) + (mode === 'push' ? 1 : 0) };
     const url = `${location.pathname}?${q}${view.kind === 'teacher' ? location.hash : ''}`; // 老師檢視頁自己讀完 #code= 再清掉
@@ -177,7 +179,7 @@ export function LearnApp({ index, onResearch }: { index: Index; onResearch: () =
       requestAnimationFrame(() => { const el = scroller(); if (el) el.scrollTop = 0; });
     }
     else history.replaceState({ ...(history.state as object | null), lh }, '', url);
-  }, [hid, stack]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [hid, stack, query]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // 瀏覽器上一頁／下一頁：還原當時的畫面。故事閱讀頁自己放的那一筆（沒有 lh）由 Story.tsx 處理
   useEffect(() => {
@@ -188,7 +190,7 @@ export function LearnApp({ index, onResearch }: { index: Index; onResearch: () =
       if (st?.lh) { next = st.lh.stack; nh = st.lh.hid; }
       else { const q = new URLSearchParams(location.search), v = initialView(q); next = v.kind === 'home' ? [v] : [{ kind: 'home' }, ...(v.kind === 'sheet' || v.kind === 'export' ? [{ kind: 'unit', id: v.id } as View] : []), v]; nh = q.get('history') ?? undefined; }
       if (nh !== undefined) setHid(nh);
-      setQuery('');
+      setQuery(new URLSearchParams(location.search).get('q') ?? ''); // 回到搜尋結果時把搜尋字放回去
       if (JSON.stringify(next) === JSON.stringify(stackRef.current)) return; // 例如關掉故事閱讀頁：畫面堆疊沒變
       restoreY.current = typeof (st as { sy?: number } | null)?.sy === 'number' ? (st as { sy: number }).sy : null;
       const top = next[next.length - 1];
@@ -223,8 +225,7 @@ export function LearnApp({ index, onResearch }: { index: Index; onResearch: () =
     if ((curLH()?.i ?? 0) > 0) history.back(); else { nav(stack.slice(0, -1), 'replace'); setTab('main'); }
   };
   const chooseHistory = (id: string) => { setHid(id); update((o) => ({ ...o, history: id })); push({ kind: 'history' }); };
-  // 資料還沒到時不知道這張卡能不能開：先照開（資料到了若發現不能開，會顯示「這張卡還不在學習模式裡」）
-  const openCard = (id: string, section?: string) => { if (coreOk && !byId(id)?.learn) return; markCard(id); setLastCard(id); push({ kind: 'card', id, section }); };
+  const openCard = (id: string, section?: string) => { markCard(id); setLastCard(id); push({ kind: 'card', id, section }); };
   const openUnit = (id: string) => push({ kind: 'unit', id });
   const openTopic = (name: string) => { setQuery(''); push({ kind: 'topic', name }); };
   const openStory = (id: string) => { setQuery(''); push({ kind: 'story', id }); };
@@ -257,10 +258,6 @@ export function LearnApp({ index, onResearch }: { index: Index; onResearch: () =
     if (diveInit.deep) { const dv = findDive(index, diveInit.id); if (dv) { setYear(diveYear(dv)); setPowerYear(powerFor(dv, dv.range.start)?.year ?? null); } }
     else initDive(diveInit.id);
   }, [coreOk]); // eslint-disable-line react-hooks/exhaustive-deps
-  const allTopics = useMemo(() => (index.topicLayers ?? []).flatMap((l) => l.topics), [index]);
-  // 學習模式的標籤數字只算學習版的卡（和路徑頁「你讀過 n／m」的 m 一致）
-  const learnCount = (t: { cards: string[]; nl?: number }) => t.nl ?? t.cards.filter((id) => !!byId(id)?.learn).length;
-  const researchHref = (id: string) => `${location.pathname}?mode=research&card=${encodeURIComponent(id)}`;
   const random = () => {
     const pool = index.units.filter((u) => !p.units[u.id]?.done);
     const list = pool.length ? pool : index.units;
@@ -270,20 +267,7 @@ export function LearnApp({ index, onResearch }: { index: Index; onResearch: () =
   const search = useMemo(() => createSearch(all), [all]);
   const libsReady = useSearchLibs(!!query.trim()); // 套件載入後重算，簡轉繁與拼音即生效
   const dq = useDeferredValue(query);
-  // 問句（「羅馬為什麼滅亡」）先拿掉問句用字、拆成關鍵詞再比對；太不像的不算（src/lib/search.ts learnSearch）
-  const kws = useMemo(() => learnKeywords(dq), [dq, libsReady]); // eslint-disable-line react-hooks/exhaustive-deps
-  const hits = useMemo(() => (dq.trim() ? learnSearch(search, dq).slice(0, 20) : []), [search, dq, libsReady]); // eslint-disable-line react-hooks/exhaustive-deps
-  const unitHits = useMemo(() => {
-    const q = query.trim();
-    if (!q) return [];
-    const terms = [q, ...kws];
-    return index.units.map((u) => ({ u, n: terms.filter((t) => (u.title + u.mystery).includes(t)).length })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n).map((x) => x.u);
-  }, [index.units, query, kws]);
-  const topicHits = useMemo(() => {
-    if (!query.trim()) return [];
-    const names = allTopics.map((t) => t.name);
-    return [...new Set([...matchTopics(names, query), ...kws.flatMap((k) => matchTopics(names, k))])].slice(0, 4);
-  }, [allTopics, query, kws, libsReady]); // eslint-disable-line react-hooks/exhaustive-deps
+  const found = useMemo(() => searchAll(index, search, dq), [index, search, dq, libsReady]); // eslint-disable-line react-hooks/exhaustive-deps
   // 沒結果時推薦 3 課還沒做完的課（可點）
   const suggestUnits = useMemo(() => { const pool = index.units.filter((u) => !p.units[u.id]?.done); return (pool.length >= 3 ? pool : index.units).slice(0, 3); }, [index.units, p.units]);
   // 網址帶的單元／卡片／故事／專題 id 不存在：顯示「找不到」＋「回首頁」，不要顯示「下載失敗」或默默回首頁
@@ -293,25 +277,15 @@ export function LearnApp({ index, onResearch }: { index: Index; onResearch: () =
 
   const homeEl = <LearnHome index={index} p={p} onUnit={openUnit} onRandom={random} onIntroSeen={() => update((o) => ({ ...o, seenIntro: true }))} onRecord={() => push({ kind: 'record' })}
     onHistories={() => push({ kind: 'histories' })} onLessons={() => push({ kind: 'lessons' })} onStories={() => push({ kind: 'stories' })} onDives={() => push({ kind: 'dives' })} onTopics={() => push({ kind: 'topics' })} onCurriculum={() => push({ kind: 'curriculum' })} onReview={() => push({ kind: 'review' })} onExam={() => push({ kind: 'exam', units: [] })} />;
+  const cardPage = (c: Card) => <CardPage key={c.id} card={c} index={index} history={h} onOpen={openCard} onHistory={(id) => setHid(id)} onTopic={openTopic} onStory={openStory} onUnit={openUnit} onDive={openDive} />;
   const contentRaw = (() => {
     if (!query.trim() && missing) return <NotFound what={missing} id={'id' in view ? view.id : undefined} onHome={() => nav([{ kind: 'home' }], 'replace')} />;
     if (query.trim() && !coreOk) return <div className="lsearch"><h2>搜尋「{query}」</h2><CoreWait index={index} /></div>;
     if (!query.trim() && !coreOk && NEEDS_CORE.has(view.kind)) return <CoreWait index={index} />;
-    if (query.trim()) return (
-      <div className="lsearch">
-        <h2>搜尋「{query}」</h2>
-        {topicHits.length > 0 && <div className="topic-suggest"><span className="muted small">看整條歷史路徑：</span>{topicHits.map((t) => <button key={t} className="chip topic big" onClick={() => openTopic(t)}>#{t}<small>{learnCount(findTopic(index, t)?.topic ?? { cards: [] })}</small></button>)}</div>}
-        {unitHits.map((u) => <button key={u.id} className="mystery" onClick={() => { setQuery(''); openUnit(u.id); }}><span className="q">❓ {u.mystery}</span><span className="meta">{u.title}</span></button>)}
-        {hits.map(({ card, exact }, k) => <Fragment key={card.id}>
-          {!exact && (k === 0 || hits[k - 1].exact) && <h3 className="suggest-h maybe-h">可能相關<small>（沒有直接寫到你打的字，是拼音或字形相近）</small></h3>}
-          <button className={`lresult ${exact ? '' : 'maybe'}`} onClick={() => { setQuery(''); openCard(card.id); }}><span className="nm">{card.name}</span><span className="why">{card.learn?.why_care}</span></button></Fragment>)}
-        {!hits.length && !unitHits.length && !topicHits.length && <>
-          <p className="muted">學習模式還沒有「{query.trim()}」的卡片。換個說法試試（例如只打人名或地名），可以到研究模式找找看，或試試下面的推薦課。</p>
-          <h3 className="suggest-h">推薦課</h3>
-          {suggestUnits.map((u) => <button key={u.id} className="mystery" onClick={() => { setQuery(''); openUnit(u.id); }}><span className="q">❓ {u.mystery}</span><span className="meta">{u.title}</span></button>)}
-        </>}
-      </div>
-    );
+    if (query.trim()) {
+      const go = (f: (id: string) => void) => (id: string) => { setQuery(''); f(id); };
+      return <SearchResults query={query} result={found} suggest={suggestUnits} onUnit={go(openUnit)} onStory={go(openStory)} onDive={go(openDive)} onCard={go(openCard)} onTopic={go(openTopic)} />;
+    }
     switch (view.kind) {
       case 'home': return homeEl;
       case 'histories': return <HistoriesPage index={index} p={p} onHistory={chooseHistory} />;
@@ -320,21 +294,21 @@ export function LearnApp({ index, onResearch }: { index: Index; onResearch: () =
       case 'history': return h ? <HistoryPage index={index} h={h} cards={histCards} p={p} onUnit={openUnit} onCard={openCard} onHistory={chooseHistory} onSim={(id) => push({ kind: 'sim', id })} onDive={openDive} />
         : homeEl;
       case 'unit': return unit ? <>{(p.units[unit.id]?.step ?? -1) < 0 && (unit.level || unit.curriculum?.length) ? <UnitMeta unit={unit} /> : null}<UnitPlayer key={unit.id} unit={unit} index={index} prog={p.units[unit.id]} setProg={(x) => { setUnit(unit.id, x); if (x.done && !p.units[unit.id]?.done) update((o) => scheduleUnit(o, unit)); }}
-        onCard={openCard} onUnit={openUnit} onSim={(id) => push({ kind: 'sim', id })} onFocus={setFocus} onHome={goHome} onTopic={openTopic} topicCount={learnCount} onStory={openStory} onDive={openDive} unitPeople={setUnitPeople} openPeople={openPeople} onMap={isMobile ? () => setTab('map') : undefined} /></> : <p>找不到這一課（可能還在查核中）。</p>;
-      case 'card': { const c = byId(view.id); return c?.learn ? <LearnCard key={c.id} card={c} index={index} history={h} onOpen={openCard} onHistory={(id) => setHid(id)} onTopic={openTopic} topicCount={learnCount} onStory={openStory} onUnit={openUnit} onDive={openDive} /> : <p>這張卡還不在學習模式裡（需要通過交叉查核）。</p>; }
+        onCard={openCard} onUnit={openUnit} onSim={(id) => push({ kind: 'sim', id })} onFocus={setFocus} onHome={goHome} onTopic={openTopic} onStory={openStory} onDive={openDive} unitPeople={setUnitPeople} openPeople={openPeople} onMap={isMobile ? () => setTab('map') : undefined} /></> : <p>找不到這一課（可能還在查核中）。</p>;
+      case 'card': { const c = byId(view.id); return c ? cardPage(c) : null; }
       case 'mymap': return <MyMap index={index} cards={all} p={p} onCard={openCard} onUnit={openUnit} onRecord={() => push({ kind: 'record' })} />;
       case 'record': return <LearnRecord index={index} p={p} update={update} onUnit={openUnit} onReset={() => { reset(); goHome(); }} />;
       case 'sheet': case 'export': case 'teacher': case 'review': case 'exam': return <LearnExtra view={view} index={index} p={p} update={update} onHome={() => { if (stack.length > 1) nav([{ kind: 'home' }]); }} />;
       case 'sim': return <SimView id={view.id} index={index} onCard={openCard} />;
       case 'topic': return <TopicView key={view.name} index={index} name={view.name} currentId={lastCard} onOpen={(id) => openCard(id)} onTopic={openTopic} onAll={() => push({ kind: 'topics' })}
-        canOpen={(c) => !!c.learn} researchHref={researchHref} read={(id) => !!p.cards[id]} onMap={isMobile ? () => setTab('map') : undefined} />;
-      case 'topics': return <TopicIndex index={index} onTopic={openTopic} count={learnCount} />;
+        read={(id) => !!p.cards[id]} onMap={isMobile ? () => setTab('map') : undefined} />;
+      case 'topics': return <TopicIndex index={index} onTopic={openTopic} />;
       case 'story': return <StorylineView key={view.id} index={index} id={view.id} currentId={lastCard} onOpen={(id) => openCard(id)} onAll={() => push({ kind: 'stories' })}
-        canOpen={(c) => !!c.learn} researchHref={researchHref} read={(id) => !!p.cards[id]} onStory={openStory} onDive={openDive} onMap={isMobile ? () => setTab('map') : undefined}
+        read={(id) => !!p.cards[id]} onStory={openStory} onDive={openDive} onMap={isMobile ? () => setTab('map') : undefined}
         recallApi={{ saved: (sid) => p.stories?.[sid]?.recall ?? NO_RECALL, save: (sid, i, r) => update((o) => withRecall(o, sid, i, r)) }} />;
       case 'stories': return <StorylineIndex index={index} onStory={openStory} onTopics={() => push({ kind: 'topics' })} onDives={(index.dives ?? []).length ? () => push({ kind: 'dives' }) : undefined} />;
       case 'dive': return <DiveView key={view.id} index={index} id={view.id} year={year} setYear={setYear} currentId={lastCard} powerYear={powerYear} setPowerYear={setPowerYear} voyageSel={voyageSel} setVoyageSel={setVoyageSel}
-        onOpen={(id) => openCard(id)} onStory={openStory} onAll={() => push({ kind: 'dives' })} onUnit={openUnit} canOpen={(c) => !!c.learn} researchHref={researchHref} onMap={isMobile ? () => setTab('map') : undefined} learn
+        onOpen={(id) => openCard(id)} onStory={openStory} onAll={() => push({ kind: 'dives' })} onUnit={openUnit} onMap={isMobile ? () => setTab('map') : undefined} learn
         renderCapstone={(dv) => <Capstone dive={dv} index={index} p={p} update={update} onUnit={openUnit} />} />;
       case 'dives': return <DiveIndex index={index} onDive={openDive} />;
       case 'peoples': return <PeoplePanel id={view.id} onPick={openPeople} onCard={openCard} />;
@@ -366,14 +340,14 @@ export function LearnApp({ index, onResearch }: { index: Index; onResearch: () =
     onPlace={(key) => { const c = histCards.find((x) => x.place.locations.some((l) => l.key === key)); if (c) openCard(c.id); }} onRoute={() => {}}
     peoples={{ on: peoplesOn || (view.kind === 'unit' && !!unitPeople), setOn: (v) => { setPeoplesOn(v); if (!v) setUnitPeople(null); if (!v && view.kind === 'peoples') back(); }, sel: view.kind === 'peoples' ? view.id : view.kind === 'unit' ? unitPeople : null, onPick: (id) => { openPeople(id); if (isMobile && id !== PEOPLE_INTRO) setTab('main'); } }} />;
   const timeline = !coreOk ? <Skel h={TL_H.learn} label="時間軸載入中" /> : <LearnTimeline cards={all} history={h} year={year} setYear={setYear} selectedId={selected?.id ?? null} onOpen={openCard} inHistory={(c) => inHistory(c, h)} range={activeDive ? activeDive.range : null} onPrehistory={prehistDive(index) ? () => openDive(prehistDive(index)!.id) : undefined} />;
-  const cardTab = !coreOk && lastCard ? <CoreWait index={index} /> : lastCard && !cardLoaded(index, lastCard) ? <DetailWait index={index} /> : lastCard && byId(lastCard)?.learn ? <LearnCard card={byId(lastCard)!} index={index} history={h} onOpen={openCard} onTopic={openTopic} topicCount={learnCount} onStory={openStory} onUnit={openUnit} onDive={openDive} /> : <div className="card-empty"><p className="muted">還沒打開任何卡片。卡片會在你讀課、讀故事或點標籤時打開。</p><button className="btn primary" onClick={() => { if (view.kind !== 'home') nav([{ kind: 'home' }]); setTab('main'); }}>去挑一課</button></div>;
+  const cardTab = !coreOk && lastCard ? <CoreWait index={index} /> : lastCard && !cardLoaded(index, lastCard) ? <DetailWait index={index} /> : lastCard && byId(lastCard) ? cardPage(byId(lastCard)!) : <div className="card-empty"><p className="muted">還沒打開任何卡片。卡片會在你讀課、讀故事或點標籤時打開。</p><button className="btn primary" onClick={() => { if (view.kind !== 'home') nav([{ kind: 'home' }]); setTab('main'); }}>去挑一課</button></div>;
 
   const contentTitle = query.trim() ? '搜尋' : ({ home: '學習首頁', history: h?.name ?? '史', unit: '課', card: '卡片', mymap: '我的地圖', record: '學習紀錄', sheet: '學習單', export: '匯出作答', teacher: '老師檢視', review: '今天的複習', exam: '段考複習', sim: '模擬', search: '搜尋', topic: '主題路徑', topics: '#標籤', story: '故事線', stories: '故事線', dive: '深入專題', dives: '深入專題', peoples: '人群', histories: '依地區與主題', lessons: '全部的課', curriculum: '課綱對照' } as Record<View['kind'], string>)[view.kind];
   const header = (
     <header className="ltop">
       <SkipLink sel=".lcontent, .panel" />
       <h1 className="sr-only">{pageTitle ? `${pageTitle}｜歷史長河` : '歷史長河：國高中生的歷史學習'}</h1>
-      <button className="brand" onClick={goHome} title="回到學習模式首頁">歷史長河</button>
+      <button className="brand" onClick={() => { setQuery(''); goHome(); }} title="回到學習模式首頁">歷史長河</button>
       <div className="mode-switch" role="group" aria-label="切換模式">
         <button onClick={onResearch}>研究模式</button><button className="on" aria-pressed>學習模式</button>
       </div>

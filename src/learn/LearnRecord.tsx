@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import type { Index, Unit } from '../types';
 import { backupOf, mergeProgress, planMerge, type MergePlan, type Progress } from './progress';
 import { ensureUnits, unitLoaded } from '../lib/detail';
-import { learnCards, unitHalf } from './util';
+import { unitHalf } from './util';
 import { levelText, unitLevel, unitStat } from './level';
 import { fmtTime, rowsOf, yn } from './report';
 import { packBackup, unpackBackup } from './share';
@@ -30,7 +30,7 @@ export function LearnRecord({ index, p, update, onUnit, onReset }: { index: Inde
   const shown = showAll ? units : mine;
   const done = units.filter((u) => p.units[u.id]?.done).length;
   const doing = units.filter((u) => !p.units[u.id]?.done && (p.units[u.id]?.step ?? 0) > 0).length;
-  const cards = learnCards(index), read = cards.filter((c) => p.cards[c.id]).length;
+  const cards = index.cards, read = cards.filter((c) => p.cards[c.id]).length;
   // 自我檢查（選擇＋排序）：已作答的題數與「最近一次」答對的題數
   const sc = units.map((u) => { const st = unitStat(u, p.units[u.id]); const g = st.reqs.filter((r) => r.grade); return { total: st.gradeTotal, right: st.gradeLast, answered: g.filter((r) => !st.missing.includes(r)).length }; })
     .reduce((a, b) => ({ total: a.total + b.total, right: a.right + b.right, answered: a.answered + b.answered }), { total: 0, right: 0, answered: 0 });

@@ -201,10 +201,10 @@ const fs = require('fs');
     if (sg && imgCard) {
       await p.goto(base + `?mode=research&card=${imgCard.id}`, { waitUntil: 'networkidle' }); await p.waitForTimeout(1200);
       if (imgCard.images?.length) {
-        ok((await p.$$('.card-detail .card-img img, .card-detail .card-img .img-missing')).length >= 1, `研究模式卡片頁顯示圖片（${imgCard.id}）`);
-        ok(!!(await p.$('.card-detail .img-credit a[href*="commons.wikimedia.org"]')), '圖片下方有作者、授權與 Commons 連結');
+        ok((await p.$$('.card-page .card-img img, .card-page .card-img .img-missing')).length >= 1, `研究模式卡片頁顯示圖片（${imgCard.id}）`);
+        ok(!!(await p.$('.card-page .img-credit a[href*="commons.wikimedia.org"]')), '圖片下方有作者、授權與 Commons 連結');
       }
-      if ((imgCard.learn?.pop_culture ?? []).length) ok((await p.$$('.card-detail .pop-culture dt')).length >= 1, '研究模式卡片頁有「戲劇 vs 史實」');
+      if ((imgCard.learn?.pop_culture ?? []).length) ok((await p.$$('.card-page .pop-culture dt')).length >= 1, '研究模式卡片頁有「戲劇 vs 史實」');
       await p.screenshot({ path: `${out}/card-images-1280.png` });
       await p.goto(base + `?mode=research&dive=${d.id}`, { waitUntil: 'networkidle' }); await p.waitForTimeout(1200);
     }
@@ -222,10 +222,10 @@ const fs = require('fs');
     if (hasP) {
       await p.click('.dv-plist > summary'); // 人物清單預設收合
       await p.click(`.dv-card:has-text("${first.name.replace(/（.*$/, '').slice(0, 4)}")`); await p.waitForTimeout(1200);
-      ok(!!(await p.$('.card-detail .person-block')), '人物卡顯示「人物資料」區塊');
-      ok(!!(await p.$('.card-detail .romaji')), '人物卡標題下有羅馬字');
+      ok(!!(await p.$('.card-page .person-block')), '人物卡顯示「人物資料」區塊');
+      ok(!!(await p.$('.card-page .romaji')), '人物卡標題下有羅馬字');
       ok((await p.$$('.trail-year')).length >= 3, `地圖上畫出人生軌跡年份（${(await p.$$('.trail-year')).length} 點）`);
-      ok((await p.$$('.card-detail .pb-rel li')).length >= 1, '人物卡列出和其他人物的關係');
+      ok((await p.$$('.card-page .pb-rel li')).length >= 1, '人物卡列出和其他人物的關係');
       ok(new URL(p.url()).searchParams.get('card') === first.id, '網址同步 ?card=');
       await p.screenshot({ path: `${out}/${pre(d)}person-research-1280.png` });
       await p.click('.panel-nav .back'); await p.waitForTimeout(600);
@@ -233,7 +233,7 @@ const fs = require('fs');
     } else {
       // 點一張專題卡再返回
       await p.click('.dv-card:not(.off)'); await p.waitForTimeout(1000);
-      ok(!!(await p.$('.card-detail')), '點專題卡打開卡片頁');
+      ok(!!(await p.$('.card-page')), '點專題卡打開卡片頁');
       await p.click('.panel-nav .back'); await p.waitForTimeout(600);
       ok(!!(await p.$('.dive-view')) && (!hasMap || (await p.$$('.power-label')).length > 0), '返回回到專題頁，主視覺還在');
     }
@@ -289,8 +289,8 @@ const fs = require('fs');
       ok(!!(await ld.$('.dive-view .dv-start')), '學習模式第 1 課標「從這裡開始」');
     }
     if (hasMap) ok((await ld.$eval('.dv-power', (e) => e.open)), `學習模式${ui.title}預設展開`);
-    ok((await ld.$$('.dive-view > .dv-sec:not(.bk) .dv-card.off')).length === noLearn.length, `學習模式灰字卡數 = 還沒進學習模式的卡數（${noLearn.length}）`);
-    ok((await ld.$$('.dive-view > .dv-sec:not(.bk) .dv-card:not(.off)')).length === d.cards.length - noLearn.length, `學習模式可點的卡 ${d.cards.length - noLearn.length} 張`);
+    ok((await ld.$$('.dive-view > .dv-sec:not(.bk) .dv-card.off')).length === 0, `學習模式沒有打不開的灰字卡（含 ${noLearn.length} 張沒有學習版的）`);
+    ok((await ld.$$('.dive-view > .dv-sec:not(.bk) .dv-card')).length === d.cards.length, `學習模式可點的卡 ${d.cards.length} 張`);
     await ld.screenshot({ path: `${out}/${pre(d)}dive-learn-1280.png` });
     if (d.units.length > 1) {
       const u0 = ix.units.find((x) => x.id === d.units[1]);

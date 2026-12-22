@@ -2,12 +2,13 @@
 // 載入完成前外殼（ResearchShell）先畫出標題列、搜尋框、篩選列與各區塊的框。
 import { useDeferredValue, useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import type { Index, Card, Filters } from '../types';
-import { createSearch, matchTopics, useSearchLibs, loadSearchLibs } from '../lib/search';
+import { createSearch, searchAll, useSearchLibs, loadSearchLibs } from '../lib/search';
+import { SearchResults } from '../components/SearchResults';
 import { TopicView, TopicIndex, topicMarks, findTopic } from '../components/Topics';
 import { findStory, storyMarks, keepRead } from '../lib/storyLite';
 import { findDive, hasPowerVisual, powerFor, diveYear, prehistDive, diveRoutes, diveMarks, diveRouteColors } from '../lib/dive';
 import { activeAt } from '../lib/format';
-import { CardDetail } from '../components/CardDetail';
+import { CardPage } from '../components/CardPage';
 import { ResultList } from '../components/ResultList';
 import { FilterBar } from '../components/FilterBar';
 import { PlacePanel } from '../components/PlacePanel';
@@ -78,6 +79,13 @@ export function Main({ index, onLearn, pre }: { index: Index; onLearn: () => voi
     const ch = params.get('chain');
     if (ch && [...index.chains, ...index.today.chains].some((c) => c.id === ch)) return [{ kind: 'list' }, { kind: 'chain', id: ch }];
     // ?topic=交易所 直接打開主題路徑
+    // ?tag= ?place= ?route=：卡片頁在學習模式連過來的研究面板
+    const tag = params.get('tag');
+    if (tag) return [{ kind: 'list' }, { kind: 'match', tags: [tag] }];
+    const pl = params.get('place');
+    if (pl) return [{ kind: 'list' }, { kind: 'place', key: pl }];
+    const rt = params.get('route');
+    if (rt && index.routes.some((r) => r.id === rt)) return [{ kind: 'list' }, { kind: 'route', id: rt }];
     const tp = params.get('topic');
     if (tp && findTopic(index, tp)) return [{ kind: 'list' }, { kind: 'topic', name: tp }];
     // ?story=story-xxx 直接打開故事線
@@ -106,7 +114,7 @@ export function Main({ index, onLearn, pre }: { index: Index; onLearn: () => voi
   const [todayOn, setTodayOn] = useState(() => params.has('today') || (params.get('chain') ?? '').startsWith('today-'));
   // 人群圖層開關：網址帶 ?peoples= 時自動打開
   const [peoplesOn, setPeoplesOn] = useState(() => params.has('peoples'));
-  const [mobileTab, setMobileTab] = useState<'list' | 'map' | 'match' | 'topics'>(() => (isMobile && (params.get('dive') || params.get('story') || params.get('topic') || (pre.panel && ['stories', 'dives', 'topics'].includes(pre.panel.kind))) ? 'topics' : pre.panel?.kind === 'match' ? 'match' : 'list'));
+  const [mobileTab, setMobileTab] = useState<'list' | 'map' | 'match' | 'topics'>(() => (isMobile && (params.get('dive') || params.get('story') || params.get('topic') || (pre.panel && ['stories', 'dives', 'topics'].includes(pre.panel.kind))) ? 'topics' : pre.panel?.kind === 'match' || params.get('tag') ? 'match' : 'list'));
   const panel = stack[stack.length - 1];
   // 深入專題：目前打開哪一年的勢力圖（null＝關）。進專題時自動打開最接近目前年代的一張
   const [powerYear, setPowerYear] = useState<number | null>(() => { const dv = findDive(index, params.get('dive') ?? ''); return dv ? powerFor(dv, powerFor(dv, dv.range.start)?.year ?? dv.range.start)?.year ?? null : null; });
@@ -133,8 +141,9 @@ export function Main({ index, onLearn, pre }: { index: Index; onLearn: () => voi
   const libsReady = useSearchLibs(!!query.trim());
   // 效能：搜尋結果用延後值，打字不會因為重算結果和地圖而卡住
   const dq = useDeferredValue(query);
-  const result = useMemo(() => search(dq), [search, dq, libsReady]); // eslint-disable-line react-hooks/exhaustive-deps
-  const hits = useMemo(() => result.hits.filter((h) => passFilter(h.card)), [result, passFilter]);
+  const result = useMemo(() => searchAll(index, search, dq), [index, search, dq, libsReady]); // eslint-disable-line react-hooks/exhaustive-deps
+  // 上面的篩選列也套用在搜尋到的卡片上
+  const found = useMemo(() => ({ ...result, cards: result.cards.filter((h) => passFilter(h.card)) }), [result, passFilter]);
 
   const open = useCallback((p: Panel) => {
     setStack((s) => (s[s.length - 1].kind === p.kind && JSON.stringify(s[s.length - 1]) === JSON.stringify(p) ? s : [...s, p]));
@@ -200,8 +209,6 @@ export function Main({ index, onLearn, pre }: { index: Index; onLearn: () => voi
     if (first && !activeAt(first, year)) setYear(first.time.start);
     open({ kind: 'story', id });
   }, [open, index, byId, year]);
-  const topicNames = useMemo(() => (index.topicLayers ?? []).flatMap((l) => l.topics.map((t) => ({ name: t.name, n: t.cards.length }))), [index]);
-  const topicHits = useMemo(() => { const m = matchTopics(topicNames.map((t) => t.name), query); return topicNames.filter((t) => m.includes(t.name)); }, [topicNames, query, libsReady]); // eslint-disable-line react-hooks/exhaustive-deps
   // 打開卡片或主題路徑時，網址跟著變（?card= / ?topic=），可以直接複製分享
   const urlFirst = useRef(true);
   useEffect(() => {
@@ -219,13 +226,22 @@ export function Main({ index, onLearn, pre }: { index: Index; onLearn: () => voi
     history.replaceState(null, '', `${location.pathname}?${q}`);
   }, [panel]);
 
+  // 搜尋中的網址是 ?q=，可以分享；清空就拿掉
+  const queryFirst = useRef(true);
+  useEffect(() => {
+    if (queryFirst.current) { queryFirst.current = false; return; }
+    const u = new URL(location.href);
+    if (query.trim()) { u.searchParams.set('mode', 'research'); u.searchParams.set('q', query); } else u.searchParams.delete('q');
+    history.replaceState(null, '', `${u.pathname}${u.search}`);
+  }, [query]);
   const onQuery = (q: string) => { setQuery(q); if (panel.kind !== 'list') home(); if (isMobile) setMobileTab('list'); };
 
   const panelTitle = ({ list: '卡片清單', card: '卡片', place: '地點', route: '路線', match: '結構對照', chain: '物資鏈', econ: '經濟曲線', today: '今日對照', peoples: '人群', topic: '主題路徑', topics: '#標籤', story: '故事線', stories: '故事線', dive: '深入專題', dives: '深入專題' } as const)[panel.kind];
   const sideRaw = (() => {
     switch (panel.kind) {
-      case 'card': return selectedCard && <CardDetail card={selectedCard} index={index} byId={byId} onOpen={openCard}
-        onTag={(t) => open({ kind: 'match', tags: [t] })} onTopic={openTopic} onPlace={(key) => open({ kind: 'place', key })} onRoute={(id) => open({ kind: 'route', id })} onChain={openChain} onToday={openToday} onStory={openStory} onDive={(index.dives ?? []).length ? openDive : undefined} />;
+      case 'card': return selectedCard && <CardPage key={selectedCard.id} card={selectedCard} index={index} history={null} onOpen={openCard}
+        onTag={(t) => open({ kind: 'match', tags: [t] })} onTopic={openTopic} onPlace={(key) => open({ kind: 'place', key })} onRoute={(id) => open({ kind: 'route', id })} onChain={openChain} onToday={openToday} onStory={openStory} onDive={openDive}
+        onUnit={(id) => location.assign(`${location.pathname}?mode=learn&unit=${id}`)} />;
       case 'place': return <PlacePanel placeKey={panel.key} cards={index.cards} onOpen={openCard} />;
       case 'route': return <RoutePanel route={index.routes.find((r) => r.id === panel.id)!} cards={index.cards} onOpen={openCard} />;
       case 'chain': return activeChain && <ChainPanel chain={activeChain} card={byId.get(activeChain.card)} t={chainT} setT={setChainT} onOpen={openCard} byId={byId} />;
@@ -239,7 +255,9 @@ export function Main({ index, onLearn, pre }: { index: Index; onLearn: () => voi
       case 'stories': return <StorylineIndex index={index} onStory={openStory} onTopics={() => open({ kind: 'topics' })} onDives={(index.dives ?? []).length ? () => open({ kind: 'dives' }) : undefined} />;
       case 'dive': return <DiveView key={panel.id} index={index} id={panel.id} year={year} setYear={setYear} currentId={lastOpened} powerYear={powerYear} setPowerYear={setPowerYear} voyageSel={voyageSel} setVoyageSel={setVoyageSel} onOpen={openCard} onStory={openStory} onAll={() => open({ kind: 'dives' })} unitHref={(id) => `${location.pathname}?mode=learn&unit=${id}`} onMap={isMobile ? () => setMobileTab('map') : undefined} timelineZoomed={!isMobile} />;
       case 'dives': return <DiveIndex index={index} onDive={openDive} />;
-      default: return <ResultList query={query} result={result} hits={hits} cards={visible} year={year} onOpen={openCard} topics={topicHits} onTopic={openTopic} />;
+      default: return query.trim()
+        ? <SearchResults query={query} result={found} suggest={index.units.slice(0, 3)} onUnit={(id) => location.assign(`${location.pathname}?mode=learn&unit=${id}`)} onStory={openStory} onDive={openDive} onCard={openCard} onTopic={openTopic} />
+        : <ResultList cards={visible} year={year} onOpen={openCard} />;
     }
   })();
   // 長內文（src/lib/detail.ts）：只有卡片（那一張）和結構對照（關鍵字要掃過所有卡的內文，等 data/match.json）真的用到；

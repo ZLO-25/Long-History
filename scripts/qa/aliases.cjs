@@ -19,12 +19,12 @@ const fs = require('fs');
   for (const [id, a] of Object.entries(first)) { const c = ix.cards.find((x) => x.id === id); ok(c && c.aliases_show[0] === a, `知名度排序：${c?.name} 第一個別名是「${a}」（實際：${c?.aliases_show[0]}）`); }
 
   // 量一行字多高、別名列多高
-  const row = (p) => p.$eval('.card-detail .kv dd', (e) => {
+  const row = async (p) => (await p.$eval('.cp-more', (d) => { d.open = true; }), await p.waitForTimeout(200), p.$eval('.card-page .kv dd', (e) => {
     const s = e.querySelector('.aliases > span:not(.aliases-measure-box)');
     const probe = document.createElement('span'); probe.textContent = '字'; probe.style.cssText = 'display:block;position:absolute;visibility:hidden'; e.appendChild(probe);
     const line = probe.getBoundingClientRect().height; probe.remove();
     return { text: e.textContent, shown: s ? s.textContent : e.textContent, h: e.getBoundingClientRect().height, line };
-  });
+  }));
   const T = 'event-us-china-trade-war';
   const c = ix.cards.find((x) => x.id === T);
   for (const [vw, label] of [[1280, '桌機'], [390, '手機']]) {
@@ -68,7 +68,7 @@ const fs = require('fs');
     const p = await b.newPage({ viewport: { width: 1280, height: 800 } });
     await p.goto(base + `?mode=research&card=${few.id}`, { waitUntil: 'networkidle' }); await p.waitForTimeout(500);
     const r = await row(p);
-    ok((await p.$$('.card-detail .aliases-more')).length === 0 && few.aliases_show.every((a) => r.text.includes(a)), `別名少的卡（${few.name}，${few.aliases_show.length} 個）全部顯示、不出現按鈕`);
+    ok((await p.$$('.card-page .aliases-more')).length === 0 && few.aliases_show.every((a) => r.text.includes(a)), `別名少的卡（${few.name}，${few.aliases_show.length} 個）全部顯示、不出現按鈕`);
     await p.close();
   }
   await b.close();

@@ -102,26 +102,12 @@ a { color: var(--accent); }
 .vgroup h4 { margin: 12px 0 2px; font-size: 13px; color: var(--muted); }
 
 /* 卡片 */
-.card-detail h2 { margin: 6px 0 4px; font-size: 22px; }
-.cd-head { border-left: 5px solid; padding-left: 10px; margin-bottom: 8px; }
 .type-badge { color: #fff; border-radius: 4px; padding: 1px 8px; font-size: 12px; }
-.cd-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; align-items: center; }
-.verif { border-radius: 4px; padding: 0 6px; font-size: 12px; border: 1px solid var(--line); }
-.verif.ok { background: #e6f4ea; border-color: #9fd3ac; } .verif.draft { background: #fff7e0; border-color: #f0d58a; } .verif.dispute { background: #fde8e8; border-color: #f2a7a7; }
-.completeness { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 6px 0; }
-.completeness .bar { width: 120px; height: 6px; background: #eee; border-radius: 3px; overflow: hidden; }
-.completeness .bar div { height: 100%; background: #48bb78; }
-.summary-line { font-size: 12.5px; color: var(--muted); }
 .cd-sec { border-top: 1px solid var(--line); padding: 8px 0; }
 .cd-sec h3 { font-size: 15px; margin: 4px 0 6px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .cd-sec p, .cd-sec li { line-height: 1.75; font-size: 14.5px; margin: 4px 0; }
 .cd-sec ul { padding-left: 20px; margin: 4px 0; }
-.cd-sec.empty { opacity: .55; }
 .code { font-family: ui-monospace, monospace; font-size: 12px; background: #eee9df; border-radius: 3px; padding: 0 4px; margin-right: 4px; }
-.lvl { font-size: 11px; font-weight: 400; border-radius: 3px; padding: 0 5px; }
-.lvl-deep { background: #e6eefb; } .lvl-optional { background: #f1f1f1; color: var(--muted); } .lvl-core { background: #fde8e8; }
-/* 手機版（研究模式）：卡片小節標題不放內部編號（C1）和「核心／深入／選填」，學生看不懂 */
-@media (max-width: 768px) { .cd-sec > h3 > .code, .cd-sec > h3 > .lvl { display: none; } }
 .ref { font-size: 12px; vertical-align: super; text-decoration: none; margin-left: 1px; }
 .ref.missing { color: var(--red); }
 .kv { display: grid; grid-template-columns: 70px 1fr; gap: 4px 8px; font-size: 14px; margin: 0; }
@@ -133,7 +119,6 @@ a { color: var(--accent); }
 .aliases-measure .m { font-size: 12px; white-space: nowrap; }
 .aliases-more { font-size: 12px; white-space: nowrap; text-decoration: none; padding: 0; }
 .aliases-more:hover { text-decoration: underline; }
-.aliases-rest { color: var(--muted); }
 .locs { list-style: none; padding: 0 !important; margin: 0; }
 .locs li { font-size: 13.5px !important; line-height: 1.6 !important; }
 .tag-muted { font-size: 11px; background: #f3efe6; border-radius: 3px; padding: 0 4px; margin-left: 4px; }
@@ -143,9 +128,6 @@ a { color: var(--accent); }
 .sources { padding-left: 0; list-style: none; }
 .sources li { font-size: 13px !important; line-height: 1.5 !important; margin: 4px 0; word-break: break-word; }
 .linklist { margin: 4px 0; font-size: 13.5px; }
-.issues li.error { color: var(--red); } .issues li.warning { color: #9c6b00; }
-.issues li { font-size: 12.5px !important; }
-.file { margin-top: 12px; }
 
 /* 結構對照 */
 .match h2 { margin: 4px 0; }
@@ -189,7 +171,6 @@ a { color: var(--accent); }
   .three-cols { grid-template-columns: 1fr; }
   .checks { grid-template-columns: 1fr; }
   .kv { grid-template-columns: 56px 1fr; }
-  .card-detail h2 { font-size: 20px; }
 }
 
 /* 第 2 期：同時代對照（原「中西對照」） */

@@ -95,7 +95,7 @@ export const MapView = lazyView<P<typeof import('./components/MapView').MapView>
 export const Timeline = lazyView<P<typeof import('./components/Timeline').Timeline>>(() => tlMod().then((m) => ({ default: m.Timeline })), <Skel h={TL_H.research} />);
 export const LearnTimeline = lazyView<P<typeof import('./learn/LearnTimeline').LearnTimeline>>(() => ltlMod().then((m) => ({ default: m.LearnTimeline })), <Skel h={TL_H.learn} />);
 export const UnitPlayer = lazyView<P<typeof import('./learn/learnChunk').UnitPlayer>>(() => learnMod().then((m) => ({ default: m.UnitPlayer })));
-export const LearnCard = lazyView<P<typeof import('./learn/learnChunk').LearnCard>>(() => learnMod().then((m) => ({ default: m.LearnCard })));
+export const CardPage = lazyView<P<typeof import('./learn/learnChunk').CardPage>>(() => learnMod().then((m) => ({ default: m.CardPage })));
 export const HistoryPage = lazyView<P<typeof import('./learn/learnChunk').HistoryPage>>(() => learnMod().then((m) => ({ default: m.HistoryPage })));
 export const HistoriesPage = lazyView<P<typeof import('./learn/ListPages').HistoriesPage>>(() => listsMod().then((m) => ({ default: m.HistoriesPage })));
 export const LessonsPage = lazyView<P<typeof import('./learn/ListPages').LessonsPage>>(() => listsMod().then((m) => ({ default: m.LessonsPage })));

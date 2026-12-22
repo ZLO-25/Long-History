@@ -23,7 +23,7 @@ interface ViewProps {
   powerYear: number | null; setPowerYear: (y: number | null) => void;
   onOpen: (id: string) => void; onStory: (id: string) => void; onAll: () => void;
   unitHref?: (id: string) => string; onUnit?: (id: string) => void; onMap?: () => void;
-  canOpen?: (c: Card) => boolean; researchHref?: (id: string) => string;
+ 
   /** 學習模式：單元排在最前面、勢力圖預設收合 */
   learn?: boolean;
   /** 畫面上真的有放大到這段年代的時間軸（只有研究模式桌機版有）才會寫「時間軸已放大」 */
@@ -34,7 +34,7 @@ interface ViewProps {
   voyageSel?: string | null; setVoyageSel?: (r: string | null) => void;
 }
 
-export function DiveView({ index, id, year, setYear, currentId, powerYear, setPowerYear, onOpen, onStory, onAll, unitHref, onUnit, onMap, canOpen, researchHref, learn, timelineZoomed, renderCapstone, voyageSel, setVoyageSel }: ViewProps) {
+export function DiveView({ index, id, year, setYear, currentId, powerYear, setPowerYear, onOpen, onStory, onAll, unitHref, onUnit, onMap, learn, timelineZoomed, renderCapstone, voyageSel, setVoyageSel }: ViewProps) {
   // 從專題點進卡片再按「返回」時，專題頁會重新掛載：打開的站和捲動位置記在 sessionStorage，回來時還原
   const posKey = `dive-pos-${id}${learn ? '-learn' : ''}`;
   const saved = (() => { try { return JSON.parse(sessionStorage.getItem(posKey) ?? 'null') as { ch: number | null; scroll: number } | null; } catch { return null; } })();
@@ -69,7 +69,6 @@ export function DiveView({ index, id, year, setYear, currentId, powerYear, setPo
     const inYear = c.time.start <= year && year <= c.time.end;
     const label = <>{n != null && <span className="dv-n">{n}</span>}<span aria-hidden className="dv-icon" style={{ color: TYPE_VAR[c.type] }}>{TYPE_ICON[c.type]}</span><span className="dv-name">{c.name.replace(/（\d.*）$/, '')}</span><small className="dv-year">{c.type === 'person' ? `${fmtYear(c.time.start)}–${fmtYear(c.time.end)}` : fmtRange(c.time.start, c.time.end)}</small></>;
     const cls = `dv-card ${currentId === c.id ? 'here' : ''} ${inYear ? 'in-year' : ''}`;
-    if (canOpen && !canOpen(c)) return researchHref ? <a key={c.id} className={`${cls} off`} href={researchHref(c.id)} title="這張卡還不在學習模式，到研究模式看">{label}</a> : <span key={c.id} className={`${cls} off`}>{label}</span>;
     return <button key={c.id} className={cls} style={{ borderLeftColor: TYPE_COLOR[c.type] }} onClick={() => onOpen(c.id)}>{label}</button>;
   };
   const pickYear = (y: number) => { setPowerYear(y); if (year < y - 3 || year > y + 3) setYear(y); };
@@ -92,8 +91,8 @@ export function DiveView({ index, id, year, setYear, currentId, powerYear, setPo
       </>}
     </section>
   );
-  const legacySec = d.legacy && d.legacy.items.length > 0 && <DiveLegacySec legacy={d.legacy} diveId={d.id} byId={m} onOpen={onOpen} canOpen={canOpen} researchHref={researchHref} />;
-  const compareSec = (d.compare ?? []).length > 0 && <>{d.compare!.map((c, i) => <DiveCompareSec key={c.id} anchorId={i === 0 ? `dv-compare-${d.id}` : `dv-compare-${c.id}-${d.id}`} compare={c} byId={m} onOpen={onOpen} canOpen={canOpen} researchHref={researchHref} />)}</>;
+  const legacySec = d.legacy && d.legacy.items.length > 0 && <DiveLegacySec legacy={d.legacy} diveId={d.id} byId={m} onOpen={onOpen} />;
+  const compareSec = (d.compare ?? []).length > 0 && <>{d.compare!.map((c, i) => <DiveCompareSec key={c.id} anchorId={i === 0 ? `dv-compare-${d.id}` : `dv-compare-${c.id}-${d.id}`} compare={c} byId={m} onOpen={onOpen} />)}</>;
   const sorted = [...d.power_maps].sort((a, b) => a.year - b.year);
   // 圖例：有卡片連結的主要區塊先列，補到 8 列；其餘收進「其餘 N 個較小的區塊」
   const legendOf = (pw: PowerMap) => { const main = pw.powers.filter((p) => p.card && m.get(p.card)); const rest = pw.powers.filter((p) => !main.includes(p)); const head = [...main, ...rest.slice(0, Math.max(0, 8 - main.length))]; return { head: pw.powers.filter((p) => head.includes(p)), more: pw.powers.filter((p) => !head.includes(p)) }; };
@@ -135,14 +134,13 @@ export function DiveView({ index, id, year, setYear, currentId, powerYear, setPo
       <ol className="dv-voyages">
         {d.voyages.items.map((v) => {
           const r = index.routes.find((x) => x.id === v.route), c = m.get(v.card);
-          const here = currentId === v.card, sel = voyageSel === v.route, ok = !!c && (!canOpen || canOpen(c));
+          const here = currentId === v.card, sel = voyageSel === v.route, ok = !!c;
           const body = <><i className="dv-sw" aria-hidden /><span className="dv-vy">{fmtYear(v.year)}</span><span className="dv-vn">{v.label}</span>{r && <small className="muted">{approxKm(r.stats.km)}</small>}</>;
           const pick = () => { setYear(v.year); if (setVoyageSel) { setVoyageSel(sel && !onMap ? null : v.route); } else if (ok) onOpen(v.card); onMap?.(); };
           return <li key={v.route} className={`${here ? 'here' : ''} ${sel ? 'sel' : ''}`} style={{ ['--vc' as string]: vColors[v.route] }}>
             <div className="dv-vrow">
               <button className="dv-voyage" aria-pressed={sel} onClick={pick} title="在地圖上高亮這條航線">{body}</button>
-              {ok ? <button className="chip dv-vcard" onClick={() => onOpen(v.card)}>看卡片</button>
-                : c && researchHref ? <a className="chip dv-vcard off" href={researchHref(c.id)} title="這張卡還不在學習模式，到研究模式看">看卡片（研究模式）</a> : null}
+              {ok && <button className="chip dv-vcard" onClick={() => onOpen(v.card)}>看卡片</button>}
             </div>
             {v.note && <p className="small muted">{v.note}</p>}
           </li>;

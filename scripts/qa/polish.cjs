@@ -183,8 +183,8 @@ const FONTS = () => {
       const r3 = await hit(p, '.src-btn');
       ok(r3 && r3.every(Boolean), `學習卡的 ⓘ 出處鈕可點範圍 >= 24×24（四角 ${JSON.stringify(r3)}）`);
       await go(p, '?mode=research&card=war-peloponnesian', 1200);
-      const r4 = await hit(p, '.ref');
-      ok(r4 === null || r4.every(Boolean), `研究模式卡片的出處上標可點範圍 >= 24×24（四角 ${JSON.stringify(r4)}）`);
+      const r4 = await hit(p, '.src-btn');
+      ok(r4 === null || r4.every(Boolean), `研究模式卡片的 ⓘ 出處鈕可點範圍 >= 24×24（四角 ${JSON.stringify(r4)}）`);
       await ctx.close();
     }
   });
@@ -499,7 +499,7 @@ const FONTS = () => {
   await section('10 搜尋：精確在前、近似在後', async () => {
     const { ctx, p } = await open(1280, 800);
     await go(p, '?mode=learn');
-    const search = async (q) => { await p.fill('.lsearch-box input', ''); await p.fill('.lsearch-box input', q); await p.waitForTimeout(1800); return p.evaluate(() => ({ names: [...document.querySelectorAll('.lsearch .lresult')].map((e) => e.querySelector('.nm').textContent), maybeAt: (() => { const kids = [...document.querySelectorAll('.lsearch > *')]; const k = kids.findIndex((e) => e.classList.contains('maybe-h')); return k < 0 ? -1 : kids.slice(0, k).filter((e) => e.classList.contains('lresult')).length; })() })); };
+    const search = async (q) => { await p.fill('.lsearch-box input', ''); await p.fill('.lsearch-box input', q); await p.waitForTimeout(1800); return p.evaluate(() => ({ names: [...document.querySelectorAll('.lsearch .lresult')].map((e) => e.querySelector('.nm').textContent), maybeAt: (() => { const kids = [...document.querySelectorAll('.lsearch .sg-cards > *')]; const k = kids.findIndex((e) => e.classList.contains('maybe-h')); return k < 0 ? -1 : kids.slice(0, k).filter((e) => e.classList.contains('lresult')).length; })() })); };
     const r = await search('蒙古');
     const exact = (name) => { const c = ix.cards.find((x) => x.name === name); return !!c && ([c.name, ...(c.aliases ?? [])].some((t) => t.includes('蒙古'))); };
     const head = r.maybeAt < 0 ? r.names : r.names.slice(0, r.maybeAt);
@@ -511,7 +511,7 @@ const FONTS = () => {
     // 研究模式：排序同樣精確在前
     await go(p, '?mode=research');
     await p.fill('.search', '蒙古'); await p.waitForTimeout(1800);
-    const rn = await p.evaluate(() => [...document.querySelectorAll('.result .r-name, .result-list .r-name, .r-name')].map((e) => e.textContent).slice(0, 6));
+    const rn = await p.evaluate(() => [...document.querySelectorAll('.lsearch .lresult .nm')].map((e) => e.textContent).slice(0, 6));
     ok(!/奧蘭普/.test(rn[1] ?? ''), `研究模式搜「蒙古」前幾筆（${rn.join('、')}）第二筆也不是奧蘭普·德古熱`);
     await ctx.close();
   });

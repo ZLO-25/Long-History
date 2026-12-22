@@ -222,7 +222,7 @@ export function UnitPlayer({ unit: u, index, prog, setProg, onCard: onCardRaw, o
         {s.guess && typeof s.guess === 'object' && <Guess q={s.guess.q} options={s.guess.options} saved={A[`g${step}`]} onPick={(i) => save(`g${step}`, i)} />}</div>;
       case 'card': {
         const c = byId(s.id);
-        return c?.learn ? <>{s.prompt && <p className="prompt">👉 {s.prompt}</p>}<LearnCard key={c.id} card={c} index={index} history={null} onOpen={(id) => onCard(id)} onTopic={onTopic} topicCount={topicCount} onStory={onStory} onUnit={onUnit} hereUnit={u.id} compact unitMode={{ focus: s.focus }} />
+        return c?.learn ? <>{s.prompt && <p className="prompt">👉 {s.prompt}</p>}<LearnCard key={c.id} card={c} index={index} onOpen={(id) => onCard(id)} onTopic={onTopic} onStory={onStory} onUnit={onUnit} hereUnit={u.id} focus={s.focus} />
           {s.quick && s.quick.length > 0 && <Quick key={`q${step}`} items={s.quick} saved={s.quick.map((_, j) => A[`qk${step}_${j}`] as string | undefined)} onRate={(j, v) => save(`qk${step}_${j}`, v)} />}</> : <p>找不到卡片 {s.id}</p>;
       }
       case 'source': {

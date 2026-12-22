@@ -261,6 +261,22 @@
 .lc-toc { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 10px; }
 .lcard .lc-sec, .lcard figure.primary { scroll-margin-top: 12px; }
 .lc-sec.story > h3 { margin-top: 0; }
+/* 卡片頁（components/CardPage.tsx） */
+.card-page [id^='cp-'] { scroll-margin-top: 12px; }
+.badge.brief { margin-left: 6px; background: #edf2f7; }
+.cp-causal { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 16px; align-items: start; }
+.cp-causal > * { min-width: 0; }
+.cp-more > summary { cursor: pointer; line-height: 1.6; padding: 6px 0; }
+.cp-more .tier { margin: 0 5px 0 0; }
+.card-page .cp-more .en, .card-page .cp-more .tag-muted { font-size: 12px; color: var(--muted); } /* 最小 12px、對比 4.5:1 */
+.cp-more .lens-status { color: #7a5300; }
+.cp-more a.chip, .cp-more a.btn { text-decoration: none; color: inherit; }
+.cp-more a.btn.primary { color: #fff; }
+/* 搜尋結果的分組標題 */
+.lsearch section > h3 { font-size: 1em; margin: 16px 0 4px; }
+.lsearch section > h3 small { font-weight: 400; color: var(--muted); }
+.lsearch .mystery { margin: 5px 0; }
+.lsearch .lresult .why { background: none; padding: 0; margin: 0; } /* 不要套卡片頁一句話的黃底 */
 @media (pointer: coarse) {
   .lc-toc .chip { min-height: 40px; padding: 0 12px; }
   .ltop .btn, .ltop button { min-height: 40px; min-width: 40px; }

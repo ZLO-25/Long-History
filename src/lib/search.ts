@@ -1,7 +1,8 @@
 // 模糊搜尋：Fuse.js（容錯）＋ pinyin-pro（同音錯字）＋ opencc-js（簡轉繁）
 import Fuse, { type FuseResultMatch } from 'fuse.js';
 import { useEffect, useState } from 'react';
-import type { Card } from '../types';
+import type { Card, Index, Unit } from '../types';
+import { unitCards } from '../learn/util';
 import { fmtYear } from './format';
 
 // 效能：pinyin-pro（約 1MB）和 opencc（約 1MB）不放進首頁載入，
@@ -151,7 +152,7 @@ export function parseYear(q: string): number | null {
   return null;
 }
 
-// ---- 學習模式的搜尋：學生會打問句（「羅馬為什麼滅亡」）。研究模式的搜尋（createSearch）不動 ----
+// ---- 問句搜尋：學生會打問句（「羅馬為什麼滅亡」） ----
 // 問句用字：拿掉之後只剩真正的關鍵詞。長的先拆（「是什麼」先於「什麼」）
 const Q_WORDS = ['為什麼會', '為什麼', '為甚麼', '為何', '怎麼樣', '怎麼會', '怎麼', '怎樣', '如何', '是什麼', '是甚麼', '什麼時候', '什麼', '甚麼', '是誰', '哪一個', '哪個', '哪裡', '哪些', '多少', '有沒有', '是不是', '請問', '我想知道', '想知道', '告訴我', '嗎', '呢', '吧', '啊', '呀', '會', '的', '了']
   .sort((a, b) => b.length - a.length);
@@ -177,7 +178,7 @@ function relevant(h: Hit, terms: string[]): boolean {
   });
 }
 
-/** 學習模式搜尋：① 原字串 ② 拿掉問句用字後的整串 ③ 關鍵詞各自比對再合併排序；每一步都過「夠不夠像」的門檻，前面有結果就不往下 */
+/** 卡片搜尋：① 原字串 ② 拿掉問句用字後的整串 ③ 關鍵詞各自比對再合併排序；每一步都過「夠不夠像」的門檻，前面有結果就不往下 */
 export function learnSearch(search: ReturnType<typeof createSearch>, raw: string): Hit[] {
   const q = raw.trim();
   if (!q) return [];
@@ -196,4 +197,35 @@ export function learnSearch(search: ReturnType<typeof createSearch>, raw: string
     if (m) { m.n++; m.hit.score = Math.min(m.hit.score, h.score); m.hit.exact = m.hit.exact || h.exact; m.hit.highlights.push(...h.highlights); } else merged.set(h.card.id, { hit: { ...h, highlights: [...h.highlights] }, n: 1 });
   }
   return [...merged.values()].sort((a, b) => b.n - a.n || Number(!!b.hit.exact) - Number(!!a.hit.exact) || a.hit.score - b.hit.score || a.hit.card.time.start - b.hit.card.time.start).map((x) => x.hit);
+}
+
+// ---- 兩個模式共用的搜尋：一次找課、故事線與專題、卡片（全部）、標籤路徑。結果畫面在 components/SearchResults.tsx ----
+export interface PathResult { kind: 'story' | 'dive'; id: string; title: string; question: string }
+export interface AllHits {
+  converted: string; year: number | null; /** 畫面高亮用的詞 */ terms: string[];
+  units: Unit[]; paths: PathResult[]; cards: Hit[]; topics: { name: string; n: number }[];
+}
+export function searchAll(index: Index, search: ReturnType<typeof createSearch>, raw: string): AllHits {
+  const q = raw.trim();
+  if (!q) return { converted: '', year: null, terms: [], units: [], paths: [], cards: [], topics: [] };
+  const converted = toTrad(q), year = parseYear(converted), kws = learnKeywords(q);
+  const cards = learnSearch(search, q);
+  // 課、故事、專題：標題與問題裡有搜尋詞，或收了最相關的那幾張卡（年份搜尋只看文字）
+  const best = year === null ? cards.filter((h) => h.exact).slice(0, 3).map((h) => h.card.id) : [];
+  const score = (title: string, question: string, ids: () => string[]) => {
+    const text = kws.reduce((n, t) => n + (title.includes(t) ? 3 : 0) + (question.includes(t) ? 1 : 0), 0);
+    const own = best.length ? ids() : [];
+    return text + best.reduce((n, id, i) => n + (own.includes(id) ? [6, 3, 2][i] : 0), 0);
+  };
+  const rank = <T,>(list: { x: T; n: number }[], max: number) => list.filter((a) => a.n > 0).sort((a, b) => b.n - a.n).slice(0, max).map((a) => a.x);
+  const units = rank(index.units.map((u) => ({ x: u, n: score(u.title, u.mystery, () => unitCards(u)) })), 8);
+  const paths = rank([
+    ...(index.storylines ?? []).map((s) => ({ x: { kind: 'story', id: s.id, title: s.title, question: s.question } as PathResult, n: score(s.title, s.question, () => s.stops.map((x) => x.id)) })),
+    ...(index.dives ?? []).map((d) => ({ x: { kind: 'dive', id: d.id, title: d.title, question: d.question } as PathResult, n: score(d.title, d.question, () => d.cards) })),
+  ], 6);
+  const all = (index.topicLayers ?? []).flatMap((l) => l.topics);
+  const names = all.map((t) => t.name);
+  const topics = [...new Set([...matchTopics(names, q), ...kws.flatMap((k) => matchTopics(names, k))])].slice(0, 4)
+    .map((name) => ({ name, n: all.find((t) => t.name === name)!.cards.length }));
+  return { converted, year, terms: [...new Set([converted, ...kws])], units, paths, cards, topics };
 }

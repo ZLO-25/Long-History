@@ -8,10 +8,12 @@ import './images.css';
 // 授權只顯示學生看得懂的短名稱（公有領域／CC0／CC BY-SA 4.0）；查核日期與 Commons 模板代號留在滑鼠提示與 docs 的查核紀錄
 const licenseShort = (s: string) => s.replace(/[（(].*$/, '').trim().replace(/^Public domain$/i, '公有領域') + (/署名/.test(s) ? '，使用時須標示作者' : '');
 
+const KIND_PREFIX = { 當時: '當時留下的', 後世: '後人想像畫的', 今貌: '今天的樣子' };
+
 function Credit({ im }: { im: CardImage }) {
   return (
     <figcaption>
-      <span className="img-caption">{im.caption}</span>
+      <span className="img-caption">{im.kind && KIND_PREFIX[im.kind] && <b className="img-kind">{KIND_PREFIX[im.kind]}：</b>}{im.caption}</span>
       <span className="img-credit muted small">{im.title}・{im.creator}・{im.year}{im.holder ? `・${im.holder}` : ''}・<span className="img-src" title={im.license}><a href={im.page} target="_blank" rel="noreferrer">Wikimedia Commons ↗</a>（{licenseShort(im.license)}）</span></span>
     </figcaption>
   );
@@ -65,14 +67,15 @@ function Lightbox({ im, onClose }: { im: CardImage; onClose: () => void }) {
   );
 }
 
-// 效能：圖還沒載入就照原圖比例留好位置（最高 300px、精簡版 200px，也不放大超過原圖），載入後版面不會往下跳
-function Img({ im, max }: { im: CardImage; max: number }) {
+// 效能：圖還沒載入就照原圖比例留好位置（卡片頁大圖最高 360px、課裡 200px、其他 300px，也不放大超過原圖），載入後版面不會往下跳
+function Img({ im, max, hero }: { im: CardImage; max: number; hero?: boolean }) {
   const [bad, setBad] = useState(false);
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   // 圖載不到（Commons 暫時擋掉或離線）：不顯示破圖圖示，改成一句說明＋原圖連結
   if (bad) return <a className="img-missing" href={im.page} target="_blank" rel="noreferrer">🖼 圖片暫時載不到。到 Wikimedia Commons 看「{im.title}」↗</a>;
-  const box = im.w && im.h ? { aspectRatio: `${im.w} / ${im.h}`, width: `min(100%, ${Math.round((max * im.w) / im.h)}px, ${im.w}px)` } : undefined;
+  // 大圖（卡片頁頂端）：滿欄寬、最高 max，整張圖不裁切
+  const box = im.w && im.h ? { aspectRatio: `${im.w} / ${im.h}`, ...(hero ? { width: '100%', maxHeight: max } : { width: `min(100%, ${Math.round((max * im.w) / im.h)}px, ${im.w}px)` }) } : undefined;
   const close = () => { setOpen(false); requestAnimationFrame(() => trigger.current?.focus()); };
   return (
     <>
@@ -84,13 +87,13 @@ function Img({ im, max }: { im: CardImage; max: number }) {
   );
 }
 
-export function CardImages({ images, compact }: { images: CardImage[]; compact?: boolean }) {
+export function CardImages({ images, compact, hero }: { images: CardImage[]; compact?: boolean; hero?: boolean }) {
   if (!images?.length) return null;
   const [first, ...rest] = images;
   return (
-    <div className={`card-images ${compact ? 'compact' : ''}`}>
+    <div className={`card-images ${compact ? 'compact' : ''} ${hero ? 'hero' : ''}`}>
       <figure className="card-img">
-        <Img im={first} max={compact ? 200 : 300} />
+        <Img im={first} max={compact ? 200 : hero ? 360 : 300} hero={hero} />
         <Credit im={first} />
       </figure>
       {rest.length > 0 && (

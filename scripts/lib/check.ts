@@ -125,6 +125,7 @@ export function checkCards(
     if (!im?.url || !/^https:\/\/upload\.wikimedia\.org\//.test(String(im.url))) err(`images[${i}].url 要是 upload.wikimedia.org 的直接圖檔網址`);
     if (!im?.page || !/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(String(im.page))) err(`images[${i}].page 要是 Commons 的 File: 頁面網址`);
     for (const k of ['title', 'creator', 'year', 'license', 'caption']) if (!im?.[k]) err(`images[${i}] 缺 ${k}`);
+    if (im?.kind != null && !['當時', '後世', '今貌'].includes(String(im.kind))) err(`images[${i}].kind 只能是 當時／後世／今貌（目前「${im.kind}」）`);
     if (im?.license && !/public domain|公有領域|CC0|CC[ -]BY/i.test(String(im.license))) err(`images[${i}].license 只接受公有領域或 CC（目前「${im.license}」）`);
   });
 

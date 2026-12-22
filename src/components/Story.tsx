@@ -22,9 +22,6 @@ const REL_CLASS: Record<CauseRel, string> = { 直接引發: 'r-trigger', 促成:
 interface OpenProps {
   index: Index;
   onOpen: (id: string) => void;
-  /** 學習模式：只有學習卡能在這裡打開，其他卡改成連到研究模式 */
-  canOpen?: (c: Card) => boolean;
-  researchHref?: (id: string) => string;
 }
 
 const byIdOf = (index: Index) => {
@@ -35,14 +32,11 @@ const byIdOf = (index: Index) => {
   return map;
 };
 
-/** 一張卡的名稱按鈕：能打開就打開，學習模式打不開的連到研究模式，沒有卡的灰字 */
-function CardRef({ id, name, index, onOpen, canOpen, researchHref, year = true }: OpenProps & { id: string | null; name?: string; year?: boolean }) {
+/** 一張卡的名稱按鈕；沒有卡的灰字 */
+function CardRef({ id, name, index, onOpen, year = true }: OpenProps & { id: string | null; name?: string; year?: boolean }) {
   const c = id ? byIdOf(index).get(id) : undefined;
   if (!c) return <span className="cr-none" title="資料庫還沒有這張卡">{name || id}<small>（尚無卡片）</small></span>;
   const label = <><span aria-hidden>{TYPE_ICON[c.type]}</span> {c.name}{year && <small className="cr-year">{fmtRange(c.time.start, c.time.end)}</small>}</>;
-  if (canOpen && !canOpen(c)) {
-    return researchHref ? <a className="cr-link off" href={researchHref(c.id)} title="這張卡還不在學習模式，到研究模式看">{label}<small>↗ 研究模式</small></a> : <span className="cr-link off">{label}</span>;
-  }
   return <button className="cr-link" style={{ borderColor: TYPE_COLOR[c.type] }} onClick={() => onOpen(c.id)}>{label}</button>;
 }
 
@@ -56,7 +50,7 @@ export function RelChip({ rel }: { rel: CauseRel }) {
 }
 
 /** 從哪裡來／往哪裡去 */
-export function CauseList({ card, side, index, onOpen, canOpen, researchHref, compact }: OpenProps & { card: Card; side: 'causes' | 'effects'; compact?: boolean }) {
+export function CauseList({ card, side, index, onOpen, compact }: OpenProps & { card: Card; side: 'causes' | 'effects'; compact?: boolean }) {
   const list: CauseLink[] = (side === 'causes' ? card.causes : card.effects) ?? [];
   if (!list.length) return null;
   // 依時間排列（尚無卡片的灰字已由 validate 禁止，這裡的排序只是保險）
@@ -71,8 +65,8 @@ export function CauseList({ card, side, index, onOpen, canOpen, researchHref, co
   const item = (x: CauseLink, i: number) => (
     <li key={i}>
       <div className="ce-line">
-        {isCause ? <><CardRef id={x.id} name={x.name} index={index} onOpen={onOpen} canOpen={canOpen} researchHref={researchHref} /><span className="ce-rel"><RelChip rel={x.rel} /><span className="ce-arrow" aria-hidden>→ 本卡</span></span></>
-          : <><span className="ce-rel"><span className="ce-arrow" aria-hidden>本卡 →</span><RelChip rel={x.rel} /></span><CardRef id={x.id} name={x.name} index={index} onOpen={onOpen} canOpen={canOpen} researchHref={researchHref} /></>}
+        {isCause ? <><CardRef id={x.id} name={x.name} index={index} onOpen={onOpen} /><span className="ce-rel"><RelChip rel={x.rel} /><span className="ce-arrow" aria-hidden>→ 本卡</span></span></>
+          : <><span className="ce-rel"><span className="ce-arrow" aria-hidden>本卡 →</span><RelChip rel={x.rel} /></span><CardRef id={x.id} name={x.name} index={index} onOpen={onOpen} /></>}
         {x.disputed && <span className="badge dispute" title="史家對這個因果看法不一">史家看法不一</span>}
       </div>
       <p className="ce-why">{x.why}<Sources list={x.sources} /></p>
@@ -124,7 +118,7 @@ interface PathNavProps extends OpenProps {
   onDive?: (id: string) => void;
 }
 
-export function PathNav({ card, index, onOpen, canOpen, researchHref, onUnit, unitHref, onStory, hereUnit, onDive }: PathNavProps) {
+export function PathNav({ card, index, onOpen, onUnit, unitHref, onStory, hereUnit, onDive }: PathNavProps) {
   const hits = pathsOf(index, card.id).filter((h) => !(h.kind === 'unit' && h.id === hereUnit));
   const dives = onDive ? (index.dives ?? []).filter((d) => d.cards.includes(card.id)) : [];
   if (!hits.length && !dives.length) return null;
@@ -133,7 +127,6 @@ export function PathNav({ card, index, onOpen, canOpen, researchHref, onUnit, un
     const c = byIdOf(index).get(id);
     if (!c) return null;
     const label = dir === 'prev' ? <>◀ 上一站：{c.name}</> : <>下一站：{c.name} ▶</>;
-    if (canOpen && !canOpen(c)) return researchHref ? <a className={`pn-step ${dir}`} href={researchHref(id)}>{label}</a> : null;
     return <button className={`pn-step ${dir}`} onClick={() => onOpen(id)}>{label}</button>;
   };
   // 學習單元和故事線的上一站／下一站常常一樣：一樣的只畫一組按鈕，手機上才不會又高又重複
@@ -206,7 +199,7 @@ interface StoryViewProps extends OpenProps {
   recallApi?: { saved: (storyId: string) => Record<string, RecallRec>; save: (storyId: string, i: number, rec: RecallRec | null) => void };
 }
 
-export function StorylineView({ id, index, currentId, onOpen, onAll, canOpen, researchHref, read, onMap, onStory, onDive, recallApi }: StoryViewProps) {
+export function StorylineView({ id, index, currentId, onOpen, onAll, read, onMap, onStory, onDive, recallApi }: StoryViewProps) {
   const s = findStory(index, id);
   // 故事閱讀頁（?read=1）：全螢幕蓋在上面；關掉回到這一頁
   const [reading, setReading] = useState(() => !!s?.read && wantsRead(id));
@@ -277,7 +270,7 @@ export function StorylineView({ id, index, currentId, onOpen, onAll, canOpen, re
           </div>
         );
       })()}
-      {reading && s.read && <StoryReader story={s} index={index} onClose={closeRead} onOpen={openFromRead} canOpen={canOpen} researchHref={researchHref} onStory={onStory} onDive={dive ? diveFromRead : undefined} recall={recallApi ? { saved: recallApi.saved(s.id), save: (i, r) => recallApi.save(s.id, i, r) } : undefined} />}
+      {reading && s.read && <StoryReader story={s} index={index} onClose={closeRead} onOpen={openFromRead} onStory={onStory} onDive={dive ? diveFromRead : undefined} recall={recallApi ? { saved: recallApi.saved(s.id), save: (i, r) => recallApi.save(s.id, i, r) } : undefined} />}
       {s.read && <h3 className="sv-walk">一站一站看因果<small>每兩站之間說明「怎麼造成的」</small></h3>}
       <p className="muted small">{s.stops.length} 站{first && last && `・${fmtRange(first.time.start, last.time.end)}`}・每兩站之間的說明，就是兩張卡之間的前因／後果關係。{onMap && <button className="link" onClick={onMap}>在地圖上看</button>}</p>
       <ol className="sv-line">
@@ -289,7 +282,7 @@ export function StorylineView({ id, index, currentId, onOpen, onAll, canOpen, re
               <div className="sv-station">
                 <span className="sv-dot" style={{ borderColor: TYPE_COLOR[c.type] }}>{i + 1}</span>
                 <div className="sv-card">
-                  <CardRef id={c.id} index={index} onOpen={onOpen} canOpen={canOpen} researchHref={researchHref} />
+                  <CardRef id={c.id} index={index} onOpen={onOpen} />
                   {c.learn?.why_care && <p className="sv-why muted small">{c.learn.why_care.replace(/\[s\d+\]/g, '')}</p>}
                 </div>
               </div>

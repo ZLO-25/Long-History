@@ -27,9 +27,9 @@ const fs = require('fs');
   // 研究模式（桌機）
   const p = await b.newPage({ viewport: { width: 1280, height: 800 } }); watch(p);
   await p.goto(base + '?card=finance-antwerp-bourse', { waitUntil: 'networkidle' }); await p.waitForTimeout(600);
-  const chips = await p.$$eval('.card-detail .topic-chips .chip.topic', (es) => es.map((e) => e.textContent));
+  const chips = await p.$$eval('.card-page .topic-chips .chip.topic', (es) => es.map((e) => e.textContent));
   ok(chips.some((t) => t.startsWith('#交易所')), `研究模式卡片有 #交易所（${chips.join(' ')}）`);
-  await p.click('.card-detail .topic-chips .chip.topic >> text=#交易所'); await p.waitForTimeout(1500);
+  await p.click('.card-page .topic-chips .chip.topic >> text=#交易所'); await p.waitForTimeout(1500);
   const ex = topics.find((t) => t.name === '交易所');
   const items = await p.$$eval('.topic-view .tv-list li', (es) => es.map((e) => e.querySelector('.tv-nm').textContent));
   ok(items.length === ex.cards.length, `#交易所 路徑列出 ${items.length} 張卡（資料 ${ex.cards.length}）`);
@@ -42,7 +42,7 @@ const fs = require('fs');
   ok(dim[1] > 0 && dim[1] < dim[0], `時間軸只亮路徑上的卡（${dim[0] - dim[1]} 亮／${dim[0]}）`);
   await p.screenshot({ path: `${out}/research-topic-1280.png` });
   await p.click('.topic-view .tv-list li:nth-child(4) .tv-item'); await p.waitForTimeout(500);
-  ok((await p.textContent('.card-detail h2')).includes('紐約證券交易所'), '從路徑點第 4 張打開紐約證交所');
+  ok((await p.textContent('.card-page h2')).includes('紐約證券交易所'), '從路徑點第 4 張打開紐約證交所');
   await p.click('.panel-nav .back'); await p.waitForTimeout(400);
   ok(!!(await p.$('.topic-view')), '← 返回 回到路徑頁');
   // 全部標籤頁
@@ -52,7 +52,7 @@ const fs = require('fs');
   await p.fill('.ti-filter', '銀行'); await p.waitForTimeout(200);
   ok((await p.$$eval('.topic-index .ti-chips .chip.topic', (es) => es.map((e) => e.textContent))).some((t) => t.startsWith('#銀行')), '標籤頁打「銀行」篩得出 #銀行與借貸');
   // 搜尋推薦標籤
-  await p.fill('.top .search', '交易所'); await p.waitForTimeout(400);
+  await p.fill('.top .search', '交易所'); await p.waitForSelector('.topic-suggest .chip.topic', { timeout: 8000 }).catch(() => {});
   ok(!!(await p.$('.topic-suggest .chip.topic >> text=#交易所')), '研究模式搜尋「交易所」會推薦 #交易所');
   // 每個主題都打得開
   let bad = [];
@@ -71,10 +71,9 @@ const fs = require('fs');
   ok(!!(await l.$('.lcard .topic-chips .chip.topic >> text=#交易所')), '學習卡片有 #交易所');
   await l.click('.lcard .topic-chips .chip.topic >> text=#交易所'); await l.waitForTimeout(1200);
   ok(l.url().includes('topic='), `學習模式網址記住主題（${decodeURIComponent(l.url().split('?')[1])}）`);
-  const off = await l.$$eval('.topic-view .tv-list li.off a', (es) => es.map((e) => e.getAttribute('href')));
-  const nonLearn = ex.cards.filter((id) => !byId.get(id).learn).length;
-  ok(off.length === nonLearn && off.every((h) => h.includes('mode=research')), `沒有學習版的卡改連研究模式（${off.length} 張）`);
-  ok(/你讀過/.test(await l.textContent('.tv-meta')), '顯示「你讀過 n／m」');
+  const openable = await l.$$eval('.topic-view .tv-list li button.tv-item', (es) => es.length);
+  ok(openable === ex.cards.length && !(await l.$('.topic-view .tv-list li.off')), `路徑上每張卡都能直接打開（${openable}／${ex.cards.length}）`);
+  ok(new RegExp(`你讀過 \\d+／${ex.cards.length}`).test(await l.textContent('.tv-meta')), '顯示「你讀過 n／m」，m 是路徑上全部的卡');
   await l.screenshot({ path: `${out}/learn-topic-1280.png` });
   await l.goto(base + '?mode=learn', { waitUntil: 'networkidle' }); await l.waitForTimeout(500);
   ok(!!(await l.$('.home-entries .entry >> text=#標籤')), '學習首頁有「#標籤」入口卡');

@@ -109,7 +109,7 @@ const cards = raw.filter((c) => c.fm?.id).map((c) => {
     // 人物卡（深入專題）：person 區塊與人際關係；關係的來源解析成可點的連結
     person: type === 'person' && f.person ? { role: String(f.person.role ?? ''), faction: f.person.faction ? String(f.person.faction) : undefined, name_romaji: String(f.person.name_romaji ?? '') } : null,
     relations: (Array.isArray(f.relations) ? f.relations : []).map((r: any) => ({ id: r.id, kind: r.kind, from: r.from, to: r.to, note: r.note, sources: (r.src ?? []).map((sid: string) => { const s = (f.sources ?? []).find((y: any) => y.id === sid); return s ? { card: f.id, id: sid, title: s.title, url: s.url } : null; }).filter(Boolean) })),
-    images: (Array.isArray(f.images) ? f.images : []).map((im: any) => ({ ...imgSize(im.page), url: im.url, page: im.page, title: String(im.title), creator: String(im.creator), year: String(im.year), holder: im.holder ? String(im.holder) : undefined, license: String(im.license), caption: String(im.caption) })),
+    images: (Array.isArray(f.images) ? f.images : []).map((im: any) => ({ ...imgSize(im.page), url: im.url, page: im.page, title: String(im.title), creator: String(im.creator), year: String(im.year), holder: im.holder ? String(im.holder) : undefined, license: String(im.license), caption: String(im.caption), kind: im.kind ? String(im.kind) : undefined })),
     file: c.file,
     issues: issues.filter((i) => i.file === c.file).map((i) => ({ level: i.level, msg: i.msg })),
     backlinks: [] as string[],
@@ -197,7 +197,8 @@ const index = {
   econ: buildEcon(loadEcon()),
   chains: buildChains(loadChains(), raw, routes),
   today: buildToday(loadToday(), routes),
-  histories,
+  // n＝這個史有幾張卡（首頁與「依地區與主題」顯示；home.json 和 index.json 要一致）
+  histories: histories.map((h: any) => ({ ...h, n: cards.filter((c: any) => h.all || c.learn?.histories.includes(h.id)).length })),
   storylines: buildStorylines(loadStorylines(), edges, cards).map((l) => {
     const raw: any = loadStorylines().find((x) => x.id === l.id);
     return { ...l, read: storyMeta.get(l.id) ?? null, ...(raw?.level ? { level: raw.level } : {}), ...(raw?.curriculum?.length ? { curriculum: raw.curriculum } : {}) };
@@ -289,7 +290,7 @@ fs.writeFileSync(path.join(ROOT, 'public', 'index.json'), JSON.stringify({ ...in
   const learnIds = new Set(cards.filter((c: any) => c.learn).map((c: any) => c.id));
   const homeData = {
     generated: index.generated,
-    histories: (index.histories as any[]).map((h) => ({ ...h, n: cards.filter((c: any) => c.learn && (h.all || c.learn.histories.includes(h.id))).length })),
+    histories: index.histories,
     units: (index.units as any[]).map((u) => ({ id: u.id, title: u.title, histories: u.histories, mystery: u.mystery, minutes: u.minutes, minutes_must: u.minutes_must, minutes_all: u.minutes_all, nsteps: u.steps.length, level: u.level, curriculum: u.curriculum })),
     coverage: (index as any).coverage,
     storylines: (index.storylines as any[]).map((s) => ({ id: s.id, title: s.title, question: s.question, read: s.read ?? null, ...(s.dive ? { dive: s.dive } : {}), stops: s.stops.map((x: any) => x.id), level: s.level, curriculum: s.curriculum })),

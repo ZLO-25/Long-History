@@ -78,7 +78,8 @@ export function LearnTimeline({ cards: cardsIn, history, year, setYear, selected
   const zoomTo = (a: number, b: number, name: string | null = null) => { (svgRef.current as any)?.__zoom_to?.(a, b); setEraSel(name); };
   const goEra = (name: string, a: number, b: number) => { zoomTo(a, b, name); if (year < a || year > b) setYear(a); };
 
-  const laneOf = (c: Card): Lane => c.learn!.track;
+  // 沒有學習版的卡沒有 learn.track，依文明分軌（規則同 scripts/lib/learn.ts learnTrack）
+  const laneOf = (c: Card): Lane => c.learn?.track ?? (c.civPaths.some((p) => p.startsWith('東亞/臺灣')) ? '臺灣' : c.civPaths.some((p) => p.startsWith('東亞/')) ? '東亞' : '世界');
   const mainCards = cards.filter((c) => inHistory(c) && (main === '專題' ? true : laneOf(c) === main) && (main !== '專題' || (history?.theme ?? []).includes(c.type)));
   const overview = t.k < 1.6 && mainCards.length > 6;
 

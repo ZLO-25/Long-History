@@ -6,7 +6,6 @@ const isZh = (s: Source) => /[一-鿿]/.test(s.title.replace(/—.*$/, '')) && !
 export const tierOrder = (a: Source, b: Source) =>
   Number(isZh(b)) - Number(isZh(a)) || (TIER_RANK[a.tier ?? '通論'] ?? 9) - (TIER_RANK[b.tier ?? '通論'] ?? 9);
 
-export const learnCards = (index: Index) => index.cards.filter((c) => c.learn);
 export const inHistory = (c: Card, h: History | null) => !h || h.all || !!c.learn?.histories.includes(h.id);
 export const unitsOf = (index: Index, h: History | null) =>
   index.units.filter((u) => !h || h.all || u.histories.some((x) => x === h.id || x === h.name));

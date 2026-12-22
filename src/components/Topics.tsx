@@ -26,14 +26,14 @@ export function topicMarks(index: Index, name: string, allowed?: (c: Card) => bo
 }
 
 /** 卡片上的主題標籤列 */
-export function TopicChips({ card, index, onTopic, label = true, count }: { card: Card; index: Index; onTopic: (name: string) => void; label?: boolean; count?: (t: Topic) => number }) {
+export function TopicChips({ card, index, onTopic, label = true }: { card: Card; index: Index; onTopic: (name: string) => void; label?: boolean }) {
   if (!card.topics?.length) return null;
   return (
     <div className="topic-chips">
       {label && <span className="tc-label">#標籤<small>（點了看歷史路徑）</small></span>}
       {card.topics.map((t) => {
         const ft = findTopic(index, t)?.topic;
-        const n = ft ? (count ? count(ft) : ft.cards.length) : 0;
+        const n = ft?.cards.length ?? 0;
         return (
           <button key={t} className="chip topic" onClick={() => onTopic(t)} title={`看「${t}」的歷史路徑：共 ${n} 張卡，依年代排列`}>
             #{t}<small>{n}</small>
@@ -47,15 +47,13 @@ export function TopicChips({ card, index, onTopic, label = true, count }: { card
 interface ViewProps {
   index: Index; name: string; currentId?: string | null;
   onOpen: (id: string) => void; onTopic: (name: string) => void; onAll: () => void;
-  /** 學習模式：只有通過查核的學習卡能在這裡打開，其他卡改成「到研究模式看」 */
-  canOpen?: (c: Card) => boolean; researchHref?: (id: string) => string;
   read?: (id: string) => boolean;
   /** 手機：地圖在另一個分頁，給一顆「在地圖上看」 */
   onMap?: () => void;
 }
 
 /** 某個主題的歷史路徑：白話定義、怎麼讀、依年代排的卡片 */
-export function TopicView({ index, name, currentId, onOpen, onTopic, onAll, canOpen, researchHref, read, onMap }: ViewProps) {
+export function TopicView({ index, name, currentId, onOpen, onTopic, onAll, read, onMap }: ViewProps) {
   const found = findTopic(index, name);
   const byId = useMemo(() => new Map(index.cards.map((c) => [c.id, c])), [index]);
   if (!found) return <div className="topic-view"><p>找不到主題「{name}」。</p><button className="link" onClick={onAll}>看全部 #標籤</button></div>;
@@ -64,13 +62,12 @@ export function TopicView({ index, name, currentId, onOpen, onTopic, onAll, canO
   const first = list[0], last = list[list.length - 1];
   const span = first && last ? fmtRange(first.time.start, Math.max(...list.map((c) => c.time.end))) : '';
   const readN = read ? list.filter((c) => read(c.id)).length : 0;
-  const openable = canOpen ? list.filter(canOpen).length : list.length;
   return (
     <article className="topic-view">
       <div className="tv-crumb"><button className="link" onClick={onAll}>#標籤</button> › {layer.icon} {layer.name}</div>
       <h2 className="tv-title">#{t.name}</h2>
       <p className="tv-plain">{t.plain}</p>
-      <p className="tv-meta">{list.length} 張卡・{span}{read && <> ・你讀過 <b>{readN}</b>／{openable}</>}
+      <p className="tv-meta">{list.length} 張卡・{span}{read && <> ・你讀過 <b>{readN}</b>／{list.length}</>}
         {onMap && <button className="btn sm tv-map" onClick={onMap}>🗺 在地圖上看</button>}</p>
       {t.path && (
         <section className="tv-path">
@@ -78,10 +75,9 @@ export function TopicView({ index, name, currentId, onOpen, onTopic, onAll, canO
           <p>{t.path}</p>
         </section>
       )}
-      <h3 className="tv-h">依年代排列{canOpen && openable < list.length && <span className="muted small">（灰色的卡目前只在研究模式）</span>}</h3>
+      <h3 className="tv-h">依年代排列</h3>
       <ol className="tv-list">
         {list.map((c, i) => {
-          const ok = !canOpen || canOpen(c);
           const cur = c.id === currentId;
           const body = (
             <>
@@ -92,9 +88,8 @@ export function TopicView({ index, name, currentId, onOpen, onTopic, onAll, canO
             </>
           );
           return (
-            <li key={c.id} className={`${cur ? 'cur' : ''} ${ok ? '' : 'off'}`}>
-              {ok ? <button className="tv-item" onClick={() => onOpen(c.id)}>{body}</button>
-                : <a className="tv-item" href={researchHref?.(c.id)} target="_blank" rel="noopener" title="這張卡還沒做成學習版，會在新分頁用研究模式打開">{body}<span className="tv-ext">研究模式 ↗</span></a>}
+            <li key={c.id} className={cur ? 'cur' : ''}>
+              <button className="tv-item" onClick={() => onOpen(c.id)}>{body}</button>
             </li>
           );
         })}
@@ -110,7 +105,7 @@ export function TopicView({ index, name, currentId, onOpen, onTopic, onAll, canO
 }
 
 /** 全部主題標籤：依層面分組，可以打字篩選 */
-export function TopicIndex({ index, onTopic, count }: { index: Index; onTopic: (name: string) => void; count?: (t: Topic) => number }) {
+export function TopicIndex({ index, onTopic }: { index: Index; onTopic: (name: string) => void }) {
   const [q, setQ] = useState('');
   const qq = q.trim();
   const layers = (index.topicLayers ?? []).map((l) => ({ ...l, topics: l.topics.filter((t) => !qq || t.name.includes(qq) || t.plain.includes(qq)) })).filter((l) => l.topics.length);
@@ -125,7 +120,7 @@ export function TopicIndex({ index, onTopic, count }: { index: Index; onTopic: (
           <div className="ti-chips">
             {l.topics.map((t) => (
               <button key={t.name} className="chip topic big" onClick={() => onTopic(t.name)} title={t.plain}>
-                #{t.name}<small>{count ? count(t) : t.n ?? t.cards.length}</small>
+                #{t.name}<small>{t.n ?? t.cards.length}</small>
               </button>
             ))}
           </div>

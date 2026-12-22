@@ -29,16 +29,15 @@ export function RelChipKind({ kind, mine }: { kind: RelationKind; mine: boolean 
   return <span className={`kind-chip ${KIND_CLASS[kind] ?? ''}`}>{label}</span>;
 }
 
-interface Props { card: Card; index: Index; onOpen: (id: string) => void; onPlace?: (key: string) => void; canOpen?: (c: Card) => boolean; researchHref?: (id: string) => string; compact?: boolean }
+interface Props { card: Card; index: Index; onOpen: (id: string) => void; onPlace?: (key: string) => void; compact?: boolean }
 
-export function PersonBlock({ card: c, index, onOpen, onPlace, canOpen, researchHref, compact }: Props) {
+export function PersonBlock({ card: c, index, onOpen, onPlace, compact }: Props) {
   if (c.type !== 'person') return null;
   const P = c.person;
   const path = [...c.place.locations].filter((l) => typeof l.year === 'number').sort((a, b) => a.year! - b.year!);
   const rels = relationsOf(index, c);
   const openBtn = (o: Card) => {
     const label = <>{o.name.replace(/（.*$/, '')}<small>{fmtYear(o.time.start)}–{fmtYear(o.time.end)}</small></>;
-    if (canOpen && !canOpen(o)) return researchHref ? <a className="pr-name off" href={researchHref(o.id)}>{label}<small>↗ 研究模式</small></a> : <span className="pr-name off">{label}</span>;
     return <button className="pr-name" style={{ borderColor: TYPE_COLOR.person }} onClick={() => onOpen(o.id)}>{label}</button>;
   };
   return (

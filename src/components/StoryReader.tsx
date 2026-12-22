@@ -149,17 +149,16 @@ function RecallItem({ i, q, a, rec, reveal, rate, label }: RecallProps) {
 
 interface BodyProps {
   doc: StoryDoc; byId: Map<string, Card>; stopNo: Map<string, number>; pm: PlaceMatch | null;
-  canOpen?: (c: Card) => boolean; researchHref?: (id: string) => string; onOpen: (id: string) => void;
+  onOpen: (id: string) => void;
   rec: Record<string, RecallRec>; reveal: (i: number) => void; rate: (i: number, v: 0 | 1 | 2) => void;
 }
 /** 全文各節：捲動時工具列與進度一直在變，這一塊用 memo 擋住，不跟著重畫 */
-const StoryBody = memo(function StoryBody({ doc, byId, stopNo, pm, canOpen, researchHref, onOpen, rec, reveal, rate }: BodyProps) {
+const StoryBody = memo(function StoryBody({ doc, byId, stopNo, pm, onOpen, rec, reveal, rate }: BodyProps) {
   const plan = useMemo(() => quizPlan(doc.sections.length, doc.recall?.length ?? 0), [doc]);
   const stopChip = (id: string) => {
     const c = byId.get(id);
     if (!c) return null;
     const label = <><b className="sr-stop-n">{stopNo.get(id)}</b><span aria-hidden>{TYPE_ICON[c.type]}</span> {c.name}<small>{fmtRange(c.time.start, c.time.end)}</small></>;
-    if (canOpen && !canOpen(c)) return researchHref ? <a key={id} className="sr-stop off" href={researchHref(id)} title="這張卡還不在學習模式，到研究模式看">{label}<small>↗</small></a> : <span key={id} className="sr-stop off">{label}</span>;
     return <button key={id} className="sr-stop" style={{ borderLeftColor: TYPE_COLOR[c.type] }} onClick={() => onOpen(id)} title="打開這張卡看完整內容與來源（之後可以回來接著讀）">{label}</button>;
   };
   return <>{doc.sections.map((s, i) => (
@@ -225,8 +224,6 @@ interface ReaderProps {
   onClose: () => void;
   /** 打開某一站的卡片（會離開閱讀頁；回來時接著讀） */
   onOpen: (id: string) => void;
-  canOpen?: (c: Card) => boolean;
-  researchHref?: (id: string) => string;
   onStory?: (id: string) => void;
   onDive?: (id: string) => void;
   /** 學習模式：考考自己的作答存進學習進度（saved＝這篇故事已存的；save＝存一題，null＝清掉）。研究模式沒給，閱讀頁自己讀寫 localStorage */
@@ -237,7 +234,7 @@ const SIZES = ['s', 'm', 'l', 'xl'] as const;
 const SIZE_NAME = ['小', '中', '大', '特大'];
 const year = (y: number) => (y < 0 ? `前 ${-y}` : `${y}`);
 
-export function StoryReader({ story, index, onClose, onOpen, canOpen, researchHref, onStory, onDive, recall }: ReaderProps) {
+export function StoryReader({ story, index, onClose, onOpen, onStory, onDive, recall }: ReaderProps) {
   const [doc, setDoc] = useState<StoryDoc | null>(null);
   const [failed, setFailed] = useState(false);
   const [size, setSize] = useState(() => { const raw = lsGet(SIZE_KEY), v = Number(raw); return raw !== null && raw !== '' && v >= 0 && v <= 3 && Number.isInteger(v) ? v : 1; });
@@ -620,7 +617,7 @@ export function StoryReader({ story, index, onClose, onOpen, canOpen, researchHr
         )}
       </div>
 
-      {doc && <StoryBody doc={doc} byId={byId} stopNo={stopNo} pm={pm} canOpen={canOpen} researchHref={researchHref} onOpen={onOpen} rec={rec} reveal={reveal} rate={rate} />}
+      {doc && <StoryBody doc={doc} byId={byId} stopNo={stopNo} pm={pm} onOpen={onOpen} rec={rec} reveal={reveal} rate={rate} />}
 
       {doc && <StoryEnd doc={doc} rec={rec} srcOpen={srcOpen} reveal={reveal} rate={rate} toggleSrc={toggleSrc} onClose={onClose} next={next} onStory={onStory} dive={onDive ? (index.dives ?? []).find((d) => d.id === story.dive) : undefined} onDive={onDive} />}
     </article>

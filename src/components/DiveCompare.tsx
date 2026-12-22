@@ -4,16 +4,15 @@ import type { Card, DiveCompare } from '../types';
 
 interface Props {
   compare: DiveCompare; anchorId: string; byId: Map<string, Card>;
-  onOpen: (id: string) => void; canOpen?: (c: Card) => boolean; researchHref?: (id: string) => string;
+  onOpen: (id: string) => void;
 }
 
-export function DiveCompareSec({ compare, anchorId, byId, onOpen, canOpen, researchHref }: Props) {
+export function DiveCompareSec({ compare, anchorId, byId, onOpen }: Props) {
   const src = new Map(compare.sources.map((s) => [s.id, s]));
   const cardLink = (id: string | null) => {
     const c = id ? byId.get(id) : null;
     if (!c) return null;
     const name = c.name.replace(/（\d.*）$/, '');
-    if (canOpen && !canOpen(c)) return researchHref ? <a className="dv-lg-card off" href={researchHref(c.id)} title="這張卡還不在學習模式，到研究模式看">看卡片：{name}</a> : <span className="dv-lg-card off">{name}</span>;
     return <button className="dv-lg-card" onClick={() => onOpen(c.id)}>看卡片：{name}</button>;
   };
   return (

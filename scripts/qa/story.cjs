@@ -43,23 +43,23 @@ const fs = require('fs');
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } }); watch(p);
   const unitCard = (ix.units.find((u) => u.id === 'unit-taiwan-democracy') ? 'event-228-incident' : null);
   await p.goto(base + '?mode=research&card=event-228-incident', { waitUntil: 'networkidle' }); await p.waitForTimeout(700);
-  ok(!!(await p.$('.card-detail .path-nav .pn-row.unit')), '研究模式卡片顯示所在學習單元');
-  ok(/第 \d+／\d+ 站/.test(await p.textContent('.card-detail .path-nav')), '顯示「第 n／m 站」');
+  ok(!!(await p.$('.card-page .path-nav .pn-row.unit')), '研究模式卡片顯示所在學習單元');
+  ok(/第 \d+／\d+ 站/.test(await p.textContent('.card-page .path-nav')), '顯示「第 n／m 站」');
   const c228 = byId.get('event-228-incident');
-  ok((await p.$$('.card-detail .cause-list.causes > ul > li')).length === c228.causes.length, `「從哪裡來」列出 ${c228.causes.length} 條`);
-  ok((await p.$$('.card-detail .cause-list.effects > ul > li')).length === c228.effects.length, `「往哪裡去」列出 ${c228.effects.length} 條`);
-  ok((await p.$$('.card-detail .cause-list .rel-chip')).length > 0 && (await p.$$('.card-detail .cause-list .ce-src a')).length > 0, '每條有關係標籤與來源連結');
+  ok((await p.$$('.card-page .cause-list.causes > ul > li')).length === c228.causes.length, `「從哪裡來」列出 ${c228.causes.length} 條`);
+  ok((await p.$$('.card-page .cause-list.effects > ul > li')).length === c228.effects.length, `「往哪裡去」列出 ${c228.effects.length} 條`);
+  ok((await p.$$('.card-page .cause-list .rel-chip')).length > 0 && (await p.$$('.card-page .cause-list .ce-src a')).length > 0, '每條有關係標籤與來源連結');
   await p.screenshot({ path: `${out}/research-card-1280.png` });
   // 上一站
-  const prevTxt = await p.textContent('.card-detail .path-nav .pn-step.prev');
-  await p.click('.card-detail .path-nav .pn-step.prev'); await p.waitForTimeout(500);
-  ok(prevTxt.includes((await p.textContent('.card-detail h2')).slice(0, 6)), `按「上一站」打開上一張卡（${(await p.textContent('.card-detail h2'))}）`);
+  const prevTxt = await p.textContent('.card-page .path-nav .pn-step.prev');
+  await p.click('.card-page .path-nav .pn-step.prev'); await p.waitForTimeout(500);
+  ok(prevTxt.includes((await p.textContent('.card-page h2')).slice(0, 6)), `按「上一站」打開上一張卡（${(await p.textContent('.card-page h2'))}）`);
   // 從前因點進去
   await p.goto(base + '?mode=research&card=event-228-incident', { waitUntil: 'networkidle' }); await p.waitForTimeout(500);
   const first = c228.causes.find((x) => x.id);
   if (first) {
-    await p.click('.card-detail .cause-list.causes .cr-link'); await p.waitForTimeout(500);
-    ok(!!(await p.$('.card-detail h2')) && (await p.textContent('.card-detail h2')) !== c228.name, '點「從哪裡來」的卡片打開那張卡');
+    await p.click('.card-page .cause-list.causes .cr-link'); await p.waitForTimeout(500);
+    ok(!!(await p.$('.card-page h2')) && (await p.textContent('.card-page h2')) !== c228.name, '點「從哪裡來」的卡片打開那張卡');
   }
   // 故事線
   if (sl.length) {
@@ -85,7 +85,7 @@ const fs = require('fs');
     // 卡片上顯示它在哪條故事線
     const mid = sl[0].stops[1].id;
     await p.goto(base + '?mode=research&card=' + mid, { waitUntil: 'networkidle' }); await p.waitForTimeout(500);
-    ok(!!(await p.$('.card-detail .path-nav .pn-row.story')), '故事線上的卡顯示「故事線 第 n 站」');
+    ok(!!(await p.$('.card-page .path-nav .pn-row.story')), '故事線上的卡顯示「故事線 第 n 站」');
   }
   await p.close();
 
@@ -95,8 +95,7 @@ const fs = require('fs');
   ok(!!(await l.$('.lcard .path-nav')), '學習卡片顯示所在單元');
   ok(!!(await l.$('.lcard .cause-list.causes')), '學習卡片有「從哪裡來」');
   await l.screenshot({ path: `${out}/learn-card-1280.png` });
-  const offs = await l.$$eval('.lcard .cause-list a.cr-link.off', (es) => es.map((e) => e.getAttribute('href')));
-  ok(offs.every((h) => h.includes('mode=research')), `沒有學習版的卡改連研究模式（${offs.length} 張）`);
+  ok((await l.$$('.lcard .cause-list .cr-link.off')).length === 0, '因果裡的卡片都能直接打開');
   // 單元裡讀卡時，不重複列本單元
   await l.goto(base + '?mode=learn&unit=unit-taiwan-democracy', { waitUntil: 'networkidle' }); await l.waitForTimeout(500);
   if (await l.$('.unit-start, button >> text=開始')) { const st = await l.$('button >> text=開始'); if (st) { await st.click(); await l.waitForTimeout(300); } }

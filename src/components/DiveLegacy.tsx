@@ -4,17 +4,16 @@ import type { Card, DiveLegacy } from '../types';
 
 interface Props {
   legacy: DiveLegacy; diveId: string; byId: Map<string, Card>;
-  onOpen: (id: string) => void; canOpen?: (c: Card) => boolean; researchHref?: (id: string) => string;
+  onOpen: (id: string) => void;
 }
 
-export function DiveLegacySec({ legacy, diveId, byId, onOpen, canOpen, researchHref }: Props) {
+export function DiveLegacySec({ legacy, diveId, byId, onOpen }: Props) {
   const src = new Map(legacy.sources.map((s) => [s.id, s]));
   const tags = [...new Set(legacy.items.map((x) => x.tag))];
   const cardLink = (id: string) => {
     const c = byId.get(id);
     if (!c) return null;
     const name = c.name.replace(/（\d.*）$/, '');
-    if (canOpen && !canOpen(c)) return researchHref ? <a className="dv-lg-card off" href={researchHref(id)} title="這張卡還不在學習模式，到研究模式看">看卡片：{name}</a> : <span className="dv-lg-card off">{name}</span>;
     return <button className="dv-lg-card" onClick={() => onOpen(id)}>看卡片：{name}</button>;
   };
   return (

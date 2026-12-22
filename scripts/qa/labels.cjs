@@ -61,7 +61,7 @@ const CJK = /[㐀-鿿]/, LATIN = /[A-Za-z]/;
   tipCheck('學習模式主題', await sweep(`${base}?mode=learn&topic=${encodeURIComponent('殖民統治')}`));
   await p.goto(`${base}?mode=research&card=building-acropolis`, { waitUntil: 'networkidle' });
   await p.waitForTimeout(1500);
-  const head = await p.$$eval('.card-detail .locs .en', (xs) => xs.map((x) => x.textContent).join(' '));
+  const head = await p.$$eval('.card-page .locs .en', (xs) => xs.map((x) => x.textContent).join(' '));
   ok(/Athens/.test(head), `卡片地點有英文：${head.slice(0, 50)}`);
 
   // 今日對照層：咽喉標記上的字

@@ -286,6 +286,7 @@ images:
     holder: 長興寺（愛知縣豐田市）    # 選填：收藏處
     license: Public domain          # 照 Commons 檔案頁的授權寫
     caption: 信長死後隔年所繪，是最常被引用的信長像。
+    kind: 當時                      # 選填：當時（當時留下的文物、照片、圖）／後世（後人想像畫的）／今貌（現在的遺址照片）。畫面圖說前面依此標出「當時留下的」「後人想像畫的」「今天的樣子」，沒填就不標
 ```
 
 validate 會檢查：url 是 upload.wikimedia.org、page 是 Commons File: 頁、title／creator／year／license／caption 都有、license 是公有領域或 CC。畫面：卡片頁頂端顯示第一張，點開看全部並附作者、年代、收藏處與 Commons 連結。

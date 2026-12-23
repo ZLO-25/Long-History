@@ -76,7 +76,7 @@ a { color: var(--accent); }
 .node:hover text, .node.sel text { font-weight: 700; }
 .node.sel rect { stroke: #111; stroke-width: 2; }
 /* 名稱寫在橫條上（左右都放不下時）：加一圈底色描邊才讀得清楚 */
-.node text.in-bar { paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round; }
+.node text.in-bar { fill: #fff; paint-order: stroke; stroke: rgba(20, 24, 34, .55); stroke-width: 3px; stroke-linejoin: round; }
 .cursor { cursor: ew-resize; }
 .cursor line { stroke: var(--red); stroke-width: 2; }
 .cursor-hit { fill: transparent; }

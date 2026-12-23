@@ -62,6 +62,7 @@ images:
   title: 《皇清職貢圖》中的臺灣平埔族人
   creator: 傅恆等奉敕編繪
   year: 1751
+  kind: 後世
   license: Public domain（PD-old-100；2026-11-10 已核對 Commons 檔案頁）
   caption: 乾隆年間清廷編的《皇清職貢圖》，畫出各地「番民」的衣著；這一頁是臺灣南部的平埔族（西拉雅）男女，是外人眼中的樣子，不一定是寫實紀錄。
 ---

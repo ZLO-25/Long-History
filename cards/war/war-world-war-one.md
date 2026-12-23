@@ -96,7 +96,7 @@ diagram:
   shape: converge
   nodes:
     - {"id": "n1", "icon": "🏭", "label": "德國崛起、破平衡"}
-    - {"id": "n2", "icon": "🔫", "label": "軍備與殖民競爭"}
+    - {"id": "n2", "icon": "💣", "label": "軍備與殖民競爭"}
     - {"id": "n3", "icon": "🔗", "label": "兩大同盟綁一起"}
     - {"id": "n4", "icon": "💥", "label": "皇儲遇刺"}
     - {"id": "n5", "icon": "🌍", "label": "第一次世界大戰"}

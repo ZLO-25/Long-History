@@ -67,7 +67,7 @@ diagram:
     - {"id": "n1", "icon": "⚔️", "label": "軍隊擁立皇帝"}
     - {"id": "n2", "icon": "💰", "label": "皇帝多發錢給兵"}
     - {"id": "n3", "icon": "🥉", "label": "銀幣一直摻銅"}
-    - {"id": "n4", "icon": "📈", "label": "錢變薄、物價漲"}
+    - {"id": "n4", "icon": "📈", "label": "物價跟著飛漲"}
   edges:
     - {"from": "n1", "to": "n2", "label": "要靠軍隊支持"}
     - {"from": "n2", "to": "n3", "label": "拿摻銅的幣支應"}

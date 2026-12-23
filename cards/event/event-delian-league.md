@@ -64,7 +64,7 @@ diagram:
   nodes:
     - {"id": "n1", "icon": "🛡️", "label": "怕波斯再打來"}
     - {"id": "n2", "icon": "⚓", "label": "推雅典當盟主"}
-    - {"id": "n3", "icon": "💰", "label": "盟邦繳錢、難退出"}
+    - {"id": "n3", "icon": "💰", "label": "盟邦乖乖繳錢"}
     - {"id": "n4", "icon": "🏛️", "label": "雅典拿錢蓋神廟"}
   edges:
     - {"from": "n1", "to": "n2", "label": "找海軍最強的"}

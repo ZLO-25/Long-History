@@ -73,6 +73,16 @@ learn:
 crosscheck: { date: 2026-10-31, by: 獨立查核（claude-sonnet-5-5 另一次呼叫，未參與寫作，比對抓取的來源原文）, result: 通過, notes: "年份、數字與引文大致可在來源或公認史實中核實：1797 年停兌黃金、1821 年恢復；1799 年開徵所得稅、1816 年廢止（s6 明確）；1815 年 6 月 18 日滑鐵盧（s7）；1795 年荷蘭被佔領；〈柏林敕令〉第 1 條與日期正確；三處座標合理。s3、s8 原文被截斷或未抓到，但與公認史實一致。有兩點小瑕疵：(1) 內森替威靈頓軍隊轉運款項，s1 寫「自 1811 年起」，s9 寫 1813–1815，卡片寫「1814 年左右」並在 exaggerated 欄寫「1814–15 年」，略偏晚。(2) 內森「1808 年遷往倫敦」不見於所附 s1 原文，只寫「later moved to London」，但與通行說法一致。另外，s5 摘要只提到法國依賴稅收，「佔領區徵調」不在摘要內，卡片已自註「細節未逐頁核對」。整體無明確事實錯誤或捏造引文。 小建議已依查核修正。" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/a/ab/Nathan_Rothschild.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Nathan_Rothschild.jpg"
+    title: "內森．羅斯柴爾德像"
+    creator: "奧本海姆（Moritz Daniel Oppenheim）"
+    year: "1853"
+    holder: "羅斯柴爾德收藏"
+    license: "Public domain"
+    caption: "銀行家內森．羅斯柴爾德在倫敦經營金融生意，戰爭期間替英國政府轉運款項。這幅肖像是他去世後才畫的。"
+    kind: "後世"
 ---
 
 ## F1 是什麼、解決什麼問題

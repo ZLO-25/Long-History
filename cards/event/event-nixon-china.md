@@ -73,6 +73,15 @@ learn:
 crosscheck: { date: 2026-10-31, by: 獨立查核（claude-sonnet-5-5 另一次呼叫，未參與寫作，比對抓取的來源原文）, result: 通過, notes: "逐項查核後未發現明確事實錯誤或捏造引文。關鍵日期與數字（尼克森 1972 年 2 月 21–28 日訪華、2 月 27 日《上海公報》、第 2758 號決議 1971 年 10 月 25 日 76:35:17、7 月 15 日宣布訪華、1979 年 4 月 10 日卡特簽署《臺灣關係法》）都與來源或公認史實一致。《臺灣關係法》兩段英文引文與法條原文相符；「acknowledge」的描述與 s2、s8 一致。少數細節因來源被截斷或未載明而無法逐字確認，但與公認史實相符：季辛吉密訪 7 月 9–11 日、1973 年互設聯絡處、1978 年 12 月 15 日宣布建交、共同防禦條約 1980 年 1 月 1 日終止、鄧小平 1 月 28 日至 2 月 5 日訪美。座標大致正確。 小建議已依查核修正。" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Nixon_and_Zhou_toast.jpg/960px-Nixon_and_Zhou_toast.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Nixon_and_Zhou_toast.jpg"
+    title: "尼克森與周恩來舉杯"
+    creator: "美國白宮攝影師"
+    year: "1972-02-25"
+    license: "Public domain"
+    caption: "1972 年 2 月訪中期間，美國總統尼克森（左）和中國總理周恩來在餐桌上碰杯。兩個敵對多年的國家，從這趟訪問開始走向建交。"
+    kind: "當時"
 ---
 
 ## C1 背景

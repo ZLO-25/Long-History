@@ -45,6 +45,7 @@ images:
   holder: 雪梨動力博物館（Powerhouse Museum）
   license: CC BY 2.0（2026-11-10 已核對 Commons 檔案頁；使用時須署名作者）
   caption: 1785 年造的博爾頓與瓦特蒸汽機，在英國釀酒廠用了一百年，是現存最古老的旋轉式蒸汽機之一。
+  kind: 當時
 ---
 
 ## T1 是什麼、解決什麼問題

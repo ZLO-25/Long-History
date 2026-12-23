@@ -76,6 +76,7 @@ images:
   holder: 美國國會大廈
   license: Public domain（PD-old-100-1923／PD-USGov-Congress-AOC；2026-11-10 已核對 Commons 檔案頁）
   caption: 19 世紀美國畫家想像的 1492 年哥倫布登上巴哈馬群島的場面；這是事件三百多年後的想像畫。
+  kind: 後世
 ---
 
 ## C1 背景

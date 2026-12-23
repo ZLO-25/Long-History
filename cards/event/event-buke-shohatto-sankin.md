@@ -47,6 +47,7 @@ images:
   holder: 德川記念財團（東京）
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
   caption: 1615 年武家諸法度以二代將軍秀忠的名義公布；起草與宣讀的是家康身邊的僧人金地院崇傳。
+  kind: 當時
 - url: https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Daimyo_Procession_to_Edo_MET_DP-19027-012_crd.jpg/960px-Daimyo_Procession_to_Edo_MET_DP-19027-012_crd.jpg
   page: https://commons.wikimedia.org/wiki/File:Daimyo_Procession_to_Edo_MET_DP-19027-012_crd.jpg
   title: 大名行列圖（Daimyo Procession to Edo）
@@ -55,6 +56,7 @@ images:
   holder: 大都會藝術博物館（紐約）
   license: CC0（大都會藝術博物館開放取用；2026-11-10 已核對 Commons 檔案頁）
   caption: 參勤交代的大名行列：加賀藩一次動員約 2,500–3,000 人（估計），是江戶時代最常被描繪的場面之一。
+  kind: 當時
 importance: 3
 learn:
   histories: [日本史]

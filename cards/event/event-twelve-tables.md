@@ -71,6 +71,7 @@ images:
   year: "約 1799 年"
   license: "Public domain（PD-old-100-1923）"
   caption: "18 世紀末法國版畫《十二銅表法》，是後人想像的畫面，不是古代的實物；原本的銅表早已失傳。"
+  kind: 後世
 ---
 
 ## C1 背景

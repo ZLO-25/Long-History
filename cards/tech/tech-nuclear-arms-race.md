@@ -70,6 +70,24 @@ learn:
 verification: 交叉確認
 lens_status: 無直接論述
 crosscheck: { date: 2026-11-07, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "1) 實際打開 s2 美國國家檔案館：1963 年 8 月 5 日莫斯科簽署、9 月 24 日參議院批准、10 月 10 日生效、1955 年 5 月開始談判、落塵與遺傳傷害的擔心，皆相符；第一條 to prohibit, to prevent, and not to carry out any nuclear weapon test explosion 與前言 an end to the contamination of man's environment by radioactive substances 字句相符（檔案館轉錄稿寫作 mans）；地下試爆只禁落塵出境者，相符。s1 確實把 10 月 10 日寫成簽署日，卡內註記保留。2) 實際打開 s1 英文維基：RDS-1 1949-08-29 仿胖子、常春藤麥克 1952-11-01、1953 年 8 月可部署熱核裝置、1955-11-22 真正氫彈 160 萬噸、沙皇炸彈 1961-10-30 約 5,800 萬噸、英 1952-10-03 與 1957 氫彈、法 1960-02-13、中 1964-10-16 與 1967-06-14、SALT I 兩處反飛彈基地與凍結五年、MIRV 十年多約 12,000 顆、SALT II 1979-06-18 維也納未批准、INF 1987-12-08、START 1991 年 7 月、彈頭 6,800/500 與 11,000/10,000、當量 1976 年蘇 4,500 對美 3,700 與 1982 年 8,200 對 4,100、12.5 萬顆與 2013 年 17,200（美 7,700、俄 8,500）、土耳其飛彈保密，皆相符。修正：卡恩原話是 walked … trotted 且前面有 if it was a contest at all，已改譯；s1 只說轟炸機差距不存在，未提「閱兵同一批飛機重複飛過」或「空照」，已刪。3) 實際打開 s3 美國軍控協會：1988-06-01 生效、500–5,500 公里、2,692 枚、基線查核與前三年每年最多 20 次突擊查核、監看工廠、禁止干擾偵察衛星、SS-20 與 1979 雙軌、1985 年戈巴契夫上台後談判進展、2019-08-02 美國退出，皆相符（原文為 entire category）。4) 座標抽查：埃尼威托克、莫斯科、華盛頓誤差 <20 km；羅布泊座標是湖區示意，596 試爆實際地點未另行核對。5) validate 若對 tech-space-race、war-soviet-afghan 等尚未存在的卡報連結錯誤，屬其他 agent 待寫卡片，非本卡內容問題。" }
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Nagasakibomb.jpg/960px-Nagasakibomb.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Nagasakibomb.jpg"
+    title: "長崎上空的蕈狀雲"
+    creator: "Charles Levy"
+    year: "1945-08-09"
+    holder: "美國國家檔案館"
+    license: "Public domain"
+    caption: "1945 年 8 月 9 日，美國在長崎投下原子彈後升起的蕈狀雲。原子彈問世後，各大國開始競相發展核武。"
+    kind: "當時"
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Reagan_and_Gorbachev_signing.jpg/960px-Reagan_and_Gorbachev_signing.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Reagan_and_Gorbachev_signing.jpg"
+    title: "雷根與戈巴契夫簽署《中程核飛彈條約》"
+    creator: "美國白宮攝影室"
+    year: "1987-12-08"
+    license: "Public domain"
+    caption: "1987 年 12 月，美蘇領導人在白宮並排簽字，同意銷毀一整類核子飛彈。"
+    kind: "當時"
 ---
 
 ## T1 是什麼、解決什麼問題

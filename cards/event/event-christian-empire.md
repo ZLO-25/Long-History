@@ -58,6 +58,16 @@ crosscheck:
   notes: "核對 s1、s2、s3 與西羅馬滅亡卡 s1（確有吉朋等把基督教列為衰亡原因之一）；敕令結尾依 s2 改為「預告皇帝權威的懲罰」而非「動用武力」，刪去 s1/s2 未寫的「常見說法歸功君士坦丁」，s3（PBS 紀錄片網頁學者訪談）tier 改通論。s4 拉克坦提烏斯第 34 章因抓取額度用盡未逐字核對。"
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/0/0d/COUNCIL_OF_NICEA_Fresco_in_the_Sistine_Salon_Vatican_t.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:COUNCIL_OF_NICEA_Fresco_in_the_Sistine_Salon_Vatican_t.jpg"
+    title: "壁畫中的尼西亞會議"
+    creator: "佚名（梵蒂岡西斯汀廳壁畫）"
+    year: "16 世紀"
+    holder: "梵蒂岡"
+    license: "Public domain"
+    caption: "主教們聚在大廳裡開會討論教義。325 年君士坦丁召開尼西亞會議；這是一千多年後畫的想像場面。"
+    kind: "後世"
 ---
 
 ## C1 背景

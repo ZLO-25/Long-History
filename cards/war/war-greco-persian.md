@@ -86,6 +86,7 @@ images:
   year: 1868
   license: Public domain（PD-Art／PD-old-auto-expired；2026-11-10 已核對 Commons 檔案頁）
   caption: 19 世紀德國畫家想像的公元前 480 年薩拉米斯海戰；這是近代浪漫化的畫，不是寫實紀錄。
+  kind: 後世
 ---
 
 ## A1 交戰方與聯盟結構

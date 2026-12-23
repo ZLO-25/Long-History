@@ -64,6 +64,16 @@ learn:
 lens_status: 無直接論述
 verification: 交叉確認
 crosscheck: { date: 2026-11-07, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "1) 開 s1 維基：16,594 件死刑判決（巴黎 2,639）、Greer 約 1.7 萬人正式處決、約 1 萬人死於獄中或未審、至少 30 萬人被捕、總數 3.5–4.5 萬（資訊框）、革命法庭 3/10、公安委員會 4/6、9/5 巴雷爾與 6,000 人革命軍、牧月法令 6/10 後處決 1,366 人與無罪率由約一半降到約四分之一、王后 10/16、吉倫特派 10/31、丹東 4/5、Mathiez／Soboul／Furet／Tackett／Jean-Clément Martin 與起點爭議，皆相符。2) 開 s3 WHE：『數十萬人被捕』、斷頭台 16,594、總死亡約 4.5 萬、1794 年 11 月關閉雅各賓俱樂部、1795 年牧月起義被鎮壓；『至少 30 萬』與『數十萬』兩說已在誤解條並列。3) 羅伯斯比『恐怖不過是迅速、嚴厲、不可動搖的正義……是美德的產物』原只掛維基；開 chnm d/413（1794-02-05〈論政治道德〉）確認字句，新增為一手來源 s5。4) counterparts 對到文化大革命：兩者都以保衛革命為名整肅模糊的『內部敵人』、最後革命領袖互相清算，結構對照恰當；補上 1966–1976 年代（validate 不接受 counterparts 引用他卡來源，src 維持本卡 s1、s2）。5) s2 嫌疑犯法頁本次未重開（同一頁已由總覽卡作者引用）。6) 座標巴黎、協和廣場、里昂、南特 <3 km。" }
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Execution_de_Robespierre_full.jpg/960px-Execution_de_Robespierre_full.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Execution_de_Robespierre_full.jpg"
+    title: "處決羅伯斯比與其同伙"
+    creator: "佚名"
+    year: "1794"
+    holder: "法國國家圖書館"
+    license: "Public domain"
+    caption: "廣場上擠滿軍隊與民眾，斷頭台立在中間，囚車一輛輛駛來。1794 年 7 月，推動恐怖統治的羅伯斯比自己也被送上斷頭台。"
+    kind: "當時"
 ---
 
 ## C1 背景

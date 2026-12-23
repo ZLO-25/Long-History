@@ -69,6 +69,16 @@ learn:
   - 雅典民主常被說成「全民參政」，但支撐它的財富有一部分來自沒有任何權利的奴隸勞動。[s1][s3]
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Silver_Tetradrachm%2C_Athens%2C_450_BCE%E2%80%93440_BCE._1968.34.25_%28Obverse_and_reverse%29.jpg/960px-Silver_Tetradrachm%2C_Athens%2C_450_BCE%E2%80%93440_BCE._1968.34.25_%28Obverse_and_reverse%29.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Silver_Tetradrachm,_Athens,_450_BCE–440_BCE._1968.34.25_(Obverse_and_reverse).jpg"
+    title: "雅典「貓頭鷹」四德拉克馬銀幣"
+    creator: "美國錢幣學會（American Numismatic Society）"
+    year: "西元前 450–440 年"
+    holder: "美國錢幣學會"
+    license: "Public domain"
+    caption: "銀幣一面是女神雅典娜，另一面是貓頭鷹。勞里昂挖出的白銀鑄成這樣的錢幣，在整個希臘世界流通。"
+    kind: "當時"
 ---
 
 ## B1 物資與用途

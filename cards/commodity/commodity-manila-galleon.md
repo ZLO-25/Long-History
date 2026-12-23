@@ -61,6 +61,15 @@ learn:
 crosscheck: { date: 2026-10-25, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "初查不通過，依查核建議修正後複查通過；小建議已修正。" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/6/6d/Reception_of_the_Manila_Galleon_by_the_Chamorro_in_the_Ladrones_Islands%2C_ca._1590.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Reception_of_the_Manila_Galleon_by_the_Chamorro_in_the_Ladrones_Islands,_ca._1590.jpg"
+    title: "查莫羅人迎接馬尼拉大帆船（《謨區查抄本》插圖）"
+    creator: "佚名（《謨區查抄本》）"
+    year: "約 1590"
+    license: "Public domain"
+    caption: "太平洋島上的查莫羅人划著小船圍住西班牙大帆船。這是大帆船航線還在運作時留下的圖，看得出船在大洋中途和島民相遇的樣子。"
+    kind: "當時"
 ---
 
 ## B1 物資與用途

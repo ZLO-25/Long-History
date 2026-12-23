@@ -46,6 +46,7 @@ images:
   holder: 牛津大學博德利圖書館
   license: CC BY 4.0（2026-11-11 複查 Commons 檔案頁；使用時須署名 Bodleian Libraries, University of Oxford）
   caption: 古騰堡用金屬活字印出的拉丁文聖經；字是印的，彩色字首和花邊則是買家請人另外手繪的。
+  kind: 當時
 ---
 
 ## T1 是什麼、解決什麼問題

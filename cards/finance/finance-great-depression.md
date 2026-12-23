@@ -86,6 +86,15 @@ learn:
 crosscheck: { date: 2026-10-25, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "羅斯福 1933-03-12 引文、86% 跌幅、25 年回本、約 9,000 家銀行倒閉皆確認；三處措辭建議已採用" }
 verification: 爭議
 lens_status: 依公開資料推論，未對照原書
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/e/e1/Crowd_outside_nyse.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Crowd_outside_nyse.jpg"
+    title: "股災後聚集在紐約證券交易所外的人群"
+    creator: "美國政府（攝影者不詳）"
+    year: "1929-10-29"
+    license: "Public domain"
+    caption: "1929 年 10 月股市暴跌，華爾街上擠滿了人。很多人是借錢買股票，一跌就賠不起。"
+    kind: "當時"
 ---
 
 ## F1 是什麼、解決什麼問題

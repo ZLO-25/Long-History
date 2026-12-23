@@ -76,6 +76,15 @@ learn:
 crosscheck: { date: 2026-10-25, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "小問題：s10 記載這個說法最早由小說家 Herman Wouk 在 1980 年使用，後由政治學者艾利森推廣，所以 misconception 寫『是現代學者借用他的話』不夠精確，可改『是現代人（主要是政治學者艾利森）借用他的話』。## A4『之後又增援約 100 艘船』與史實不符：狄摩西尼的增援是 73 艘（Wikipedia Sicilian Expedition）；『士兵幾乎全被賣為奴隸』也不準確（見 unit-athens-sparta 條目），建議一併修正 ## A4。" }
 verification: 交叉確認
 lens_status: 依公開資料推論，未對照原書
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Destruction_of_the_Athenian_army_in_Sicily.jpg/960px-Destruction_of_the_Athenian_army_in_Sicily.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Destruction_of_the_Athenian_army_in_Sicily.jpg"
+    title: "雅典軍隊在西西里覆滅"
+    creator: "赫爾曼．佛格爾（Hermann Vogel）繪，收於《世界圖說史》"
+    year: "1881"
+    license: "Public domain"
+    caption: "雅典遠征西西里的大軍在混戰中被擊潰。這是兩千多年後畫的想像圖；這場慘敗是雅典走向投降的重要轉折。"
+    kind: "後世"
 ---
 
 ## A1 交戰方與聯盟結構

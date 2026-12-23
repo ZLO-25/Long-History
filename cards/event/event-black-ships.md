@@ -62,6 +62,7 @@ images:
   holder: 大英博物館
   license: Public domain（PD-scan；2026-11-10 已核對 Commons 檔案頁）
   caption: 日本畫師記錄 1854 年美國海軍准將培里第二次率艦隊到日本的繪卷；這一次幕府簽下《神奈川條約》（日美和親條約），結束鎖國。
+  kind: 當時
 ---
 
 ## C1 背景

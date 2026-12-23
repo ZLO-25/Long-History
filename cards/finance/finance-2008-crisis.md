@@ -82,6 +82,15 @@ learn:
 crosscheck: { date: 2026-10-25, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "首查：柏南奇引文刪去主詞改變意思、s1 網址失效；已修正並複查通過" }
 verification: 交叉確認
 lens_status: 依公開資料推論，未對照原書
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Northern_Rock_Queue.jpg/960px-Northern_Rock_Queue.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Northern_Rock_Queue.jpg"
+    title: "英國北岩銀行分行外的排隊人潮"
+    creator: "Dominic Alves"
+    year: "2007-09-14"
+    license: "CC BY 2.0"
+    caption: "2007 年 9 月，英國房貸銀行「北岩」（Northern Rock）的分行外排起人龍。金融危機初期，人們擔心存款拿不回來。"
+    kind: "當時"
 ---
 
 ## F1 是什麼、解決什麼問題

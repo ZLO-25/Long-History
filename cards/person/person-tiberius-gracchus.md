@@ -61,6 +61,7 @@ images:
   year: "1553"
   license: "Public domain（PD-old）"
   caption: "1553 年出版的人物像集裡的版畫，是 16 世紀的人想像他的樣子，不是他生前留下的肖像。"
+  kind: 後世
 ---
 
 ## P1 出身與時代

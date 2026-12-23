@@ -74,6 +74,16 @@ learn:
 crosscheck: { date: 2026-10-31, by: 獨立查核（claude-sonnet-5-5 另一次呼叫，未參與寫作，比對抓取的來源原文）, result: 通過, notes: "逐項核對可取得的來源（s1–s5、s12）與公認史實，未發現明確事實錯誤或捏造引文。會議日期、2月21日決議、39人簽署、康乃狄克妥協、各州批准日期、1789年9月25日提出12條修正案、1791年12月15日生效、五分之三條文、1808年條款，以及聯邦黨人第51篇「Ambition must be made to counteract ambition」與第47篇「oracle」之說，都與原文或公認史料一致。兩處座標正確。s6–s11、s13、s14 抓取失敗，相關細節無法逐字比對，但皆與公認史實相符。小瑕疵：①《聯邦黨人文集》「1787年10月至1788年5月刊出85篇」略簡化，後8篇約於1788年5月結集，6–8月才在報上重刊。②對應卡稱漢初為「前一套體制崩潰後」，用在邦聯上稍嫌誇大，屬措辭問題。" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Scene_at_the_Signing_of_the_Constitution_of_the_United_States.jpg/960px-Scene_at_the_Signing_of_the_Constitution_of_the_United_States.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Scene_at_the_Signing_of_the_Constitution_of_the_United_States.jpg"
+    title: "簽署美國憲法"
+    creator: "霍華德．克里斯蒂（Howard Chandler Christy）"
+    year: "1940"
+    holder: "美國國會大廈"
+    license: "Public domain"
+    caption: "各州代表在費城開會，華盛頓站在台上主持。這是一百五十多年後畫的紀念畫，不是現場寫生。"
+    kind: "後世"
 ---
 
 ## C1 背景

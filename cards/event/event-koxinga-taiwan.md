@@ -71,6 +71,7 @@ images:
   holder: 中國國家博物館
   license: Public domain（PD-Art／PD-old-100／PD-China；2026-11-10 已核對 Commons 檔案頁）
   caption: 17 世紀中葉的鄭成功畫像，上有他的部屬王忠孝題的「百字贊」；1662 年鄭成功趕走荷蘭人，臺灣進入鄭氏時期。
+  kind: 當時
 ---
 
 ## C1 背景

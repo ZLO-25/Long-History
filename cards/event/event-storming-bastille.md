@@ -72,6 +72,7 @@ images:
   holder: 法國國家圖書館
   license: Public domain（PD-Art／PD-old-100-1923；2026-11-10 已核對 Commons 檔案頁）
   caption: 1789 年 7 月 14 日當年畫的水彩：巴黎群眾攻進巴士底監獄，畫面中央是被逮捕的典獄長德洛奈。
+  kind: 當時
 ---
 
 ## C1 背景

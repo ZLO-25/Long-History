@@ -46,6 +46,7 @@ images:
   year: "約 1520 年"
   license: "Public domain"
   caption: "這幅像畫在哥倫布去世（1506 年）十多年後，畫家不一定見過他本人，所以不是可靠的寫實肖像，只是流傳最廣的畫法之一。"
+  kind: 後世
 importance: 3
 learn:
   histories: [世界通史, 美洲史, 歐洲史]

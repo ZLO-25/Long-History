@@ -63,6 +63,7 @@ images:
   holder: Letterform Archive
   license: Public domain（PD-old；2026-11-10 已核對 Commons 檔案頁）
   caption: 兩面都寫滿楔形文字的小泥板，內容是記錄工人搬了多少磚的帳目；最早的文字很多就是拿來記帳的。
+  kind: 當時
 ---
 
 ## T1 是什麼、解決什麼問題

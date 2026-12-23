@@ -60,6 +60,16 @@ learn:
 lens_status: 無直接論述
 verification: 交叉確認
 crosscheck: { date: 2026-11-07, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "1) 開 s1 Avalon：第 1、2、3、6、11、17 條字句與 1789-08-26 國民議會通過的日期相符，一手引文第 1 條逐字相符。2) 開 s4 婦女進軍維基：國王 10 月 4 日表示保留、10 月 5 日傍晚約 6 點無條件接受八月法令與宣言；原卡 story 與 C2 寫 10 月 6 日，已改。3) 依要求補學術來源 s5 Lynn Hunt《Inventing Human Rights》導論（開 PDF 節錄，確認她寫 1789 年宣布人權者把沒有財產的人、奴隸、自由黑人排除在外，以及『人權革命本質上是持續進行的』），寫進 historiography。4) s2 女權宣言維基、s3 chnm d/281 因 WebFetch 額度未重開，沿用作者內容。5) 座標凡爾賽、巴黎誤差 <5 km。6) 雙軌解讀兩位皆無直接論述，維持。" }
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Declaration_of_the_Rights_of_Man_and_of_the_Citizen_in_1789.jpg/960px-Declaration_of_the_Rights_of_Man_and_of_the_Citizen_in_1789.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Declaration_of_the_Rights_of_Man_and_of_the_Citizen_in_1789.jpg"
+    title: "《人權和公民權宣言》彩繪版"
+    creator: "勒巴比耶（Jean-Jacques Le Barbier）"
+    year: "約 1789"
+    holder: "卡納瓦萊博物館（巴黎）"
+    license: "Public domain"
+    caption: "宣言的條文寫在兩塊石板上，上方兩位女神像象徵法國與自由等理念。革命者用這樣的畫面，讓大家看見新的原則。"
+    kind: "當時"
 ---
 
 ## C1 背景

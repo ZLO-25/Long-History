@@ -42,6 +42,7 @@ images:
   holder: 中國國家博物館
   license: Public domain（PD-Art／PD-old-100；2026-11-12 已核對 Commons 檔案頁）
   caption: 後世畫的宋朝宰相王安石像；他在宋神宗支持下推行青苗法、募役法等新法，想讓國家變得富強。
+  kind: 後世
 ---
 
 ## C1 背景

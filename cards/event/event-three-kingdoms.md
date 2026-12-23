@@ -60,6 +60,15 @@ crosscheck:
 verification: 交叉確認
 lens_status: 無直接論述
 summary_card: true
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/5/57/Cao_Cao_scth.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Cao_Cao_scth.jpg"
+    title: "魏太祖（曹操）像，《三才圖會》"
+    creator: "王圻（《三才圖會》編者）"
+    year: "約 1607"
+    license: "Public domain"
+    caption: "曹操統一北方，他的兒子曹丕在 220 年取代漢朝。這張像收在明朝的圖書裡，是一千三百多年後的人畫的，不是他的真實長相。"
+    kind: "後世"
 ---
 
 ## C1 背景

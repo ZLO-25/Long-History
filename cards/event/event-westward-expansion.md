@@ -78,6 +78,15 @@ learn:
 crosscheck: { date: 2026-10-31, by: 獨立查核（claude-sonnet-5-5 另一次呼叫，未參與寫作，比對抓取的來源原文）, result: 通過, notes: "逐項查核後未發現明確事實錯誤或捏造。購地的 1,500 萬美元、828,000 平方英里、4 月 30 日簽約、12 月 20 日移交，皆與 s1、s2 相符。《宅地法》的 160 英畝、五年居住、1863 年 1 月 1 日生效，以及一手來源法案全名，與 s11 逐字吻合。美墨戰爭條約、割讓範圍與 1,500 萬美元對應 s7，金礦發現與 30 萬人對應 s9。傷膝大屠殺的日期與死亡人數估計（至少 150、約 250–300）與 s13 一致，座標大致正確。s3、s6、s8、s10、s12、s14 抓不到原文，遷移法日期、切羅基約 4,000 人死亡、宅地法 1.6 億戶與 2.7 億英畝、道斯法土地數字、奧蘇利文／卡茲諾爭議等，無法逐字確認，但都與公認史實一致。" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/American_Progress_%28John_Gast_painting%29.jpg/960px-American_Progress_%28John_Gast_painting%29.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:American_Progress_(John_Gast_painting).jpg"
+    title: "《美國的進步》"
+    creator: "約翰．加斯特（John Gast）"
+    year: "1872"
+    license: "Public domain"
+    caption: "象徵美國的女神帶著電報線往西飄，移民、篷車和火車跟著前進，原住民與野牛被趕向畫面邊緣。它呈現當時人相信向西擴張是「天命」的想法。"
+    kind: "當時"
 ---
 
 ## C1 背景

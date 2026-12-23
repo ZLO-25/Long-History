@@ -65,6 +65,7 @@ images:
   year: 原畫 8 世紀；石刻與拓本為後世所作
   license: Public domain（PD-Art／PD-old-100；2026-11-10 已核對 Commons 檔案頁）
   caption: 傳說根據唐代畫家吳道子的畫刻成的孔子像，是最常見的孔子形象；孔子本人的真實相貌沒有留下紀錄。
+  kind: 後世
 ---
 
 ## C1 背景

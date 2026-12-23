@@ -68,6 +68,7 @@ images:
   year: 約 1524
   license: Public domain（PD-old-100；2026-11-10 已核對 Commons 檔案頁）
   caption: 葡萄牙畫家畫的達伽馬；1498 年他繞過非洲南端抵達印度古里（卡利卡特），打通歐洲直航亞洲的海路。
+  kind: 當時
 ---
 
 ## C1 背景

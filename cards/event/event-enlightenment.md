@@ -58,6 +58,15 @@ crosscheck:
 verification: 交叉確認
 lens_status: 無直接論述
 summary_card: true
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Salon_de_Madame_Geoffrin.jpg/960px-Salon_de_Madame_Geoffrin.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Salon_de_Madame_Geoffrin.jpg"
+    title: "喬芙蘭夫人的沙龍"
+    creator: "勒蒙尼耶（Anicet Charles Gabriel Lemonnier）"
+    year: "1812"
+    license: "Public domain"
+    caption: "貴族與學者擠在客廳裡聽人朗讀。啟蒙時代的沙龍讓新想法傳得很快；這是約半個世紀後畫的想像場面。"
+    kind: "後世"
 ---
 
 ## C1 背景

@@ -40,6 +40,7 @@ images:
   holder: "荷蘭國家檔案館（VEL 1126）"
   license: "Public domain"
   caption: "荷蘭人 1644 年畫的赤崁（今台南）一帶圖：深色是田地，黃線是道路。郭懷一 1652 年起事的地方就在這一帶的漢人農村。"
+  kind: 當時
 importance: 2
 learn:
   histories: [臺灣史]

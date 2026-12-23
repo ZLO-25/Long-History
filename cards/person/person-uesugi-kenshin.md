@@ -51,6 +51,7 @@ images:
   holder: 上杉神社（山形縣米澤市）
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
   caption: 米澤上杉神社所藏的謙信像，頭巾僧衣是他 1570 年出家為「不識庵謙信」後的形象。畫像的年代與畫師都不確定，請當作後人心中的謙信，而不是寫真。
+  kind: 後世
 importance: 2
 learn:
   histories: [日本史]

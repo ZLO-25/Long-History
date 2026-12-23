@@ -69,6 +69,7 @@ images:
   year: 1926-05-16
   license: Public domain（PD-Taiwan／PD-US-1923；2026-11-10 已核對 Commons 檔案頁）
   caption: 1926 年 5 月，臺灣文化協會（1921 年成立）的理事們在林獻堂的家鄉霧峰合影；協會辦講座、讀報社、演電影，用文化啟蒙對抗殖民統治。
+  kind: 當時
 ---
 
 ## C1 背景

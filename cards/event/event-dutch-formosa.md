@@ -69,6 +69,7 @@ images:
   holder: 荷蘭國家檔案館
   license: Public domain（PD-Art／PD-old-auto-1923；2026-11-10 已核對 Commons 檔案頁）
   caption: 荷蘭東印度公司在大員（今臺南安平）蓋的熱蘭遮城與城外的市鎮；荷蘭人從這裡管理臺灣、轉運鹿皮與砂糖。
+  kind: 當時
 ---
 
 ## C1 背景

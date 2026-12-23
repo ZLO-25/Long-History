@@ -69,6 +69,7 @@ images:
   year: 1930 年以前
   license: Public domain（PD-Japan-oldphoto；2026-11-10 已核對 Commons 檔案頁）
   caption: 中間是馬赫坡社頭目莫那·魯道，1930 年他帶領賽德克族德固達雅群起事反抗日本統治；照片收在日方 1931 年出版的《霧社討伐寫眞帖》。
+  kind: 當時
 ---
 
 ## C1 背景

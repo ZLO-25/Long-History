@@ -75,6 +75,15 @@ learn:
 crosscheck: { date: 2026-10-31, by: 獨立查核（claude-sonnet-5-5 另一次呼叫，未參與寫作，比對抓取的來源原文）, result: 通過, notes: "卡片的核心事實與公認史實及可取得的來源一致：廣場協議 1985/9/22、貼現率 2.5%（1987/2）、日經 38,915.87（1989/12/29）、1990/8 貼現率 6.0%、1990 年 3 月總量規制、1997/11 北拓與山一倒閉、2024/2 日經收盤超越高點。座標與皇居傳說的措辭也都妥當。有三點小處：(1) s1 寫 BOJ 升息日為 1989/3/31，卡片寫「1989 年 5 月」，後者符合史實（5/31 升至 3.25%），但與 s1 字面不一。(2) 日經低點「2009 年 3 月約 7,055」是收盤低點，史實正確，但 s3 原文只列 2008/10 盤中 6,994.90。(3) s9、s10 原文未抓到，一手引文與公認公報一致。 小建議已依查核修正。" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Tokyo_Stock_Exchange_Main_Building_%281988%29.jpg/960px-Tokyo_Stock_Exchange_Main_Building_%281988%29.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Tokyo_Stock_Exchange_Main_Building_(1988).jpg"
+    title: "東京證券交易所大樓"
+    creator: "Kakidai"
+    year: "2018 年攝"
+    license: "CC BY-SA 4.0"
+    caption: "東京兜町的證券交易所大樓（檔名標示為 1988 年建）。1989 年底，日經股價指數在這個市場衝上 38,915 點的高峰，之後泡沫破裂。"
+    kind: "今貌"
 ---
 
 ## F1 是什麼、解決什麼問題

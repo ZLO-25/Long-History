@@ -47,6 +47,7 @@ images:
   holder: 上田市立博物館
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
   caption: 上田市立博物館所藏的真田信繁像，是今天最常見的「幸村」形象；這類肖像多為江戶時代所繪，不是本人生前的寫真。
+  kind: 後世
 importance: 2
 learn:
   histories: [日本史]

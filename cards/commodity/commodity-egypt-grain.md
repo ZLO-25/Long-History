@@ -78,6 +78,15 @@ learn:
 crosscheck: { date: 2026-10-25, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "首查：頂帆屬郵船非糧船、配給停止連到經濟分裂而非人口；已修正並複查通過" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/c/c5/Isis_Giminiana_fresco.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Isis_Giminiana_fresco.jpg"
+    title: "奧斯提亞壁畫：運糧船「伊西絲．吉米尼亞娜號」"
+    creator: "佚名"
+    year: "西元 2–3 世紀"
+    license: "Public domain"
+    caption: "工人扛著袋子上船，把貨物倒進量器，一般認為裝的是穀物。奧斯提亞是羅馬城的外港，海外運來的小麥要在這一帶轉送進城。"
+    kind: "當時"
 ---
 
 ## B1 物資與用途

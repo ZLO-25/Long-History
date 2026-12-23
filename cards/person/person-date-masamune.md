@@ -50,6 +50,7 @@ images:
   holder: 仙台市博物館
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
   caption: 依政宗遺言，死後畫像一律畫成雙眼俱全；他生前沒有任何戴眼罩的紀錄。
+  kind: 後世
 - url: https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/HasekuraPrayer.jpg/960px-HasekuraPrayer.jpg
   page: https://commons.wikimedia.org/wiki/File:HasekuraPrayer.jpg
   title: 支倉常長像（祈禱姿）
@@ -58,6 +59,7 @@ images:
   holder: 仙台市博物館（國寶「慶長遣歐使節關係資料」）
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
   caption: 1615 年在歐洲所繪的油畫，常長 1620 年帶回仙台；是日本人最早的油畫肖像之一，2001 年列為國寶。
+  kind: 當時
 importance: 2
 learn:
   histories: [日本史, 世界通史]

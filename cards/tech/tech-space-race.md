@@ -68,6 +68,7 @@ images:
   year: 1969-07-20
   license: Public domain（PD-USGov-NASA；2026-11-10 已核對 Commons 檔案頁）
   caption: 阿波羅 11 號登月，阿姆斯壯拍下艾德林向插好的美國國旗敬禮；美蘇太空競賽以美國人先登上月球告一段落。
+  kind: 當時
 ---
 
 ## T1 是什麼、解決什麼問題

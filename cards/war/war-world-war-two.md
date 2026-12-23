@@ -82,6 +82,7 @@ images:
   holder: 美國國家檔案館
   license: Public domain（PD-scan／PD-USCG／PD-old-auto；2026-11-10 已核對 Commons 檔案頁）
   caption: 1944 年 6 月 6 日美軍第 1 步兵師涉水搶灘奧馬哈海灘；諾曼第登陸讓盟軍在西歐開闢第二戰場。
+  kind: 當時
 ---
 
 ## A1 交戰方與聯盟結構

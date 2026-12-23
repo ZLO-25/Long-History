@@ -45,6 +45,7 @@ images:
   holder: 敦煌莫高窟
   license: Public domain（PD-Art／PD-1996；2026-11-10 已核對 Commons 檔案頁）
   caption: 唐朝人畫的張騫告別漢武帝、出發前往西域的場面；這是張騫死後七、八百年的畫，而且是用佛教故事的角度來畫。
+  kind: 後世
 ---
 
 ## C1 背景

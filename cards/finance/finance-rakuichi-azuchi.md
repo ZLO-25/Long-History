@@ -47,6 +47,7 @@ images:
   holder: 長興寺（愛知縣豐田市）
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
   caption: 信長死後隔年所繪的畫像；加納與安土的樂市令都以他的名義發出。
+  kind: 當時
 importance: 2
 learn:
   histories: [日本史, 錢的歷史]

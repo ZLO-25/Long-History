@@ -44,6 +44,7 @@ images:
   holder: 梵蒂岡博物館
   license: Public domain（PD-Art／PD-old-auto-expired；2026-11-10 已核對 Commons 檔案頁）
   caption: 事件七百多年後，文藝復興畫家畫的公元 800 年教宗為查理曼加冕；畫中人物其實是照當時的教宗利奧十世和法王法蘭索瓦一世畫的。
+  kind: 後世
 ---
 
 ## C1 背景

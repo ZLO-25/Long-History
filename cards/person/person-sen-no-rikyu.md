@@ -49,6 +49,7 @@ images:
   holder: 表千家不審菴（京都）
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
   caption: 利休死後四年所繪、附春屋宗園 1595 年題贊的坐像，是後世所有利休像的原型。
+  kind: 當時
 importance: 2
 learn:
   histories: [日本史]

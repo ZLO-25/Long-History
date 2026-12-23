@@ -61,6 +61,16 @@ learn:
 crosscheck: { date: 2026-11-10, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "開啟並核對：s1 Indianization of SEA（維基）、s2《梁書》卷54 原文（引文逐字相符）、s3 Funan、s4 Champa、s5 Pallava script（維基）、s6 UNESCO 美山聖地；另核對 event-maurya-empire 卡 s1 的已查核內容。修正：s1 說貿易往來約從前 500 年起、未提季風，故 story 與 C1、C2 改寫，刪除季風說法；阿育王原因改為派人到斯里蘭卡、中亞（s1 本卡未提阿育王，移除）；朱羅遠征 s1 未給世紀，刪「11 世紀」；『扶南保有自己語言』無來源，改為占婆占語與婆那加女神例子；越南視角加 s3；C6 王號改為 s4 的「王中之王」與 s1 的神王；C7 改為 s1 所說的佛教／伊斯蘭轉變與至今仍拜印度教神明；憍陳如年代依 s3 改為約 5 世紀。未能開啟：無。" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Borobudur_ship.JPG/960px-Borobudur_ship.JPG"
+    page: "https://commons.wikimedia.org/wiki/File:Borobudur_ship.JPG"
+    title: "婆羅浮屠浮雕上的帆船"
+    creator: "Michael J. Lowe"
+    year: "2005 年攝"
+    holder: "婆羅浮屠（印尼爪哇）"
+    license: "CC BY-SA 2.5"
+    caption: "石壁上刻著一艘張帆的大船，船上擠滿了人。印度的宗教和文字，就是隨著往來的船隻傳到東南亞。"
+    kind: "當時"
 ---
 
 ## C1 背景

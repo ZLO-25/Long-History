@@ -69,6 +69,16 @@ learn:
 crosscheck: { date: 2026-10-25, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "初查不通過，依查核建議修正後複查通過；小建議已修正。 2026-11-03 第 2 期新增部分已查核：開 s11 s12，殺鼠劑產自笹ヶ谷鉱山（亞砒酸）、日本約占世界三分之一（推定）與小葉田淳 200／38 噸、1527 神屋壽禎・1533 灰吹法・1562 毛利取得並獻為御料所均相符；links 5 個 id 均存在。通過。" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Iwami_Ginzan_Silver_Mine%2C_Ryugenji_Mabu_Mine_Shaft_001.JPG/960px-Iwami_Ginzan_Silver_Mine%2C_Ryugenji_Mabu_Mine_Shaft_001.JPG"
+    page: "https://commons.wikimedia.org/wiki/File:Iwami_Ginzan_Silver_Mine,_Ryugenji_Mabu_Mine_Shaft_001.JPG"
+    title: "石見銀山龍源寺間步（坑道口）"
+    creator: "Yama 1009"
+    year: "2007 年攝"
+    holder: "島根縣大田市"
+    license: "CC BY-SA 3.0"
+    caption: "石碑後方的洞口，是石見銀山留下的一條採礦坑道。大量白銀就是從這樣的坑道挖出來，再流向中國。"
+    kind: "今貌"
 ---
 
 ## B1 物資與用途

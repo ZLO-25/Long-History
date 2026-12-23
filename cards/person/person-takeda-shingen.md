@@ -57,6 +57,7 @@ images:
   holder: 高野山持明院（和歌山縣）
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
   caption: 高野山持明院藏的「信玄像」。像主是不是信玄，1990 年代以來一直有爭論，近年肖像畫研究把「像主怎麼確定」本身當成課題，看圖時請把它當「傳」信玄像。
+  kind: 當時
 importance: 2
 learn:
   histories: [日本史]

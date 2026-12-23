@@ -87,6 +87,23 @@ learn:
 crosscheck: { date: 2026-10-25, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "首查：沃德－帕金斯引語無來源、徽章由元老院送出、皮雷納誤歸；已修正，複查後 C7 同步修正" }
 verification: 爭議
 lens_status: 依公開資料推論，未對照原書
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/6/68/Young_Folks%27_History_of_Rome_illus420.png"
+    page: "https://commons.wikimedia.org/wiki/File:Young_Folks'_History_of_Rome_illus420.png"
+    title: "羅慕路斯．奧古斯都把皇冠交給奧多亞塞"
+    creator: "取自夏洛特．楊格《青少年羅馬史》插圖（繪者不詳）"
+    year: "1880"
+    license: "Public domain"
+    caption: "年幼的西羅馬皇帝交出皇冠。這是一千四百年後兒童歷史書裡的想像圖，實際的場面沒有人畫下來。"
+    kind: "後世"
+  - url: "https://upload.wikimedia.org/wikipedia/commons/a/a0/Sack_of_Rome_by_the_Visigoths_on_24_August_410_by_JN_Sylvestre_1890.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Sack_of_Rome_by_the_Visigoths_on_24_August_410_by_JN_Sylvestre_1890.jpg"
+    title: "410 年西哥德人洗劫羅馬"
+    creator: "約瑟夫-諾埃爾．西爾維斯特（Joseph-Noël Sylvestre）"
+    year: "1890"
+    license: "Public domain"
+    caption: "攻進羅馬的人正把皇帝雕像拉倒。這是將近一千五百年後畫的想像場面；410 年羅馬城被搶，震驚了整個帝國。"
+    kind: "後世"
 ---
 
 ## C1 背景

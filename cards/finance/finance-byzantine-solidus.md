@@ -71,6 +71,15 @@ learn:
 crosscheck: { date: 2026-10-31, by: 獨立查核（claude-sonnet-5-5 另一次呼叫，未參與寫作，比對抓取的來源原文）, result: 通過, notes: "核心史實與來源一致：索利都斯 1/72 羅馬磅、約 4.5 克；1092 年阿歷克塞一世以 hyperpyron 取代它，成色約 20.5K（85%）；第納爾 696–697 年發行、約 4.25 克；曼齊克特之戰在 1071 年；杜卡特 1284 年起鑄，約 3.5 克。Cosmas 引文與 McCrindle 英譯大致吻合，出自第十一卷，座標也正確。需留意的小問題：(1) 309 年說法 s1 原文未載（s1 只寫 c. 312），但 309 是學界常見說法；(2) 貶值始於 1030 年代（s1、s2），卡片寫「11 世紀中期起」稍晚；(3) 「仍然統一的羅馬帝國」在 309–312 年的四帝共治下不精確；(4) s5（JSTOR）與 s8 只是條目介紹頁，抓取不到原文，卡片已自行聲明未核對；(5) 「貝占特」與 1082 年威尼斯特權分別掛 s5、s3，來源未直接載明，但與公認史實一致。皆為措辭或引註問題，無明確事實錯誤。 小建議已依查核修正。" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/f/f5/Gold_solidus_of_Justinian_I_%28obverse%29.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Gold_solidus_of_Justinian_I_(obverse).jpg"
+    title: "查士丁尼一世的索利都斯金幣"
+    creator: "Classical Numismatic Group（CNG）"
+    year: "約 546–565（鑄造年代）"
+    license: "CC BY-SA 3.0"
+    caption: "金幣上是戴頭盔、手持十字架圓球的拜占庭皇帝查士丁尼。索利都斯成色穩定，商人到遠方也願意收。"
+    kind: "當時"
 ---
 
 ## F1 是什麼、解決什麼問題

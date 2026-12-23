@@ -47,6 +47,7 @@ images:
   holder: 東京大學史料編纂所
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
   caption: 日文維基條目所用的石田三成像，圖說為「東京大学史料編纂所所蔵」；戰國武將的傳世肖像多為後世摹本，不能當成寫真看。
+  kind: 後世
 importance: 2
 learn:
   histories: [日本史, 朝鮮半島史]

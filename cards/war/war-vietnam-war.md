@@ -79,6 +79,23 @@ learn:
 crosscheck: { date: 2026-10-31, by: 獨立查核（claude-sonnet-5-5 另一次呼叫，未參與寫作，比對抓取的來源原文）, result: 通過, notes: "逐項對照來源與公認史實，未發現明確事實錯誤或捏造引文。東京灣決議引文與 Avalon 原文一致；54 萬（s1 為 536,000，s2 為 543,000）、美軍陣亡 58,220、春節攻勢約 77,000 人與 100 多個城鎮、1973 年 1 月 27 日巴黎協定、1975 年 4 月 30 日西貢陷落、1976 年統一等數字與日期都能對上。座標大致正確。幾處在來源被截斷處無法逐字確認，但與公認史實一致：參議院 88 比 2（s4 只寫兩票反對）、1968 年 3 月 31 日詹森宣布不競選連任、肯特州立大學事件、1973 年國會推翻否決通過《戰爭權力決議》。小處可改：(1) 滾雷行動，s4 寫 1965 年 2 月 13 日，一般認為持續轟炸從 3 月 2 日開始，卡片寫 3 月可接受；(2) 越南軍民死亡「100 萬到 300 多萬」略偏，s1 為 97 萬至 300 萬，宜改為「約 97 萬到 300 萬」。 小建議已依查核修正。" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/UH-1D_helicopters_in_Vietnam_1966.jpg/960px-UH-1D_helicopters_in_Vietnam_1966.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:UH-1D_helicopters_in_Vietnam_1966.jpg"
+    title: "美軍直升機運送士兵"
+    creator: "James K. F. Dung（美國陸軍攝影）"
+    year: "1966"
+    license: "Public domain"
+    caption: "1966 年，南越古芝附近，美軍士兵在直升機旁奔跑。1965 年起美國派出地面部隊，最多時約 54 萬人。"
+    kind: "當時"
+  - url: "https://upload.wikimedia.org/wikipedia/commons/d/d0/Vietnamese_refugees_on_US_carrier%2C_Operation_Frequent_Wind.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Vietnamese_refugees_on_US_carrier,_Operation_Frequent_Wind.jpg"
+    title: "撤離西貢的南越難民"
+    creator: "美國軍方（攝影者不詳）"
+    year: "1975"
+    license: "Public domain"
+    caption: "1975 年 4 月西貢陷落前後，南越難民搭直升機抵達美國軍艦，抱著孩子和僅有的行李。"
+    kind: "當時"
 ---
 
 ## A1 交戰方與聯盟結構

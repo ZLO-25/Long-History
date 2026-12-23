@@ -47,6 +47,7 @@ images:
   holder: 國立故宮博物院（臺北）
   license: Public domain（PD-Art／PD-old-100-expired；2026-11-10 已核對 Commons 檔案頁）
   caption: 畫的是安史之亂時唐玄宗逃往四川的隊伍，走在險峻的蜀道上；穿紅衣騎馬的就是玄宗。畫裡沒有直接畫出戰爭；這是後人畫的，不是當時的紀錄。
+  kind: 後世
 ---
 
 ## A1 交戰方與聯盟結構

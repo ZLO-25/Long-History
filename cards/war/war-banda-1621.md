@@ -39,6 +39,7 @@ images:
   holder: "荷蘭國家檔案館（Nationaal Archief）"
   license: "Public domain"
   caption: "荷蘭人在班達群島班達奈拉島蓋的拿騷堡平面圖，約 1651 年繪。荷蘭東印度公司 1621 年屠殺並佔領班達群島，為的是獨佔肉豆蔻。"
+  kind: 當時
 importance: 3
 learn:
   histories: [東南亞史, 歐洲史, 世界通史, 錢的歷史]

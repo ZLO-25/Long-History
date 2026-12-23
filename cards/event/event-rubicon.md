@@ -71,6 +71,7 @@ images:
   year: "15 世紀下半葉"
   license: "Public domain（PD-art）"
   caption: "15 世紀法國畫家筆下的凱撒渡河，是後人的想像，不是古代的樣子。"
+  kind: 後世
 ---
 
 ## C1 背景

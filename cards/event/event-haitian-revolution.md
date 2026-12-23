@@ -58,6 +58,16 @@ crosscheck:
 verification: 交叉確認
 lens_status: 無直接論述
 summary_card: true
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Toussaint_L%27Ouverture.jpg/960px-Toussaint_L%27Ouverture.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:Toussaint_L'Ouverture.jpg"
+    title: "騎馬舉刀的杜桑．盧維杜爾"
+    creator: "佚名（巴黎 Jean 出版）"
+    year: "約 1800"
+    holder: "約翰卡特布朗圖書館"
+    license: "Public domain"
+    caption: "曾是奴隸的杜桑穿著將軍制服、騎馬舉刀。他後來成為革命中最有權勢的領袖。"
+    kind: "當時"
 ---
 
 ## C1 背景

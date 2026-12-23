@@ -75,6 +75,16 @@ learn:
 crosscheck: { date: 2026-10-31, by: 獨立查核（claude-sonnet-5-5 另一次呼叫，未參與寫作，比對抓取的來源原文）, result: 通過, notes: "主要事實與來源或公認史實相符。尼克森 1971 年 8 月 15 日暫停美元兌金；1973 年 10 月 OAPEC 禁運；油價約 3 美元升至近 12 美元（s2）；禁運 1974 年 3 月解除（s2、s3、s5）；1973 年 11 月 7 日宣布獨立計畫（s3）；墨西哥 1982 年 8 月宣布無力還債（s8）；1980 年前後通膨約 14%（s7）。一手引文「meet our own energy needs without depending on any foreign energy sources」可在 s10 原文逐字找到。座標大致正確。「只收美元條約」一事標示為來源不足，處理得當。s6 彭博全文未抓取成功，沙國購買公債的安排、1974 年 6 月成立經濟合作委員會、2016 年公布約 1,168 億美元，無法逐字核對，但與公認報導一致。F8 中「石油貿易以產油國政府與國際石油公司為主」一句掛 s2，來源支持較弱，屬措辭層面。" }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/%22NO_GAS%22_SIGNS_WERE_A_COMMON_SIGHT_IN_OREGON_DURING_THE_FALL_OF_1973%2C_SUCH_AS_AT_THIS_STATION_IN_LINCOLN_CITY_ALONG..._-_NARA_-_555416.jpg/960px-%22NO_GAS%22_SIGNS_WERE_A_COMMON_SIGHT_IN_OREGON_DURING_THE_FALL_OF_1973%2C_SUCH_AS_AT_THIS_STATION_IN_LINCOLN_CITY_ALONG..._-_NARA_-_555416.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:\"NO_GAS\"_SIGNS_WERE_A_COMMON_SIGHT_IN_OREGON_DURING_THE_FALL_OF_1973,_SUCH_AS_AT_THIS_STATION_IN_LINCOLN_CITY_ALONG..._-_NARA_-_555416.jpg"
+    title: "「抱歉，今天沒有汽油」告示"
+    creator: "David Falconer（美國環保署 DOCUMERICA 計畫）"
+    year: "1973-10"
+    holder: "美國國家檔案館"
+    license: "Public domain"
+    caption: "1973 年秋天，美國奧勒岡州加油站掛出的牌子。阿拉伯產油國減產禁運後油價大漲，許多地方買不到汽油。"
+    kind: "當時"
 ---
 
 ## F1 是什麼、解決什麼問題

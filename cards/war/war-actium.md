@@ -74,6 +74,7 @@ images:
   holder: "英國皇家博物館格林威治館（國家海事博物館，倫敦）"
   license: "Public domain（PD-art）"
   caption: "17 世紀畫家想像的亞克興海戰，畫面是後人的想像，不是當時的記錄。"
+  kind: 後世
 ---
 
 ## A1 交戰方與聯盟結構

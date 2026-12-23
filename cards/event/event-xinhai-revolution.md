@@ -46,6 +46,22 @@ images:
   license: Public domain（PD-China／PD-anon-1923；2026-11-10 已核對 Commons 檔案頁）
   caption: 1911 年 10 月武昌起義後，革命軍在武昌成立湖北軍政府，門前掛著起義用的十八星旗；各省接著紛紛宣布獨立。
   kind: 當時
+diagram:
+  title: "清朝為什麼在辛亥革命後垮臺？"
+  shape: converge
+  nodes:
+    - {"id": "n1", "icon": "🏳️", "label": "對外接連戰敗"}
+    - {"id": "n2", "icon": "👑", "label": "皇族內閣上路"}
+    - {"id": "n3", "icon": "✊", "label": "革命黨一再起義"}
+    - {"id": "n4", "icon": "🚂", "label": "鐵路收歸國有"}
+    - {"id": "n5", "icon": "🚩", "label": "清帝退位、共和"}
+  edges:
+    - {"from": "n1", "to": "n5", "label": "朝廷威信大降"}
+    - {"from": "n2", "to": "n5", "label": "立憲派很失望"}
+    - {"from": "n3", "to": "n5", "label": "革命主張傳開"}
+    - {"from": "n4", "to": "n5", "label": "引爆保路、武昌"}
+  note: "清帝退位還靠袁世凱與革命軍談判。財政危機、滿漢矛盾沒另外畫；革命後並沒有馬上安定。"
+  src: ["s1", "s2", "s3"]
 ---
 
 ## C1 背景

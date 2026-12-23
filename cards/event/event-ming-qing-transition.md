@@ -56,6 +56,22 @@ crosscheck:
 verification: 交叉確認
 lens_status: 無直接論述
 summary_card: true
+diagram:
+  title: "明朝為什麼在 1644 年滅亡？"
+  shape: converge
+  nodes:
+    - {"id": "n1", "icon": "💸", "label": "財政吃緊"}
+    - {"id": "n2", "icon": "🌾", "label": "旱災饑荒、民變"}
+    - {"id": "n3", "icon": "🤨", "label": "皇帝猜疑臣下"}
+    - {"id": "n4", "icon": "🏹", "label": "東北清朝興起"}
+    - {"id": "n5", "icon": "🏯", "label": "明亡、清軍入京"}
+  edges:
+    - {"from": "n1", "to": "n5", "label": "國庫撐不住"}
+    - {"from": "n2", "to": "n5", "label": "李自成攻破北京"}
+    - {"from": "n3", "to": "n5", "label": "常換大臣、殺將"}
+    - {"from": "n4", "to": "n5", "label": "聯合吳三桂入關"}
+  note: "白銀減少是否害死明朝有爭議，沒畫進來。改朝換代的戰亂估計約 2,500 萬人死亡。"
+  src: ["s1", "s2", "s3"]
 ---
 
 ## C1 背景

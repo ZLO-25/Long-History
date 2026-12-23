@@ -79,6 +79,22 @@ images:
     license: "CC BY 3.0"
     caption: "人們爬上布蘭登堡門前的柏林圍牆。1989 年 11 月圍牆開放，是冷戰走向結束最有代表性的一刻。"
     kind: "當時"
+diagram:
+  title: "蘇聯為什麼會解體？"
+  shape: converge
+  nodes:
+    - {"id": "n1", "icon": "📉", "label": "經濟停滯、花費重"}
+    - {"id": "n2", "icon": "🗣️", "label": "戈巴契夫鬆綁"}
+    - {"id": "n3", "icon": "🚩", "label": "各共和國民族主義"}
+    - {"id": "n4", "icon": "💥", "label": "1991 政變失敗"}
+    - {"id": "n5", "icon": "🧩", "label": "蘇聯解體"}
+  edges:
+    - {"from": "n1", "to": "n5", "label": "國力越來越吃力"}
+    - {"from": "n2", "to": "n5", "label": "言論選舉放寬"}
+    - {"from": "n3", "to": "n5", "label": "想自主的聲音高"}
+    - {"from": "n4", "to": "n5", "label": "中央權威崩潰"}
+  note: "哪個原因最重要，各家看法不同；美國並沒有積極推動蘇聯瓦解。"
+  src: ["s1", "s2", "s8", "s9"]
 ---
 
 ## C1 背景

@@ -91,6 +91,22 @@ images:
     license: "Public domain"
     caption: "1916 年，英軍士兵占領一條德軍壕溝，一人持槍在溝邊守望。第一次世界大戰的西線，就在這樣的壕溝裡僵持了好幾年。"
     kind: "當時"
+diagram:
+  title: "一件刺殺案，怎麼變成世界大戰？"
+  shape: converge
+  nodes:
+    - {"id": "n1", "icon": "🏭", "label": "德國崛起、破平衡"}
+    - {"id": "n2", "icon": "🔫", "label": "軍備與殖民競爭"}
+    - {"id": "n3", "icon": "🔗", "label": "兩大同盟綁一起"}
+    - {"id": "n4", "icon": "💥", "label": "皇儲遇刺"}
+    - {"id": "n5", "icon": "🌍", "label": "第一次世界大戰"}
+  edges:
+    - {"from": "n1", "to": "n5", "label": "列強的平衡動搖"}
+    - {"from": "n2", "to": "n5", "label": "彼此對立升高"}
+    - {"from": "n3", "to": "n5", "label": "一國開戰拖一串"}
+    - {"from": "n4", "to": "n5", "label": "點燃導火線"}
+  note: "前三項是早就存在的結構，刺殺是導火線。巴爾幹的民族衝突沒畫進來。"
+  src: ["s1", "s2"]
 ---
 
 ## A1 交戰方與聯盟結構

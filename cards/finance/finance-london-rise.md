@@ -83,6 +83,20 @@ images:
     license: "Public domain"
     caption: "銀行家內森．羅斯柴爾德在倫敦經營金融生意，戰爭期間替英國政府轉運款項。這幅肖像是他去世後才畫的。"
     kind: "後世"
+diagram:
+  title: "倫敦為什麼能取代阿姆斯特丹？"
+  shape: converge
+  nodes:
+    - {"id": "n1", "icon": "💰", "label": "英國借得到錢"}
+    - {"id": "n2", "icon": "🌷", "label": "荷蘭被法軍佔領"}
+    - {"id": "n3", "icon": "🤝", "label": "戰後借錢給外國"}
+    - {"id": "n4", "icon": "🏦", "label": "倫敦成金融中心"}
+  edges:
+    - {"from": "n1", "to": "n4", "label": "撐住長年戰爭"}
+    - {"from": "n2", "to": "n4", "label": "阿姆斯特丹受衝擊"}
+    - {"from": "n3", "to": "n4", "label": "資金生意聚倫敦"}
+  note: "這是幾十年的過程，不是滑鐵盧一戰決定的。學者對制度或戰爭哪個重要看法不同。"
+  src: ["s1", "s2", "s5", "s6", "s8"]
 ---
 
 ## F1 是什麼、解決什麼問題

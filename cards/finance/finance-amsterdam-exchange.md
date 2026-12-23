@@ -88,7 +88,7 @@ lens_status: 依公開資料推論，未對照原書
 diagram:
   title: "股票交易所是怎麼來的"
   nodes:
-    - {"id": "n1", "icon": "⛵", "label": "遠航風險大、花錢"}
+    - {"id": "n1", "icon": "⛵", "label": "遠航風險大又花錢"}
     - {"id": "n2", "icon": "🤝", "label": "合組公司大家認股"}
     - {"id": "n3", "icon": "🔁", "label": "想拿回錢只能轉賣"}
     - {"id": "n4", "icon": "🏛️", "label": "蓋好交易所大樓"}

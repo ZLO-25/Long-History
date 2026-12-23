@@ -79,7 +79,7 @@ const cards = raw.filter((c) => c.fm?.id).map((c) => {
   return {
     id: f.id, type, typeLabel: TYPE_LABEL[type], name: f.name, aliases: (f.aliases ?? []).map(String),
     aliases_show: orderAliases(String(f.name), (f.aliases ?? []).map(String), f.aliases_main),
-    civilization: f.civilization ?? [], civPaths: civPathsOf(f.civilization ?? []), track: f.track, time: f.time, summary_line: f.summary_line,
+    civilization: f.civilization ?? [], civPaths: civPathsOf(f.civilization ?? []), track: f.track, time: f.time, summary_line: f.summary_line, ...(f.one_line ? { one_line: String(f.one_line) } : {}),
     place: {
       ...f.place,
       secondary_fields: f.place?.secondary_fields ?? [],

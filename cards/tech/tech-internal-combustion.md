@@ -11,6 +11,7 @@ time:
   precision: exact
   src: [s1, s2, s4, s5]
 summary_line: 技術｜工業／製造區｜德國科隆—曼海姆｜內燃機與汽車
+one_line: "燃料直接在汽缸裡燃燒的引擎又小又輕，才有汽車和飛機，也讓世界更依賴石油。"
 place:
   primary_field: 工業／製造區
   secondary_fields: [城市／都會, 商路]

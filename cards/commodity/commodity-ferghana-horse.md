@@ -11,6 +11,7 @@ time:
   precision: disputed
   src: [s1, s2]
 summary_line: 物資｜資源產地｜大宛（今費爾干納盆地）｜大宛馬（天馬）
+one_line: "漢武帝為了對抗匈奴想要大宛的好馬，遠征之後，西域許多城邦改投漢朝。"
 place:
   primary_field: 資源產地
   secondary_fields: [戰場, 商路]

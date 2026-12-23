@@ -94,6 +94,7 @@ a { color: var(--accent); }
 .result.compact { grid-template-columns: auto auto 1fr; padding: 5px 8px; margin: 3px 0; opacity: .6; align-items: center; }
 .result.compact.active { opacity: 1; border-color: #c9b98f; }
 .result.compact .r-name { font-weight: 400; font-size: 13.5px; }
+.result.compact .r-why { display: block; font-size: 12px; }
 .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 .vgroup h4 { margin: 12px 0 2px; font-size: 13px; color: var(--muted); }
 

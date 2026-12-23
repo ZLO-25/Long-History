@@ -41,3 +41,7 @@ export const ENTITY_COLORS = ['#2b6cb0', '#c05621', '#2f855a', '#9b2c2c', '#6b46
 export const fmtEcon = (v: number, metric: string) =>
   metric === 'population' ? (v >= 1e4 ? `${(v / 1e4).toLocaleString('zh-TW', { maximumFractionDigits: v >= 1e6 ? 0 : 1 })} 萬` : v.toLocaleString())
   : metric === 'silver' ? `${v}%` : v.toLocaleString();
+
+/** 卡片的「💡 一句話」：學習卡的 why_care → 卡片的 one_line → 卡名（不加 [sN] 代號） */
+export const whyLine = (c: { name: string; one_line?: string; learn?: { why_care?: string } | null }) =>
+  (c.learn?.why_care ?? c.one_line ?? c.name).replace(/\[s\d+\]/g, '');

@@ -11,6 +11,7 @@ time:
   precision: approx
   src: [s1, s3, s4]
 summary_line: 技術｜思想場域｜美因茲｜古騰堡印刷機
+one_line: "古騰堡用金屬活字和壓印機印書，又快又便宜，新想法傳得更快，也幫助了宗教改革。"
 place:
   primary_field: 思想場域
   secondary_fields: [工業／製造區, 城市／都會]

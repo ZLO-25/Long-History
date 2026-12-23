@@ -11,6 +11,7 @@ time:
   precision: approx
   src: [s1, s2, s3]
 summary_line: 建築｜商路｜洛陽連江南與涿郡｜隋唐大運河
+one_line: "隋朝開的大運河，把黃河和長江連起來，南方的糧食能運到北方，也讓分裂剛結束的南北更緊密。"
 place:
   primary_field: 商路
   secondary_fields: [城市／都會, 宮廷／政治中心]

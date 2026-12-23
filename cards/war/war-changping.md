@@ -11,6 +11,7 @@ time:
   precision: exact
   src: [s1]
 summary_line: 戰爭｜戰場｜長平（今山西高平）｜長平之戰
+one_line: "秦國在長平大敗趙國，趙國兵力從此一蹶不振，是秦國走向統一的重要一仗。"
 place:
   primary_field: 戰場
   secondary_fields: [資源產地]

@@ -11,6 +11,7 @@ time:
   precision: exact
   src: [s1, s2]
 summary_line: 大事｜宮廷／政治中心｜蘭尼米德｜大憲章
+one_line: "英國貴族逼國王接受的文件，說國王也要守規矩，後來影響了議會和美國憲法。"
 place:
   primary_field: 宮廷／政治中心
   locations:

@@ -11,6 +11,7 @@ time:
   precision: approx
   src: [s1, s2, s3]
 summary_line: 大事｜思想場域｜長安｜漢武帝獨尊儒術
+one_line: "漢武帝讓儒家成為官方學說，影響中國政治和教育很久，但實際治國不只用儒家。"
 place:
   primary_field: 思想場域
   secondary_fields: [宮廷／政治中心]

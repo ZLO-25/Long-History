@@ -11,6 +11,7 @@ time:
   precision: approx
   src: [s1, s2]
 summary_line: 建築｜商路｜興安（今廣西桂林）｜靈渠
+one_line: "秦朝為了運糧征服嶺南而開的水道，把長江和珠江兩大水系接了起來，後來也用來灌溉。"
 place:
   primary_field: 商路
   secondary_fields: [戰場]

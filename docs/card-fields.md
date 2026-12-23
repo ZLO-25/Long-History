@@ -43,7 +43,8 @@
 | `time.start` / `time.end` | 核心 | 年份整數，西元前用負數（前 431 年 → `-431`）；單一年份兩者相同 |
 | `time.precision` | 核心 | `exact`｜`approx`｜`disputed` |
 | `time.src` | 核心 | 年份的來源代號，例 `[s1, s2]` |
-| `summary_line` | 核心 | 時間軸標籤，固定格式 `類型｜場域｜地點｜名稱` |
+| `summary_line` | 核心 | 固定格式 `類型｜場域｜地點｜名稱`（資料欄位；畫面上時間軸只寫卡名） |
+| `one_line` | 選填（沒有 `learn.why_care` 的卡要寫） | 25–60 字一句白話：這是什麼＋為什麼重要，取自內文、不加 `[s1]`；卡片頁與清單的 💡 那行用 |
 | `place.primary_field` | 核心 | 主場域，**只能 1 個**（選項見第 6 節） |
 | `place.secondary_fields` | 選填 | 次場域，可多個 |
 | `place.locations[]` | 核心 | 至少 1 個地點，每個地點欄位如下 |

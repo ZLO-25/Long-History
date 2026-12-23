@@ -11,6 +11,7 @@ time:
   precision: approx
   src: [s1, s2]
 summary_line: 金融｜金融中心｜倫敦｜英格蘭銀行與國債
+one_line: "為了借錢給政府打仗而成立的銀行，讓國債比較可靠，後來變成英國的中央銀行。"
 place:
   primary_field: 金融中心
   secondary_fields: [宮廷／政治中心]

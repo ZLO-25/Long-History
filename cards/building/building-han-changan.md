@@ -11,6 +11,7 @@ time:
   precision: approx
   src: [s1, s2]
 summary_line: 建築｜城市／都會｜長安（今西安西北）｜漢長安城
+one_line: "西漢和新朝的首都，城裡有大市場，還有波斯商人做生意，是絲路東邊的終點。"
 place:
   primary_field: 城市／都會
   secondary_fields: [宮廷／政治中心, 商路]

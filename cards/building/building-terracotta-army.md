@@ -11,6 +11,7 @@ time:
   precision: approx
   src: [s1, s2]
 summary_line: 建築｜宮廷／政治中心｜驪山（今西安臨潼）｜秦始皇陵兵馬俑
+one_line: "秦始皇陵的陪葬坑，一大批陶俑像守衛一樣陪著皇帝，1974年農民挖井時才發現。"
 place:
   primary_field: 宮廷／政治中心
   secondary_fields: [工業／製造區]

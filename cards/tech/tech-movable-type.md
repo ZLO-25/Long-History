@@ -11,6 +11,7 @@ time:
   precision: approx
   src: [s1, s2, s3]
 summary_line: 技術｜思想場域｜北宋｜雕版與活字印刷
+one_line: "先把字刻在整塊木板上印，後來又把每個字做成小字模重排，讓書能大量複製。"
 place:
   primary_field: 思想場域
   secondary_fields: [工業／製造區]

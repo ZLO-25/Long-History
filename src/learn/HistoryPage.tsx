@@ -4,7 +4,7 @@ import type { Progress } from './progress';
 import { MysteryList } from './MysteryList';
 import { ERA_BINS, unitsOf, unitYear } from './util';
 import { DiveEntries } from '../components/DiveEntries';
-import { fmtYear, TYPE_COLOR, TYPE_ICON, TYPE_VAR } from '../lib/format';
+import { fmtYear, TYPE_COLOR, TYPE_ICON, TYPE_VAR, whyLine } from '../lib/format';
 import { intent } from '../lib/detail';
 
 export function HistoryPage({ index, h, cards, p, onUnit, onCard, onHistory, onSim, onDive }: {
@@ -39,7 +39,7 @@ export function HistoryPage({ index, h, cards, p, onUnit, onCard, onHistory, onS
               <span className="ic" style={{ color: TYPE_VAR[c.type] }} aria-label={c.typeLabel}>{TYPE_ICON[c.type]}</span>
               <span className="nm">{c.name}{p.cards[c.id] && <small> ✓讀過</small>}</span>
               <span className="yr">{fmtYear(c.time.start)}</span>
-              <span className="why">{c.learn?.why_care ?? c.summary_line}</span>
+              <span className="why">{whyLine(c)}</span>
             </button>
           ))}
         </div>;

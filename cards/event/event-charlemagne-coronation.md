@@ -11,6 +11,7 @@ time:
   precision: exact
   src: [s1, s2]
 summary_line: 大事｜宮廷／政治中心｜羅馬聖彼得大教堂｜查理曼加冕
+one_line: "西歐三百多年沒有皇帝後，法蘭克王查理曼加冕稱帝，也埋下教宗和皇帝爭權的伏筆。"
 place:
   primary_field: 宮廷／政治中心
   secondary_fields: [思想場域]

@@ -11,6 +11,7 @@ time:
   precision: approx
   src: [s1, s2, s3]
 summary_line: 技術｜工業／製造區｜英格蘭中部｜蒸汽機
+one_line: "燒煤把水變成蒸汽來推動機器，讓人類不再只靠人力和獸力，推動了工業革命。"
 place:
   primary_field: 工業／製造區
   secondary_fields: [資源產地]

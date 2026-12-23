@@ -11,6 +11,7 @@ time:
   precision: exact
   src: [s1, s2, s3]
 summary_line: 戰爭｜戰場｜汴京（開封）｜靖康之變／宋金戰爭
+one_line: "金軍攻破北宋都城、俘走徽宗和欽宗，北宋滅亡，朝廷南遷成為南宋。"
 place:
   primary_field: 戰場
   secondary_fields: [宮廷／政治中心, 城市／都會]

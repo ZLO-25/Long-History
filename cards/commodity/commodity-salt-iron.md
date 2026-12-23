@@ -11,6 +11,7 @@ time:
   precision: approx
   src: [s1]
 summary_line: 物資｜工業／製造區｜漢帝國各地鐵官｜鹽與鐵（漢代鹽鐵官營）
+one_line: "漢朝把人人要用的鹽和鐵收歸國家經營，替打匈奴籌錢，也引發「國家該不該做生意」的爭論。"
 place:
   primary_field: 工業／製造區
   secondary_fields: [資源產地, 宮廷／政治中心]

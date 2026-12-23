@@ -11,6 +11,7 @@ time:
   precision: exact
   src: [s1, s2]
 summary_line: 大事｜宮廷／政治中心｜平城遷洛陽｜北魏孝文帝改革
+one_line: "鮮卑人建立的北魏遷都洛陽，改穿漢服、說漢語、改漢姓，也推行分田給農民的制度。"
 place:
   primary_field: 宮廷／政治中心
   locations:

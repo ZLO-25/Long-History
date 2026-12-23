@@ -11,6 +11,7 @@ time:
   precision: exact
   src: [s1, s2]
 summary_line: 大事｜宮廷／政治中心｜長安｜鹽鐵會議
+one_line: "漢朝官員和儒生辯論鹽鐵該不該由國家經營，結果大多保留，這場辯論被寫進《鹽鐵論》。"
 place:
   primary_field: 宮廷／政治中心
   secondary_fields: [思想場域]

@@ -26,6 +26,8 @@ export interface Card {
   civilization: string[]; civPaths: string[]; track: 'china' | 'west' | 'east' | 'other';
   time: { start: number; end: number; precision: string };
   summary_line: string;
+  /** 一句白話：這是什麼＋為什麼重要（沒有 learn.why_care 的卡才需要；💡 那行用） */
+  one_line?: string;
   place: { primary_field: string; secondary_fields: string[]; locations: Location[]; scale: string };
   routes: string[]; structure_tags: string[]; topics: string[]; links: string[]; frameworks: string[];
   summary_card: boolean;

@@ -11,6 +11,7 @@ time:
   precision: disputed
   src: [s1, s2, s4]
 summary_line: 技術｜思想場域｜洛陽｜造紙術
+one_line: "用樹皮、麻、破布做成紙，又輕又便宜，讓公文和書籍更容易製作、保存和流傳。"
 place:
   primary_field: 思想場域
   secondary_fields: [工業／製造區, 商路]

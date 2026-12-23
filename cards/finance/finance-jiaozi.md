@@ -11,6 +11,7 @@ time:
   precision: disputed
   src: [s1, s2]
 summary_line: 金融｜金融中心｜成都｜交子
+one_line: "北宋四川出現的紙錢，常被認為是世界最早的紙幣，讓人不用搬重鐵錢，但發太多就貶值。"
 place:
   primary_field: 金融中心
   secondary_fields: [商路, 宮廷／政治中心]

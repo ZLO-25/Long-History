@@ -11,6 +11,7 @@ time:
   precision: exact
   src: [s1, s2, s3]
 summary_line: 金融｜金融中心｜佛羅倫斯｜梅迪奇銀行與複式簿記
+one_line: "佛羅倫斯梅迪奇家族的銀行，用匯票和複式簿記做跨國生意，後來因爛帳和政治風波倒閉。"
 place:
   primary_field: 金融中心
   secondary_fields: [商路, 宮廷／政治中心]

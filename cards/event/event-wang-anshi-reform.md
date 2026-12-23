@@ -11,6 +11,7 @@ time:
   precision: exact
   src: [s1, s2]
 summary_line: 大事｜宮廷／政治中心｜開封｜王安石變法
+one_line: "北宋為了解決官多、兵多、花錢多而推行新法，增加了收入，也引發長期的黨爭。"
 place:
   primary_field: 宮廷／政治中心
   secondary_fields: [城市／都會]

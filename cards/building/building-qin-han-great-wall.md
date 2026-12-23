@@ -11,6 +11,7 @@ time:
   precision: approx
   src: [s1, s3, s4]
 summary_line: 建築｜戰場｜中國北方邊疆｜秦漢長城
+one_line: "秦漢為了防禦北方匈奴修築的長牆，牆的位置會往前推，並不是固定不變的國界。"
 place:
   primary_field: 戰場
   secondary_fields: [商路]

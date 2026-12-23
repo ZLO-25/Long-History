@@ -11,6 +11,7 @@ time:
   precision: approx
   src: [s1, s2, s6]
 summary_line: 技術｜城市／都會｜紐約珍珠街｜電力與電網
+one_line: "發電廠集中發電、用電線送到各處，讓工廠和家庭打開開關就有光和動力。"
 place:
   primary_field: 城市／都會
   secondary_fields: [工業／製造區]

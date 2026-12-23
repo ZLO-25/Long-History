@@ -1,6 +1,6 @@
 // 依年代排列的全部卡片（手機版的「垂直時間軸」）。搜尋結果在 SearchResults.tsx
 import type { Card } from '../types';
-import { activeAt, fmtYear, yr, DEEP_YEAR, TYPE_COLOR } from '../lib/format';
+import { activeAt, fmtYear, yr, DEEP_YEAR, TYPE_COLOR, whyLine } from '../lib/format';
 import { intent } from '../lib/detail';
 
 export function ResultList({ cards, year, onOpen }: { cards: Card[]; year: number; onOpen: (id: string) => void }) {
@@ -22,7 +22,7 @@ export function ResultList({ cards, year, onOpen }: { cards: Card[]; year: numbe
             <button key={c.id} className={`result compact ${activeAt(c, year) ? 'active' : ''}`} onClick={() => onOpen(c.id)} {...intent('card', c.id)}>
               <span className="dot" style={{ background: TYPE_COLOR[c.type] }} />
               <span className="r-time">{c.time.start < DEEP_YEAR && '約 '}{fmtYear(c.time.start)}</span>
-              <span className="r-name">{c.summary_line}</span>
+              <span className="r-name">{c.name}<small className="muted r-why">{whyLine(c)}</small></span>
             </button>
           ))}
         </div>

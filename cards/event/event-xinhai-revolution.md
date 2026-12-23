@@ -11,6 +11,7 @@ time:
   precision: exact
   src: [s1, s2, s4]
 summary_line: 大事｜宮廷／政治中心｜武昌｜辛亥革命
+one_line: "清朝被推翻、中華民國成立，中國結束帝制，但之後並沒有馬上得到穩定的民主。"
 place:
   primary_field: 宮廷／政治中心
   secondary_fields: [城市／都會, 戰場]

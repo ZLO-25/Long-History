@@ -11,6 +11,7 @@ time:
   precision: exact
   src: [s1, s2, s3]
 summary_line: 金融｜金融中心｜紐約｜紐約證券交易所
+one_line: "讓股票和債券能在固定地點、照固定規則買賣的市場，是今天全球最大的股票交易所之一。"
 place:
   primary_field: 金融中心
   secondary_fields: [城市／都會]

@@ -11,6 +11,7 @@ time:
   precision: approx
   src: [s1, s3]
 summary_line: 技術｜港口／海峽｜廣州｜指南針與航海羅盤
+one_line: "磁化的針會指向南北，讓船在陰天、起霧時也能辨方向，幫助遠洋航行和貿易。"
 place:
   primary_field: 港口／海峽
   secondary_fields: [商路]

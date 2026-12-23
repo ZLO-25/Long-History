@@ -11,6 +11,7 @@ time:
   precision: exact
   src: [s1, s2, s3]
 summary_line: 技術｜港口／海峽｜紐瓦克—休士頓｜貨櫃運輸
+one_line: "用統一大小的大鐵箱裝貨，卡車、船、火車直接換裝，運費大降，也推動了全球化。"
 place:
   primary_field: 港口／海峽
   secondary_fields: [商路, 工業／製造區]

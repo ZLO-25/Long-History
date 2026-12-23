@@ -3,7 +3,7 @@
 // 沒有 learn 的卡走同一頁、標「簡要版」，沒有的段落不顯示。課裡的卡片是另一個元件（learn/LearnCard.tsx）。
 import { useMemo, useState, type ReactNode } from 'react';
 import type { Card, History, Index } from '../types';
-import { fmtRange, PRECISION_LABEL, TYPE_COLOR, TYPE_ICON, TYPE_VAR } from '../lib/format';
+import { fmtRange, PRECISION_LABEL, TYPE_COLOR, TYPE_ICON, TYPE_VAR, whyLine } from '../lib/format';
 import { directLens } from '../lib/lens';
 import { LearnText, SourceList, TermPop, type Term } from '../learn/LearnText';
 import { tierOrder } from '../learn/util';
@@ -92,7 +92,7 @@ export function CardPage({ card: c, index, history, onOpen, onTopic, onStory, on
         <h2>{c.name}{c.person?.name_romaji && <span className="romaji" lang="ja-Latn">{c.person.name_romaji}</span>}</h2>
         <div className="lc-meta">{fmtRange(c.time.start, c.time.end)}{c.time.precision !== 'exact' && '（約略）'}・{L?.track ?? c.civilization.join('、')}
           {c.verification === '爭議' && <span className="badge dispute" title="不同來源說法不一，內文並列各方說法">有爭議</span>}</div>
-        <p className="why">💡 {(L?.why_care ?? c.summary_line).replace(/\[s\d+\]/g, '')}</p>
+        <p className="why">💡 {whyLine(c)}</p>
         {views.length > 1 && (
           <div className="persp-switch">也可以從
             {views.map((h) => <button key={h.id} className={`chip ${viewId === h.id ? 'on' : ''}`} onClick={() => { setView(h.id); onHistory?.(h.id); }}>{h.name}</button>)}

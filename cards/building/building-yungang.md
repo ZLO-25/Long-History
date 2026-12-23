@@ -11,6 +11,7 @@ time:
   precision: approx
   src: [s1, s2]
 summary_line: 建築｜思想場域｜平城（今山西大同）｜雲岡石窟
+one_line: "北魏皇室支持開鑿的佛教石窟，把南亞、中亞的藝術和中國文化融合在一起。"
 place:
   primary_field: 思想場域
   secondary_fields: [宮廷／政治中心]

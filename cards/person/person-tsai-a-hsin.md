@@ -11,6 +11,7 @@ time:
   precision: disputed
   src: [s1, s2, s3, s5]
 summary_line: 人物｜城市／都會｜臺中、東京、加拿大｜蔡阿信
+one_line: "蔡阿信被稱為臺灣第一位女醫師，在臺中開醫院、辦產婆學校，訓練出約五百位接生人員。"
 place:
   primary_field: 城市／都會
   secondary_fields: [思想場域]

@@ -11,6 +11,7 @@ time:
   precision: disputed
   src: [s1, s2]
 summary_line: 大事｜宮廷／政治中心｜鎬京到洛邑｜平王東遷
+one_line: "周王室遷都到東方的洛邑，王權從此衰落，各地諸侯開始爭霸。"
 place:
   primary_field: 宮廷／政治中心
   locations:

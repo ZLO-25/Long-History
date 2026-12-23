@@ -11,6 +11,7 @@ time:
   precision: approx
   src: [s1, s2]
 summary_line: 大事｜商路｜長安到大夏｜張騫通西域
+one_line: "張騫出使西域雖然沒能結盟月氏，卻讓漢朝認識西方，之後交流增加，就是後來說的絲路。"
 place:
   primary_field: 商路
   secondary_fields: [宮廷／政治中心]

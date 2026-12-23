@@ -11,6 +11,7 @@ time:
   precision: disputed
   src: [s2]
 summary_line: 建築｜商路｜咸陽到九原（今包頭）｜秦直道
+one_line: "秦朝為了防匈奴修的軍事道路，讓軍隊能快速趕到北方，漢武帝也靠它反擊匈奴。"
 place:
   primary_field: 商路
   secondary_fields: [戰場]

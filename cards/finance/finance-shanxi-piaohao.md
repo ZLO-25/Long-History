@@ -11,6 +11,7 @@ time:
   precision: disputed
   src: [s1, s2, s3, s4]
 summary_line: 金融｜金融中心｜平遙｜山西票號
+one_line: "清代山西商人幫人匯錢的商號，商人拿匯票就能到外地領錢，不必運銀子冒險。"
 place:
   primary_field: 金融中心
   secondary_fields: [商路, 宮廷／政治中心]

@@ -11,6 +11,7 @@ time:
   precision: exact
   src: [s1, s2, s3]
 summary_line: 戰爭｜戰場｜范陽至洛陽、長安｜安史之亂
+one_line: "安祿山起兵反唐，唐朝雖然獲勝，卻從此由盛轉衰，地方軍閥勢力坐大。"
 place:
   primary_field: 戰場
   secondary_fields: [宮廷／政治中心]

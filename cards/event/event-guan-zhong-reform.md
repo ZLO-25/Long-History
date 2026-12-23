@@ -11,6 +11,7 @@ time:
   precision: approx
   src: [s1, s2]
 summary_line: 大事｜宮廷／政治中心｜齊國臨淄｜管仲改革（齊國）
+one_line: "管仲幫齊桓公改革，讓齊國富強，成為春秋第一位霸主，也成了後來各國變法的先例。"
 place:
   primary_field: 宮廷／政治中心
   secondary_fields: [資源產地]

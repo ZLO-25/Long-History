@@ -11,6 +11,7 @@ time:
   precision: exact
   src: [s1, s2, s5]
 summary_line: 技術｜商路｜英國斯托克頓—達靈頓｜鐵路
+one_line: "車輪在鐵軌上跑、用火車頭拉車廂，運貨便宜又快，也改變了戰爭和人們的時間。"
 place:
   primary_field: 商路
   secondary_fields: [工業／製造區, 資源產地]

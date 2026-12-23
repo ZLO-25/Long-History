@@ -11,6 +11,7 @@ time:
   precision: approx
   src: [s1, s2]
 summary_line: 建築｜資源產地｜蜀郡（今四川都江堰市）｜都江堰
+one_line: "戰國時秦國修的水利工程，不靠水壩就能分水、防洪、灌溉成都平原，到今天還在用。"
 place:
   primary_field: 資源產地
   secondary_fields: [工業／製造區]

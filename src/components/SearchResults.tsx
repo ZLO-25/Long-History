@@ -2,7 +2,7 @@
 import { Fragment, type ReactNode } from 'react';
 import type { Unit } from '../types';
 import type { AllHits, Hit } from '../lib/search';
-import { fmtRange, fmtYear, TYPE_ICON, TYPE_VAR } from '../lib/format';
+import { fmtRange, fmtYear, TYPE_ICON, TYPE_VAR, whyLine } from '../lib/format';
 import { intent } from '../lib/detail';
 
 /** 把 text 裡的搜尋詞標起來 */
@@ -50,7 +50,7 @@ export function SearchResults({ query, result: r, suggest, onUnit, onStory, onDi
             <span style={{ color: TYPE_VAR[h.card.type] }} title={h.card.typeLabel}>{TYPE_ICON[h.card.type]}</span>
             <span className="nm">{mark(h.card.name, r.terms)}</span>
             <span className="yr">{fmtRange(h.card.time.start, h.card.time.end)}</span>
-            <span className="why">{mark((h.card.learn?.why_care ?? h.card.summary_line).replace(/\[s\d+\]/g, ''), r.terms)}</span>
+            <span className="why">{mark(whyLine(h.card), r.terms)}</span>
             <Reasons hit={h} terms={r.terms} />
           </button></Fragment>)}
       </section>}

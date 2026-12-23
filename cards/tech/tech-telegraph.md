@@ -11,6 +11,7 @@ time:
   precision: exact
   src: [s1, s2, s4]
 summary_line: 技術｜思想場域｜華盛頓—巴爾的摩｜電報
+one_line: "用電線傳送訊號，訊息第一次能跑得比人和船快，改變了新聞、商業和外交。"
 place:
   primary_field: 思想場域
   secondary_fields: [商路, 金融中心]

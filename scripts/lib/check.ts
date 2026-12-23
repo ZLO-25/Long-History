@@ -138,6 +138,15 @@ export function checkCards(
       if (parts[3] !== f.name) warn('summary_line 第 4 段通常與 name 相同');
     }
 
+    // 一句白話（💡 那行）：沒有 learn.why_care 的卡用它
+    if (f.one_line !== undefined) {
+      if (typeof f.one_line !== 'string') err('one_line 必須是一段文字');
+      else {
+        if (f.one_line.length < 25 || f.one_line.length > 60) err(`one_line 要 25–60 字（目前 ${f.one_line.length} 字）`);
+        if (/\[s\d+\]|｜/.test(f.one_line)) err('one_line 不放 [s] 代號、也不是「｜」欄位串');
+      }
+    } else if (!f.learn?.why_care) warn('沒有 learn.why_care 的卡要寫 one_line（一句話：是什麼＋為什麼重要）');
+
     if (!Array.isArray(f.structure_tags) || !f.structure_tags.length) err('structure_tags 至少要有 1 個');
     for (const tag of f.structure_tags ?? []) if (!ctx.tags.has(tag)) err(`結構標籤「${tag}」不在 docs/structure-tags.md 詞表內`);
     // 主題標籤（data/topics.yaml）：把同一件事物的卡串成路徑

@@ -11,6 +11,7 @@ time:
   precision: disputed
   src: [s1, s2, s3, s4]
 summary_line: 技術｜戰場｜中國→歐洲｜火藥
+one_line: "硝石、木炭、硫磺混成的火藥，讓化學能變成武器的力量，改變了打仗和守城的方式。"
 place:
   primary_field: 戰場
   secondary_fields: [工業／製造區]

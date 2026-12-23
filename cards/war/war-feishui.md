@@ -11,6 +11,7 @@ time:
   precision: exact
   src: [s1, s2]
 summary_line: 戰爭｜戰場｜淝水（今安徽六安一帶）｜淝水之戰
+one_line: "東晉以少勝多打敗前秦，保住了南方，前秦隨後瓦解，北方又分裂。"
 place:
   primary_field: 戰場
   locations:

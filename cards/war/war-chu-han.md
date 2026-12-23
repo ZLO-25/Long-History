@@ -11,6 +11,7 @@ time:
   precision: exact
   src: [s1, s2]
 summary_line: 戰爭｜戰場｜關中到垓下｜楚漢戰爭
+one_line: "秦朝崩潰後，劉邦和項羽爭天下，最後劉邦獲勝建立漢朝，延續許多秦的制度。"
 place:
   primary_field: 戰場
   secondary_fields: [宮廷／政治中心, 資源產地]

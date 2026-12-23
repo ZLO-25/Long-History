@@ -11,6 +11,7 @@ time:
   precision: approx
   src: [s1, s2]
 summary_line: 物資｜商路｜長安經中亞到羅馬｜絲綢
+one_line: "漢代的絲綢是衣料，也能當錢用、當外交禮物，還一路傳到羅馬，讓羅馬人擔心錢往東方流。"
 place:
   primary_field: 商路
   secondary_fields: [宮廷／政治中心, 工業／製造區]

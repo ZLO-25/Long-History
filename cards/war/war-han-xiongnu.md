@@ -11,6 +11,7 @@ time:
   precision: approx
   src: [s1, s3]
 summary_line: 戰爭｜戰場｜河套、河西到漠北｜漢匈戰爭（含漠北之戰）
+one_line: "漢朝放棄靠和親換和平，和匈奴長期開戰，匈奴北遷，北方邊境威脅大幅減少。"
 place:
   primary_field: 戰場
   secondary_fields: [商路, 宮廷／政治中心]

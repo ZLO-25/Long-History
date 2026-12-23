@@ -11,6 +11,7 @@ time:
   precision: exact
   src: [s1, s2]
 summary_line: 大事｜宮廷／政治中心｜晉國（今山西）｜三家分晉
+one_line: "韓、趙、魏三家瓜分晉國，周王還承認了他們，常被看作春秋進入戰國的分水嶺。"
 place:
   primary_field: 宮廷／政治中心
   secondary_fields: [戰場]

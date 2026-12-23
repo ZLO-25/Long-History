@@ -45,6 +45,16 @@ sources:
   - { id: s11, title: "Grand Canal (China) — Wikipedia", url: "https://en.wikipedia.org/wiki/Grand_Canal_(China)", accessed: 2026-10-25 }
 verification: 交叉確認
 lens_status: 無直接論述
+images:
+  - url: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/East_and_West_Shaking_hands_at_the_laying_of_last_rail_Union_Pacific_Railroad_-_Restoration.jpg/960px-East_and_West_Shaking_hands_at_the_laying_of_last_rail_Union_Pacific_Railroad_-_Restoration.jpg"
+    page: "https://commons.wikimedia.org/wiki/File:East_and_West_Shaking_hands_at_the_laying_of_last_rail_Union_Pacific_Railroad_-_Restoration.jpg"
+    title: "美國橫貫鐵路接軌典禮"
+    creator: "Andrew J. Russell（Adam Cuerden 修復）"
+    year: "1869-05-10"
+    holder: "耶魯大學圖書館"
+    license: "Public domain"
+    caption: "兩輛火車頭車頭相對，中間兩人握手，四周擠滿工人與來賓。1869 年 5 月，第一條橫貫美國的鐵路在猶他州接通。"
+    kind: "當時"
 ---
 
 ## T1 是什麼、解決什麼問題

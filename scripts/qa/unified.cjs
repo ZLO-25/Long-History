@@ -260,6 +260,47 @@ const offline = (ctx) => ctx.route(/openfreemap\.org|wikimedia\.org/, (r) => r.a
     await p.context().close();
   }
 
+  // ---- 時間軸只寫卡名、💡 不是欄位串、內文沒有段落代碼 ----
+  {
+    const noLine = ix.cards.filter((c) => !c.learn?.why_care && !c.one_line);
+    ok(!noLine.length, '沒有 why_care 的卡都有 one_line', noLine.slice(0, 5).map((c) => c.id).join());
+    for (const [vw, vh, label] of [[1280, 800, '桌機'], [390, 844, '手機']]) {
+      const ctx = await b.newContext({ viewport: { width: vw, height: vh }, hasTouch: vw < 500, isMobile: vw < 500 });
+      await offline(ctx);
+      const p = await ctx.newPage(), errs = watch(p);
+      if (vw > 500) {
+        await p.goto(base, { waitUntil: 'networkidle' });
+        await p.click('.timeline .era-seg button:text-is("近代早期")'); await p.waitForTimeout(900);
+        const t = await p.evaluate(() => {
+          const svg = document.querySelector('.timeline svg'), R = svg.getBoundingClientRect();
+          const nodes = [...svg.querySelectorAll('.node')].map((n) => ({ s: n.querySelector('text').textContent, t: n.querySelector('text').getBoundingClientRect(), bar: n.querySelector('rect').getBoundingClientRect() }));
+          return { n: nodes.length, pipe: nodes.filter((o) => o.s.includes('｜')).map((o) => o.s), cut: nodes.filter((o) => o.t.right > R.right + 1 && (o.t.left < R.right || o.bar.left < R.right)).map((o) => o.s) };
+        });
+        ok(t.n > 10 && !t.pipe.length, `${label}：時間軸放大後只寫卡名（${t.n} 個）`, t.pipe.slice(0, 2).join('；'));
+        ok(!t.cut.length, `${label}：時間軸名稱沒有被右緣切掉`, t.cut.slice(0, 3).join('；'));
+      }
+      const c = ix.cards.find((x) => x.id === 'commodity-silk');
+      await p.goto(base + '?card=commodity-silk', { waitUntil: 'networkidle' });
+      const why = await p.textContent('.card-page .why');
+      ok(why === `💡 ${c.one_line}`, `${label}：卡片頁 💡 是一句話`, why);
+      for (const url of [`?q=${q('絲綢')}`, `?history=${hist.id}`]) {
+        await p.goto(base + url, { waitUntil: 'networkidle' });
+        await p.waitForSelector('.lresult .why');
+        const bad = await p.$$eval('.lresult .why', (x) => x.map((e) => e.textContent).filter((s) => s.includes('｜')));
+        ok(!bad.length, `${label}：${url} 清單的說明不是欄位串`, bad[0] ?? '');
+      }
+      // 原本寫「見 P3」的卡：讀到的是段落標題
+      await p.goto(base + '?card=person-alexander', { waitUntil: 'networkidle' });
+      await p.waitForSelector('.card-page h2');
+      await p.waitForTimeout(600);
+      await p.$eval('.card-page .cp-more', (d) => { d.open = true; });
+      const text = await p.textContent('.card-page');
+      ok(!/(見|寫在)\s*[A-Z]\d+/.test(text) && /見『[^』]+』/.test(text), `${label}：內文沒有段落代碼，寫的是段落標題`);
+      ok(!errs.length, `${label}：沒有 console 錯誤`, errs.slice(0, 2).join(' / '));
+      await ctx.close();
+    }
+  }
+
   console.log(fail ? `${fail} 項失敗` : '全部通過');
   await b.close();
   process.exit(fail ? 1 : 0);

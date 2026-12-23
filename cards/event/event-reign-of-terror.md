@@ -74,6 +74,20 @@ images:
     license: "Public domain"
     caption: "廣場上擠滿軍隊與民眾，斷頭台立在中間，囚車一輛輛駛來。1794 年 7 月，推動恐怖統治的羅伯斯比自己也被送上斷頭台。"
     kind: "當時"
+diagram:
+  title: "法國革命為什麼走向恐怖統治？"
+  shape: converge
+  nodes:
+    - {"id": "n1", "icon": "🌍", "label": "各國聯軍壓境"}
+    - {"id": "n2", "icon": "🔥", "label": "旺代等地叛亂"}
+    - {"id": "n3", "icon": "🍞", "label": "物價不斷上漲"}
+    - {"id": "n4", "icon": "⚠️", "label": "恐怖統治"}
+  edges:
+    - {"from": "n1", "to": "n4", "label": "覺得國家危急"}
+    - {"from": "n2", "to": "n4", "label": "認定內部有敵人"}
+    - {"from": "n3", "to": "n4", "label": "違反限價算敵人"}
+  note: "這是「環境逼出來」的一面；也有史家強調意識形態和怕陰謀的情緒。1794 年熱月政變推翻羅伯斯比。"
+  src: ["s1", "s2", "s3"]
 ---
 
 ## C1 背景

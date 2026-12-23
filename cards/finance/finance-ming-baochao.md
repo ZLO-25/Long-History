@@ -62,6 +62,19 @@ learn:
 crosscheck: { date: 2026-10-25, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "初查不通過，依查核建議修正後複查通過；小建議已修正。" }
 verification: 交叉確認
 lens_status: 無直接論述
+diagram:
+  title: "皇帝發的紙鈔，為什麼大家不想用？"
+  nodes:
+    - {"id": "n1", "icon": "🖨️", "label": "缺錢就印寶鈔"}
+    - {"id": "n2", "icon": "📉", "label": "寶鈔一直貶值"}
+    - {"id": "n3", "icon": "💰", "label": "民間改用白銀"}
+    - {"id": "n4", "icon": "📜", "label": "朝廷承認用銀"}
+  edges:
+    - {"from": "n1", "to": "n2", "label": "不限量也不兌換"}
+    - {"from": "n2", "to": "n3", "label": "大家越來越不信"}
+    - {"from": "n3", "to": "n4", "label": "禁不住只好放寬"}
+  note: "學者萬志英認為還有一個關鍵：政府收實物稅，紙鈔收不回來。放寬用銀是逐步的，到 1567 年才正式允許。"
+  src: ["s1", "s2", "s3", "s4", "s7", "s8"]
 ---
 
 ## F1 是什麼、解決什麼問題

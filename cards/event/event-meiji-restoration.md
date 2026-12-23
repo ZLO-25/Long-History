@@ -67,6 +67,19 @@ images:
   license: Public domain（PD-old-auto-expired／PD-Japan-oldphoto；2026-11-10 已核對 Commons 檔案頁）
   caption: 1872 年在倫敦拍的照片，左起木戶孝允、山口尚芳、岩倉具視、伊藤博文、大久保利通；明治政府派他們考察歐美近兩年，回國後推動改革。
   kind: 當時
+diagram:
+  title: "黑船來了，日本為什麼大改革？"
+  nodes:
+    - {"id": "n1", "icon": "🚢", "label": "黑船逼日本開國"}
+    - {"id": "n2", "icon": "📉", "label": "幕府威信大跌"}
+    - {"id": "n3", "icon": "👑", "label": "薩長擁天皇掌權"}
+    - {"id": "n4", "icon": "📜", "label": "廢藩、徵兵、立憲"}
+  edges:
+    - {"from": "n1", "to": "n2", "label": "幕府被迫讓步"}
+    - {"from": "n2", "to": "n3", "label": "反幕府勢力壯大"}
+    - {"from": "n3", "to": "n4", "label": "新政府推動改革"}
+  note: "過程花了二十多年，中間有內戰，失去特權的武士也曾起兵。當時的人並不知道結局會如何。"
+  src: ["s1", "s3", "s5"]
 ---
 
 ## C1 背景

@@ -76,6 +76,7 @@ images:
   year: "14 世紀"
   holder: "法國國家圖書館（巴黎）"
   license: "Public domain（PD-France／PD-old-assumed）"
+  kind: 後世
   caption: "14 世紀手抄的《學說彙纂》（《民法大全》的一部分）前半部，附有中世紀法學家加的註解；羅馬法就是這樣被抄寫、研讀，傳到後世。"
 ---
 

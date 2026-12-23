@@ -50,6 +50,7 @@ images:
   year: "1589 年"
   holder: "Helmink 古地圖商（Commons 標示的來源）"
   license: "Public domain"
+  kind: 後世
   caption: "1589 年的太平洋地圖，圖中畫了麥哲倫海峽，海上還有一艘「維多利亞號」——就是麥哲倫船隊中唯一完成環球的那艘船。"
 importance: 3
 learn:

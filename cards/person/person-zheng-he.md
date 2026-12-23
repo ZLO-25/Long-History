@@ -44,6 +44,7 @@ images:
   creator: "茅元儀編《武備志》收錄（原圖為明初航海圖）"
   year: "1621 年（原圖約 15 世紀）"
   license: "Public domain"
+  kind: 後世
   caption: "明末《武備志》裡收錄的〈鄭和航海圖〉其中一頁，畫著斯里蘭卡到非洲東岸一帶的航線，記下了船隊航行用的路線和方位。"
 importance: 3
 learn:

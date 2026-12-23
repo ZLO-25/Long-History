@@ -53,6 +53,7 @@ images:
   year: 江戶時代初期
   holder: 個人藏
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
+  kind: 後世
   caption: 本願寺第 11 代法主顯如（1543–1592），石山合戰十年籠城的領導者。
 importance: 2
 learn:

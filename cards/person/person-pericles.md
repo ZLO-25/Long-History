@@ -65,6 +65,7 @@ images:
   year: 羅馬時代仿製（原作約前 430 年）
   holder: 梵蒂岡博物館 Pio-Clementino 館
   license: Public domain（PD-self，攝影者 Jastrow 自行釋出）
+  kind: 後世
   caption: 羅馬時代的大理石仿製品，仿的是約前 430 年的希臘原作；底座刻著「伯里克里斯，克桑提波斯之子，雅典人」，戴的是科林斯式頭盔，因為他曾任將軍。
 ---
 

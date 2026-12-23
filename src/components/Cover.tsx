@@ -5,7 +5,7 @@ import { TYPE_COLOR, TYPE_ICON } from '../lib/format';
 import { thumbUrl } from '../lib/thumb';
 import './cover.css';
 
-const KIND_NOTE = { 當時: '當時留下的', 後世: '後人想像畫的', 今貌: '今天的樣子' };
+const KIND_NOTE = { 當時: '當時留下的', 後世: '後人畫的或仿的', 今貌: '今天的樣子' };
 
 // 類型色壓暗三成，白色圖示才看得清楚（深色模式也一樣）
 const darken = (hex: string) => `rgb(${[1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.7)).join(', ')})`;

@@ -44,6 +44,7 @@ images:
   creator: "安東尼奧・博卡羅（António Bocarro）"
   year: "1635 年"
   license: "Public domain"
+  kind: 後世
   caption: "葡萄牙人 1635 年畫的澳門地圖。葡萄牙人 1557 年起在澳門居住貿易，這張圖畫出了半島上的城市和港口。"
 importance: 3
 learn:

@@ -78,6 +78,7 @@ images:
   year: 1913
   holder: 《A History of the Ancient World》（Macmillan）
   license: Public domain
+  kind: 後世
   caption: 1913 年出版的教科書地圖，標出亞歷山大征服波斯帝國後的疆域與行軍範圍；是近代人整理的簡化地圖。
 ---
 

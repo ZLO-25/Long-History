@@ -46,6 +46,7 @@ images:
   creator: "曼努埃爾・戈迪紐・德・埃雷迪亞（Manuel Godinho de Erédia）"
   year: "1604 年"
   license: "Public domain"
+  kind: 後世
   caption: "葡萄牙製圖師埃雷迪亞 1604 年畫的麻六甲城。葡萄牙人 1511 年佔領這座港口，築起堡壘，控制了東西海上貿易的咽喉。"
 importance: 3
 learn:

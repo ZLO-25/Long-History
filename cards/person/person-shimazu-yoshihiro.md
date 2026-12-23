@@ -47,6 +47,7 @@ images:
   year: 江戶時代（推定）
   holder: 尚古集成館（鹿兒島）
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
+  kind: 後世
   caption: 尚古集成館所藏的島津義弘像，日文維基條目所用；尚古集成館至今仍依系譜把他列為島津第 17 代當主，學界則多認為當主之位是由義久直接傳給忠恆。
 importance: 2
 learn:

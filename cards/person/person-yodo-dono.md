@@ -45,6 +45,7 @@ images:
   year: 江戶時代（推定）
   holder: 奈良縣立美術館
   license: Public domain（公有領域；2026-11-10 已核對 Commons 檔案頁）
+  kind: 後世
   caption: 奈良縣立美術館所藏《傳淀殿畫像》，日文維基條目所用；「傳」字表示畫中人是否為淀殿只是傳稱。
 importance: 2
 learn:

@@ -72,6 +72,7 @@ images:
   year: 羅馬時代仿製（原作約前 330 年）
   holder: 阿爾滕普斯宮（羅馬國立博物館）
   license: Public domain（PD-self，攝影者 Jastrow 自行釋出）
+  kind: 後世
   caption: 羅馬時代的大理石仿製胸像，仿的是約前 330 年的希臘青銅原作；胸前的雪花石披風是近代修復時加上去的。
 ---
 

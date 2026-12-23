@@ -72,6 +72,7 @@ images:
   year: 2017（現代地圖）
   holder: Wikimedia Commons
   license: CC BY-SA 4.0
+  kind: 後世
   caption: 現代製作的地圖，標出古風時代（約前 8–6 世紀）希臘城邦在地中海與黑海沿岸建立的殖民地。
 ---
 

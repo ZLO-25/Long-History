@@ -8,7 +8,7 @@ import './images.css';
 // 授權只顯示學生看得懂的短名稱（公有領域／CC0／CC BY-SA 4.0）；查核日期與 Commons 模板代號留在滑鼠提示與 docs 的查核紀錄
 const licenseShort = (s: string) => s.replace(/[（(].*$/, '').trim().replace(/^Public domain$/i, '公有領域') + (/署名/.test(s) ? '，使用時須標示作者' : '');
 
-const KIND_PREFIX = { 當時: '當時留下的', 後世: '後人想像畫的', 今貌: '今天的樣子' };
+const KIND_PREFIX = { 當時: '當時留下的', 後世: '後人畫的或仿的', 今貌: '今天的樣子' };
 
 function Credit({ im }: { im: CardImage }) {
   return (

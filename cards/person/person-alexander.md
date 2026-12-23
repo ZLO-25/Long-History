@@ -85,6 +85,7 @@ images:
   year: 1–2 世紀仿製（原作前 4 世紀晚期）
   holder: 羅浮宮（法國巴黎）
   license: Public domain（PD-self，攝影者 Jastrow 自行釋出）
+  kind: 後世
   caption: 這是公元 1–2 世紀的仿製品，仿的是亞歷山大死前後的希臘雕刻；他沒有留下可靠的真人肖像，我們熟悉的面孔就是從這類作品來的。
 ---
 

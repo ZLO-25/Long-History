@@ -43,6 +43,7 @@ images:
   creator: "取自 Colín《Labor evangélica》（1671 年版）"
   year: "1671 年"
   license: "Public domain"
+  kind: 後世
   caption: "1671 年出版的馬尼拉城平面圖。西班牙人 1571 年佔領馬尼拉、建立城市，這張圖是約一百年後的樣子。"
 importance: 3
 learn:

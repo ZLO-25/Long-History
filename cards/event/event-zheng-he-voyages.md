@@ -78,6 +78,7 @@ images:
   creator: 茅元儀（編）
   year: 17 世紀（收於《武備志》）
   license: Public domain（PD-old-100；2026-11-10 已核對 Commons 檔案頁）
+  kind: 後世
   caption: 根據鄭和船隊航路畫成、收在明末《武備志》的航海圖，這一段畫的是麻六甲（滿剌加）；圖上標了沿岸地名和航線。
 ---
 

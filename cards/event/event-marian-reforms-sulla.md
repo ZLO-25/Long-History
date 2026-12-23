@@ -75,6 +75,7 @@ images:
   year: "約前 1 世紀末至公元 1 世紀初（仿前 2 世紀的肖像）"
   holder: "慕尼黑雕塑館 Glyptothek（德國）"
   license: "Public domain（PD-self，攝影者自行釋出）"
+  kind: 後世
   caption: "慕尼黑雕塑館傳統上叫它「馬略」，但它是約奧古斯都時期對前 2 世紀某位羅馬要人肖像的自由仿製，是不是馬略並不確定。"
 ---
 

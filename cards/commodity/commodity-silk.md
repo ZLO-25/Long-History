@@ -31,6 +31,19 @@ sources:
   - { id: s3, title: "Chang'an — Wikipedia", url: "https://en.wikipedia.org/wiki/Chang%27an", accessed: 2026-10-24 }
 verification: 交叉確認
 lens_status: 無直接論述
+diagram:
+  title: "絲綢怎麼走到羅馬"
+  nodes:
+    - {"id": "n1", "icon": "🐛", "label": "漢朝養蠶織絲"}
+    - {"id": "n2", "icon": "🐫", "label": "中間人一站站轉手"}
+    - {"id": "n3", "icon": "🏛️", "label": "羅馬人買中國絲"}
+    - {"id": "n4", "icon": "🪙", "label": "金銀往東方流"}
+  edges:
+    - {"from": "n1", "to": "n2", "label": "商隊往西運"}
+    - {"from": "n2", "to": "n3", "label": "安息人轉賣"}
+    - {"from": "n3", "to": "n4", "label": "花金銀去買"}
+  note: "沒有商人走完全程。「錢往東流害羅馬財政困難」只是其中一種說法。"
+  src: ["s1", "s2"]
 ---
 
 ## B1 物資與用途

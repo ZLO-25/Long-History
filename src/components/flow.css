@@ -1,0 +1,22 @@
+/* 流程圖示（FlowDiagram.tsx）。顏色用變數與一般色碼，深色版由 scripts/lib/dark-css.ts 自動產生 */
+.flow { container-type: inline-size; margin: 14px 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); }
+.flow-title { font-weight: 700; margin-bottom: 10px; }
+.flow-row { display: flex; flex-direction: column; align-items: stretch; }
+.flow-node { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 2px solid #c9b98f; border-radius: 10px; background: #fdf8ea; color: var(--ink); }
+.flow-icon { font-size: 24px; line-height: 1; }
+.flow-label { font-size: 15px; font-weight: 700; line-height: 1.4; }
+.flow-arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 0; }
+.flow-edge { font-size: 13px; line-height: 1.4; color: var(--muted); text-align: center; }
+.flow-head::before { content: '↓'; font-size: 20px; line-height: 1; color: #8a6d1f; }
+.flow-head.none { display: none; }
+.flow-other { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+.flow-note { font-size: 13px; line-height: 1.6; color: var(--muted); margin: 10px 0 0; }
+.flow-note p { margin: 0 0 4px; }
+.flow-note summary { cursor: pointer; }
+.flow .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@container (min-width: 560px) {
+  .flow-h { flex-direction: row; }
+  .flow-h .flow-node { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; text-align: center; gap: 6px; padding: 10px 6px; }
+  .flow-h .flow-arrow { flex: 0 1 88px; padding: 0 4px; }
+  .flow-h .flow-head::before { content: '→'; }
+}

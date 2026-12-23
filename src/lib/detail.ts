@@ -11,7 +11,7 @@ import type { Dispatch, SetStateAction } from 'react';
 import { setNameTable } from './bilingual';
 import type { Card, DetailState, Dive, HomeData, Index, Storyline, TopicLayer, Unit } from '../types';
 
-export type CardPart = Pick<Card, 'sections' | 'sources' | 'causes' | 'effects' | 'aliases_show' | 'images' | 'counterparts_none' | 'lens'> & { learn?: Partial<NonNullable<Card['learn']>> };
+export type CardPart = Pick<Card, 'sections' | 'sources' | 'causes' | 'effects' | 'aliases_show' | 'images' | 'diagram' | 'counterparts_none' | 'lens'> & { learn?: Partial<NonNullable<Card['learn']>> };
 export type UnitPart = Partial<Index['units'][number]>;
 
 export const newDetailState = (): DetailState => ({ cards: new Set(), units: new Set(), match: false, failed: false });

@@ -129,6 +129,28 @@ export function checkCards(
     if (im?.license && !/public domain|公有領域|CC0|CC[ -]BY/i.test(String(im.license))) err(`images[${i}].license 只接受公有領域或 CC（目前「${im.license}」）`);
   });
 
+    // ---- 流程圖示（src/components/FlowDiagram.tsx）----
+    if (f.diagram !== undefined) {
+      const D = f.diagram ?? {};
+      const w = (m: string) => err(`diagram：${m}`);
+      if (!D.title) w('缺 title');
+      const nodes: any[] = Array.isArray(D.nodes) ? D.nodes : [];
+      if (nodes.length < 3 || nodes.length > 6) w(`節點要 3–6 個（目前 ${nodes.length}）`);
+      const nodeIds = new Set(nodes.map((n) => n?.id));
+      if (nodeIds.size !== nodes.length) w('節點 id 重複');
+      nodes.forEach((n, i) => {
+        if (!n?.id || !n?.icon || !n?.label) w(`nodes[${i}] 需要 id、icon、label`);
+        else if (String(n.label).length > 12) w(`nodes[${i}].label 超過 12 字：${n.label}`);
+      });
+      if (!Array.isArray(D.edges) || !D.edges.length) w('缺 edges');
+      else D.edges.forEach((e: any, i: number) => {
+        if (!nodeIds.has(e?.from) || !nodeIds.has(e?.to)) w(`edges[${i}] 的 from/to 要是存在的節點`);
+        if (!e?.label) w(`edges[${i}] 缺 label`);
+        else if (String(e.label).length > 14) w(`edges[${i}].label 超過 14 字：${e.label}`);
+      });
+      needRefs(D.src, 'diagram');
+    }
+
     const label = TYPE_LABEL[type];
     const parts = String(f.summary_line ?? '').split('｜');
     if (parts.length !== 4) err('summary_line 格式必須是「類型｜場域｜地點｜名稱」（全形｜）');

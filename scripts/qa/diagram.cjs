@@ -1,0 +1,68 @@
+// node diagram.cjs baseUrl [截圖資料夾] → 流程圖示（src/components/FlowDiagram.tsx）：
+// 每張有 diagram 的卡，桌機與 390px、淺色與深色：圖出現、字不重疊、不超出畫面、箭頭字 ≥ 12px、對比夠、有給螢幕報讀的清單、沒有主圖的卡圖在最上面。需先 npm run build
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+const base = process.argv[2], out = process.argv[3];
+if (out) fs.mkdirSync(out, { recursive: true });
+const detail = JSON.parse(fs.readFileSync(path.join(__dirname, '../../public/index-detail.json'), 'utf8')).cards;
+const cards = Object.entries(detail).filter(([, d]) => d.diagram).map(([id, d]) => ({ id, d: d.diagram, img: (d.images ?? []).length > 0 }));
+let fail = 0;
+const ok = (cond, msg) => { console.log(`${cond ? '✓' : '✗'} ${msg}`); if (!cond) fail++; };
+(async () => {
+  const b = await chromium.launch();
+  ok(cards.length >= 12, `有流程圖的卡 ${cards.length} 張`);
+  for (const [w, h] of [[1280, 900], [390, 844]]) for (const theme of ['light', 'dark']) {
+    const ctx = await b.newContext({ viewport: { width: w, height: h } });
+    await ctx.route(/openfreemap\.org|wikimedia\.org/, (r) => r.abort());
+    await ctx.addInitScript((t) => localStorage.setItem('history-river-theme', t), theme);
+    const p = await ctx.newPage();
+    const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
+    for (const c of cards) {
+      await p.goto(`${base}?card=${c.id}`, { waitUntil: 'networkidle' });
+      const shown = await p.waitForSelector('.card-page .flow', { timeout: 10000 }).then(() => true, () => false);
+      const tag = `[${w} ${theme}] ${c.id}`;
+      if (!shown) { ok(false, `${tag}：圖沒有出現`); continue; }
+      await p.locator('.card-page .flow').scrollIntoViewIfNeeded();
+      const r = await p.evaluate(() => {
+        const f = document.querySelector('.card-page .flow'), fr = f.getBoundingClientRect();
+        const texts = [...f.querySelectorAll('.flow-title, .flow-icon, .flow-label, .flow-edge, .flow-other, .flow-note p, .flow-note summary')].map((e) => ({ e, s: e.textContent.slice(0, 16), r: e.getBoundingClientRect() }));
+        const hits = [];
+        for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
+          const a = texts[i].r, c = texts[j].r;
+          if (Math.min(a.right, c.right) - Math.max(a.left, c.left) > 1 && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 1) hits.push(`${texts[i].s} × ${texts[j].s}`);
+        }
+        const outside = texts.filter((t) => t.r.left < fr.left - 1 || t.r.right > fr.right + 1 || t.r.right > innerWidth + 1 || t.e.scrollWidth > t.e.clientWidth + 1 && getComputedStyle(t.e).display !== 'inline').map((t) => t.s);
+        // 對比：文字色對最近的不透明底色
+        const rgb = (s) => s.match(/[\d.]+/g).map(Number);
+        const bg = (e) => { for (; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.length < 4 || c[3] > 0.5) return c; } return [255, 255, 255]; };
+        const lum = (c) => { const [r, g, b] = c.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+        const low = [...f.querySelectorAll('.flow-title, .flow-label, .flow-edge, .flow-note p')].filter((e) => { const x = lum(rgb(getComputedStyle(e).color)), y = lum(bg(e)); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) < 4.5; }).map((e) => e.textContent.slice(0, 12));
+        const nodes = [...f.querySelectorAll('.flow-node')].map((e) => e.getBoundingClientRect());
+        const head = document.querySelector('.card-page .lc-head'), story = document.querySelector('.card-page .lc-sec.story');
+        return {
+          nodes: nodes.length, vertical: nodes.every((n, i) => !i || n.top > nodes[i - 1].top), horizontal: nodes.every((n, i) => !i || n.left > nodes[i - 1].left),
+          hits, outside, low, wide: document.documentElement.scrollWidth > innerWidth,
+          small: [...f.querySelectorAll('.flow-edge')].filter((e) => parseFloat(getComputedStyle(e).fontSize) < 12).length,
+          sr: f.querySelectorAll('ol.sr-only li').length, srText: f.querySelector('ol.sr-only')?.textContent ?? '', label: f.getAttribute('aria-label') ?? '',
+          theme: document.documentElement.dataset.theme,
+          beforeHead: f.getBoundingClientRect().top < head.getBoundingClientRect().top, beforeStory: !story || f.getBoundingClientRect().top < story.getBoundingClientRect().top,
+        };
+      });
+      ok(r.nodes === c.d.nodes.length && r.theme === theme, `${tag}：圖出現，${r.nodes} 個節點`);
+      ok(w < 500 ? r.vertical : r.horizontal || r.vertical && c.d.nodes.length > 4, `${tag}：${w < 500 ? '直排' : c.d.nodes.length > 4 ? '直排（5 個以上）' : '橫排'}`);
+      ok(!r.hits.length, `${tag}：文字不重疊${r.hits.length ? '：' + r.hits.slice(0, 3).join('；') : ''}`);
+      ok(!r.outside.length && !r.wide, `${tag}：不超出畫面${r.outside.length ? '：' + r.outside.join('；') : ''}`);
+      ok(!r.low.length && !r.small, `${tag}：對比 4.5:1、箭頭字 ≥12px${r.low.length ? '：' + r.low.join('；') : ''}`);
+      ok(r.sr === c.d.edges.length && r.label.includes(c.d.title) && c.d.nodes.every((n) => r.srText.includes(n.label)), `${tag}：螢幕報讀有等效文字`);
+      ok(c.img ? r.beforeStory && !r.beforeHead : r.beforeHead, `${tag}：${c.img ? '放在故事前面' : '沒有主圖，放最上面'}`);
+      if (out && theme === 'light') await p.locator('.card-page .flow').screenshot({ path: `${out}/flow-${w}-${c.id}.png` });
+      if (out && theme === 'dark' && c === cards[0]) await p.locator('.card-page .flow').screenshot({ path: `${out}/flow-${w}-dark-${c.id}.png` });
+    }
+    ok(!errs.length, `[${w} ${theme}] 沒有頁面錯誤${errs.length ? '：' + errs[0] : ''}`);
+    await ctx.close();
+  }
+  console.log(fail ? `${fail} 項失敗` : '全部通過');
+  await b.close();
+  process.exit(fail ? 1 : 0);
+})();

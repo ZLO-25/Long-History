@@ -11,6 +11,7 @@ import { TopicChips } from './Topics';
 import { CauseList, PathNav, pathsOf } from './Story';
 import { PersonBlock } from './Person';
 import { CardImages } from './Images';
+import { FlowDiagram } from './FlowDiagram';
 import { PopCulture } from './PopCulture';
 import { Counterparts } from './Counterparts';
 import { TodayRefs } from './TodayPanel';
@@ -67,6 +68,7 @@ export function CardPage({ card: c, index, history, onOpen, onTopic, onStory, on
 
   const anchor = (k: string) => `cp-${k}-${c.id}`;
   const toc: [string, string, boolean][] = [
+    ['flow', '🔀 流程圖', !!c.diagram],
     ['story', '📖 故事', !!L?.story],
     ['causal', '前因後果', (c.causes?.length ?? 0) + (c.effects?.length ?? 0) > 0],
     ['person', '人物小檔', c.type === 'person'],
@@ -83,9 +85,12 @@ export function CardPage({ card: c, index, history, onOpen, onTopic, onStory, on
     el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const flow = c.diagram && <div id={anchor('flow')}><FlowDiagram d={c.diagram} sources={c.sources} /></div>;
   return (
     <article className="lcard card-page">
       <CardImages images={c.images} hero />
+      {/* 沒有主圖的卡：流程圖放最上面當主視覺 */}
+      {c.images.length === 0 && flow}
       <header className="lc-head" style={{ borderColor: TYPE_COLOR[c.type] }}>
         <span className="type-badge" style={{ background: TYPE_VAR[c.type] }}><span aria-hidden>{TYPE_ICON[c.type]}</span> {c.typeLabel}</span>
         {!L && <span className="badge brief" title="這張卡還沒有寫故事版，只有重點段落">簡要版</span>}
@@ -103,6 +108,7 @@ export function CardPage({ card: c, index, history, onOpen, onTopic, onStory, on
 
       <nav className="lc-toc" aria-label="這張卡的段落">{toc.filter((x) => x[2]).map(([k, label]) => <button key={k} type="button" className="chip" onClick={() => jump(k)}>{label}</button>)}</nav>
 
+      {c.images.length > 0 && flow}
       {L?.story && <section className="lc-sec story" id={anchor('story')}><h3>📖 故事</h3>{T(L.story)}</section>}
 
       <div className="cp-causal" id={anchor('causal')}>

@@ -111,6 +111,7 @@ const cards = raw.filter((c) => c.fm?.id).map((c) => {
     person: type === 'person' && f.person ? { role: String(f.person.role ?? ''), faction: f.person.faction ? String(f.person.faction) : undefined, name_romaji: String(f.person.name_romaji ?? '') } : null,
     relations: (Array.isArray(f.relations) ? f.relations : []).map((r: any) => ({ id: r.id, kind: r.kind, from: r.from, to: r.to, note: r.note, sources: (r.src ?? []).map((sid: string) => { const s = (f.sources ?? []).find((y: any) => y.id === sid); return s ? { card: f.id, id: sid, title: s.title, url: s.url } : null; }).filter(Boolean) })),
     images: (Array.isArray(f.images) ? f.images : []).map((im: any) => ({ ...imgSize(im.page), url: im.url, page: im.page, title: String(im.title), creator: String(im.creator), year: String(im.year), holder: im.holder ? String(im.holder) : undefined, license: String(im.license), caption: String(im.caption), kind: im.kind ? String(im.kind) : undefined })),
+    ...(f.diagram ? { diagram: f.diagram } : {}),
     file: c.file,
     issues: issues.filter((i) => i.file === c.file).map((i) => ({ level: i.level, msg: i.msg })),
     backlinks: [] as string[],
@@ -260,8 +261,8 @@ const coreCards = cards.map((c: any) => {
   // images（圖片，只有 CardDetail／LearnCard 用）、counterparts_none（沒有對照的理由，只有 Counterparts 用）、
   // lens（李彔／哈拉瑞兩欄，目前沒有任何畫面讀它）。已逐一 grep src/、scripts/qa/、src/lib/search.ts 確認沒有首頁階段的讀取者。
   // counterparts 留在 index.json：Timeline 選中一張卡時要用它標出相關的卡。
-  const { sections, sources, causes, effects, learn, today_hook, non_analogous, aliases_show, images, counterparts_none, lens, ...rest } = c;
-  const d: any = { sections, sources, causes, effects, aliases_show, images, counterparts_none, lens }; // today_hook／non_analogous 就是 sections 裡那兩節的文字，網頁併入時再取
+  const { sections, sources, causes, effects, learn, today_hook, non_analogous, aliases_show, images, diagram, counterparts_none, lens, ...rest } = c;
+  const d: any = { sections, sources, causes, effects, aliases_show, images, counterparts_none, lens, ...(diagram ? { diagram } : {}) }; // today_hook／non_analogous 就是 sections 裡那兩節的文字，網頁併入時再取
   let learnCore = null;
   if (learn) {
     learnCore = { story: '', key_terms: [], primary_source: [], historiography: '' } as any;

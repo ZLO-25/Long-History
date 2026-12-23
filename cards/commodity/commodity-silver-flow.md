@@ -64,6 +64,19 @@ learn:
 crosscheck: { date: 2026-10-25, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "初查不通過，依查核建議修正後複查通過；小建議已修正。" }
 verification: 交叉確認
 lens_status: 無直接論述
+diagram:
+  title: "白銀為什麼一直流進中國"
+  nodes:
+    - {"id": "n1", "icon": "📜", "label": "明朝改用白銀"}
+    - {"id": "n2", "icon": "⚖️", "label": "銀在中國很值錢"}
+    - {"id": "n3", "icon": "🚢", "label": "美洲、日本銀流入"}
+    - {"id": "n4", "icon": "🧾", "label": "推行一條鞭法"}
+  edges:
+    - {"from": "n1", "to": "n2", "label": "用銀多，自產少"}
+    - {"from": "n2", "to": "n3", "label": "商人運銀來賺價差"}
+    - {"from": "n3", "to": "n4", "label": "有銀可以繳稅"}
+  note: "美洲波托西和日本石見大量產銀，是另一邊的條件。到底是中國把銀「吸」來，還是世界把銀「推」來，史家看法不一。"
+  src: ["s1", "s2", "s3", "s4", "s5", "s6", "s8"]
 ---
 
 ## B1 物資與用途

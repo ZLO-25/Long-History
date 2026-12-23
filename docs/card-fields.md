@@ -296,3 +296,7 @@ validate 會檢查：url 是 upload.wikimedia.org、page 是 Commons File: 頁�
 
 怎麼查（2026-11-10 起雲端環境已允許 commons.wikimedia.org、upload.wikimedia.org）：呼叫 Commons API 一定要帶 User-Agent，否則回 429。
 `https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=960&titles=File:<檔名>&format=json` 會回授權（LicenseShortName）、作者、年代、原圖大小與正確的圖檔網址；API 被限速時改抓 `index.php?title=File:<檔名>&action=raw` 看檔案頁原文的授權模板。查核紀錄見 `docs/image-licenses-sengoku.md`。
+
+## 流程圖示（`diagram`，選填）
+
+抽象主題（制度、金融）用「一件事怎麼一步步造成下一件事」的圖。欄位：`title`、`nodes`（3–6 個，各有 `id`、`icon`＝emoji、`label` 12 字以內）、`edges`（`from`、`to` 要是節點 id，`label` 14 字以內）、`note`（有爭議就在這裡說）、`src`（卡片有的來源代號）。內容只能取自同一張卡；不要把複雜爭議畫成單一因果。畫面元件：`src/components/FlowDiagram.tsx`。

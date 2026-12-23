@@ -85,6 +85,19 @@ learn:
 crosscheck: { date: 2026-10-25, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "首查：德拉維加頁碼、加伯出處、哈勒姆流標出自諷刺作品；已修正並複查通過" }
 verification: 爭議
 lens_status: 依公開資料推論，未對照原書
+diagram:
+  title: "股票交易所是怎麼來的"
+  nodes:
+    - {"id": "n1", "icon": "⛵", "label": "遠航風險大、花錢"}
+    - {"id": "n2", "icon": "🤝", "label": "合組公司大家認股"}
+    - {"id": "n3", "icon": "🔁", "label": "想拿回錢只能轉賣"}
+    - {"id": "n4", "icon": "🏛️", "label": "蓋好交易所大樓"}
+  edges:
+    - {"from": "n1", "to": "n2", "label": "一個商人出不起"}
+    - {"from": "n2", "to": "n3", "label": "投進去不能退"}
+    - {"from": "n3", "to": "n4", "label": "需要固定地點買賣"}
+  note: "大樓在 1611 年完工，之前商人已在街頭和橋上露天交易。"
+  src: ["s1", "s2", "s4"]
 ---
 
 ## F1 是什麼、解決什麼問題

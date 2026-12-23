@@ -56,6 +56,21 @@ crosscheck:
 verification: 交叉確認
 lens_status: 無直接論述
 summary_card: true
+diagram:
+  title: "黨錮之禍怎麼來的"
+  nodes:
+    - {"id": "n1", "icon": "👶", "label": "皇帝小，外戚掌權"}
+    - {"id": "n2", "icon": "🗡️", "label": "桓帝靠宦官除梁冀"}
+    - {"id": "n3", "icon": "💰", "label": "宦官得勢、弄權"}
+    - {"id": "n4", "icon": "📢", "label": "官員太學生批評"}
+    - {"id": "n5", "icon": "⛓️", "label": "黨人被抓、禁官"}
+  edges:
+    - {"from": "n1", "to": "n2", "label": "皇帝想奪回大權"}
+    - {"from": "n2", "to": "n3", "label": "立功得高位"}
+    - {"from": "n3", "to": "n4", "label": "看不下去"}
+    - {"from": "n4", "to": "n5", "label": "宦官反控結黨"}
+  note: "這是正直讀書人對抗宦官，還是雙方爭奪皇帝的權力鬥爭，史家看法不同。"
+  src: ["s1", "s2", "s3"]
 ---
 
 ## C1 背景

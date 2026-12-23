@@ -21,6 +21,7 @@ import { loadHistories, historyKeys, historyId, inferHistories, learnTrack, load
 import { loadDives, buildDives, copyPowerMaps } from './lib/dives.ts';
 import { unitMinutes } from './lib/unit-minutes.ts';
 import { buildCoverage } from './lib/coverage.ts';
+import { plainRefsDeep, LEFTOVER_REF } from './lib/secref.ts';
 
 const get = (o: any, k: string) => k.split('.').reduce((a, p) => (a == null ? a : a[p]), o);
 const present = (v: any) => (Array.isArray(v) ? v.length > 0 : v !== undefined && v !== null && v !== '');
@@ -173,7 +174,7 @@ const storyMeta = new Map<string, { minutes: number; chars: number; hook: string
     // 故事地圖：地點清單放進故事本身（內文地名可點）；陸地輪廓與路線另存 .map.json，地圖顯示時才下載
     const { places, secPt } = storyPlaces(s, raw);
     const map = buildStoryMap(s, places, raw, routes);
-    fs.writeFileSync(path.join(pubData, 'stories', `${out.id}.json`), JSON.stringify({ ...out, places, secPt, hasMap: !!map }));
+    fs.writeFileSync(path.join(pubData, 'stories', `${out.id}.json`), JSON.stringify(plainRefsDeep({ ...out, places, secPt, hasMap: !!map })));
     if (map) fs.writeFileSync(path.join(pubData, 'stories', `${out.id}.map.json`), JSON.stringify(map));
     storyMeta.set(out.id, { minutes: out.minutes, chars: out.chars, hook: out.hook });
   }
@@ -211,6 +212,9 @@ const index = {
 };
 // 首頁「講得深的、還沒有的」：名單手寫（data/coverage.yaml），課數與卡數在這裡依實際資料算
 Object.assign(index, { coverage: buildCoverage(histories, cards, index.units as any[], index.dives as any[], index.storylines as any[]) });
+// 內文裡的段落代碼（「見 P3」）換成『該段標題』（scripts/lib/secref.ts）。下面的 index.json、home.json、小檔都從這裡取文字
+for (const c of cards as any[]) Object.assign(c, plainRefsDeep(c));
+for (const k of Object.keys(index).filter((k) => k !== 'cards' && k !== 'names')) (index as any)[k] = plainRefsDeep((index as any)[k]);
 // 地圖上的名稱要中英並列：列出還沒有英文（或中文）對照的地名
 {
   const CJK = /[\u3400-\u9fff]/, LATIN = /[A-Za-z]/;
@@ -360,5 +364,12 @@ fs.writeFileSync(path.join(pubData, 'curriculum.json'), JSON.stringify({ items: 
 // 效能：結構對照（src/components/StructureMatch.tsx）要掃過所有卡的內文：只讀各節文字（sections[].role／text）與來源（sources，今日對照鉤子的註記要用），
 // 另存 public/data/match.json（約為 index-detail.json 的 40%），只有打開結構對照才抓（detail.ts loadMatch）。
 fs.writeFileSync(path.join(pubData, 'match.json'), JSON.stringify({ cards: Object.fromEntries(Object.entries(detail).map(([id, d]: [string, any]) => [id, { sections: d.sections.map((s: any) => ({ role: s.role, text: s.text })), sources: d.sources }])) }));
+// 保證產出的資料裡沒有讀者看不懂的段落代碼
+{
+  const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : /\.json$/.test(e.name) ? [path.join(d, e.name)] : []));
+  const files = [...['index.json', 'home.json', 'index-detail.json'].map((f) => path.join(ROOT, 'public', f)), ...walk(pubData)];
+  const left = files.flatMap((f) => { const m = LEFTOVER_REF.exec(fs.readFileSync(f, 'utf8')); return m ? [`${path.relative(ROOT, f)}：「${m.input.slice(Math.max(0, m.index - 20), m.index + 20)}」`] : []; });
+  if (left.length) { console.error(`✗ 產出的資料裡還有段落代碼（${left.length} 個檔）：\n${left.slice(0, 10).join('\n')}`); process.exit(1); }
+}
 const errs = issues.filter((i) => i.level === 'error').length;
 console.log(`build-index：${cards.length} 張卡、${routes.length} 條路線、${index.chains.length} 條物資鏈、人群圖層 ${peoplesInfo.countries} 國／${peoplesInfo.langs} 種語言／${peoplesInfo.migrations} 條遷徙 → public/index.json${errs ? `（注意：有 ${errs} 個 validate 錯誤）` : ''}`);

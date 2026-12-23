@@ -67,6 +67,19 @@ learn:
 lens_status: 無直接論述
 verification: 交叉確認
 crosscheck: { date: 2026-11-07, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "1) 已打開 Sargent & Velde 文章：確認「France in 1788 was a nation overcommitted」原句；該文沒有 1788 國債總額、利息占收入比例、美國戰爭花費等數字，所以 F4 的「來源不足」維持並註明已查。2) 「美國戰爭約 15 億里弗」與「報告銷量約 20 萬份」都只有維基一個來源，各處改為「據估計／單一來源，僅供參考」，story 不再寫 20 萬份。3) money_scale 註明 15 億為單一來源、工人日薪來源不足。4) 座標凡爾賽、巴黎為市區示意，無誤。WebFetch 共用額度在查核中途用盡（實際打開 5 個來源：chnm d/324 羅伯斯比 1792-12-03 演說、chnm d/331 王后 1791-09-08 信、WHE〈Storming of the Bastille〉、Minneapolis Fed 的 Sargent & Velde 文章、chnm d/780 時間軸），其餘未能重開維基逐句核對。想重開維基「內克」條核對 15 億與 20 萬份時被額度擋下。" }
+diagram:
+  title: "法國國王為什麼非開三級會議不可？"
+  nodes:
+    - {"id": "n1", "icon": "⚔️", "label": "打仗靠借錢"}
+    - {"id": "n2", "icon": "📈", "label": "利息越滾越大"}
+    - {"id": "n3", "icon": "🚫", "label": "新稅被頂回來"}
+    - {"id": "n4", "icon": "🏛️", "label": "召開三級會議"}
+  edges:
+    - {"from": "n1", "to": "n2", "label": "欠債就要付利息"}
+    - {"from": "n2", "to": "n3", "label": "想收土地稅補洞"}
+    - {"from": "n3", "to": "n4", "label": "只好找全國代表"}
+  note: "宮廷開銷沒畫進來。有史家認為根本問題在制度：官位、免稅權早就賣掉，能加稅的空間很小。"
+  src: ["s1", "s2", "s3", "s4", "s5"]
 ---
 
 ## F1 是什麼、解決什麼問題

@@ -95,6 +95,20 @@ images:
     license: "Public domain"
     caption: "1929 年 10 月股市暴跌，華爾街上擠滿了人。很多人是借錢買股票，一跌就賠不起。"
     kind: "當時"
+diagram:
+  title: "銀行擠兌為什麼一家傳一家？"
+  shape: loop
+  nodes:
+    - {"id": "n1", "icon": "🏃", "label": "存款人搶著領錢"}
+    - {"id": "n2", "icon": "🏦", "label": "銀行撐不住關門"}
+    - {"id": "n3", "icon": "😨", "label": "別家存款人也怕"}
+  edges:
+    - {"from": "n1", "to": "n2", "label": "手上現金不夠付"}
+    - {"from": "n2", "to": "n3", "label": "恐慌一城傳一城"}
+    - {"from": "n3", "to": "n1", "label": "也趕快去領"}
+  exit: {"icon": "🛡️", "label": "政府整頓銀行、設存款保險"}
+  note: "倒閉潮讓貨幣和貸款變少，衰退才惡化。股災的影響、需求不足等其他解釋沒畫進來，經濟學家看法不一。"
+  src: ["s2", "s3", "s4", "s12", "s13"]
 ---
 
 ## F1 是什麼、解決什麼問題

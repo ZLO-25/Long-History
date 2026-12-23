@@ -65,6 +65,19 @@ learn:
 crosscheck: { date: 2026-10-25, by: 獨立查核 agent（未參與寫作）, result: 通過, notes: "初查依建議修正，複查通過；小建議已修正。" }
 verification: 交叉確認
 lens_status: 無直接論述
+diagram:
+  title: "舊臺幣為什麼要四萬元換一元？"
+  nodes:
+    - {"id": "n1", "icon": "🏛️", "label": "政府、公營缺錢"}
+    - {"id": "n2", "icon": "🖨️", "label": "臺銀大量印鈔"}
+    - {"id": "n3", "icon": "📈", "label": "物價飛漲"}
+    - {"id": "n4", "icon": "💵", "label": "改發新臺幣"}
+  edges:
+    - {"from": "n1", "to": "n2", "label": "叫臺灣銀行墊付"}
+    - {"from": "n2", "to": "n3", "label": "鈔票多，物價跟漲"}
+    - {"from": "n3", "to": "n4", "label": "重建對錢的信任"}
+  note: "大陸熱錢、管制政策也推高物價。新臺幣發行後通膨沒有馬上停，1950 年代初美援進來才漸漸穩定。"
+  src: ["s1", "s3", "s4", "s5", "s6", "s7"]
 ---
 
 ## F1 是什麼、解決什麼問題

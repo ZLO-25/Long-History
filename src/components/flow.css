@@ -10,6 +10,22 @@
 .flow-head::before { content: '↓'; font-size: 20px; line-height: 1; color: #8a6d1f; }
 .flow-head.none { display: none; }
 .flow-other { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+/* loop：窄畫面直排，最後一段寫「又回到第一格」 */
+.flow-loop { display: flex; flex-direction: column; }
+.flow-loop .flow-line, .flow-causes .flow-line { display: none; }
+.flow-loop .flow-arrow:not(.flow-back)::after { content: '↓'; font-size: 20px; line-height: 1; color: #8a6d1f; }
+.flow-back { margin-top: 6px; padding: 8px; border: 2px dashed #8a6d1f; border-radius: 10px; }
+.flow-again { font-size: 14px; font-weight: 700; text-align: center; }
+/* converge：窄畫面每個原因一格（箭頭字放在格裡），下面一個合流箭頭到結果 */
+.flow-conv, .flow-causes { display: flex; flex-direction: column; gap: 6px; }
+.flow-cause { border: 2px solid #c9b98f; border-radius: 10px; background: #fdf8ea; overflow: hidden; }
+.flow-cause .flow-node { border: 0; border-radius: 0; padding-bottom: 4px; }
+.flow-cause .flow-arrow { padding: 0 12px 8px 46px; align-items: flex-start; }
+.flow-cause .flow-edge { text-align: left; }
+.flow-merge { text-align: center; font-size: 28px; line-height: 1; color: #8a6d1f; }
+.flow-result { border-width: 3px; border-color: #8a6d1f; }
+.flow-result .flow-label { font-size: 17px; }
+.flow-exit { font-size: 14px; line-height: 1.5; margin: 10px 0 0; padding: 8px 12px; border: 1px dashed var(--line); border-radius: 10px; }
 .flow-note { font-size: 13px; line-height: 1.6; color: var(--muted); margin: 10px 0 0; }
 .flow-note p { margin: 0 0 4px; }
 .flow-note summary { cursor: pointer; }
@@ -19,4 +35,35 @@
   .flow-h .flow-node { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; text-align: center; gap: 6px; padding: 10px 6px; }
   .flow-h .flow-arrow { flex: 0 1 88px; padding: 0 4px; }
   .flow-h .flow-head::before { content: '→'; }
+
+  /* 方形迴路：線和箭頭都用框線畫，列印不靠底色 */
+  .flow-loop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 4px 6px; align-items: stretch; }
+  .flow-loop-5 { grid-template-columns: repeat(2, minmax(0, 1.25fr) minmax(0, 1fr)) minmax(0, 1.25fr); }
+  .flow-loop > * { grid-column: var(--c); grid-row: var(--r); }
+  .flow-loop .flow-node { flex-direction: column; justify-content: center; text-align: center; gap: 6px; padding: 12px 6px; }
+  .flow-loop-3 > .flow-node:nth-child(5) { justify-self: center; width: 55%; }
+  .flow-loop .flow-arrow:not(.flow-back)::after { display: none; }
+  .flow-again { display: none; }
+  .flow-back { margin: 0; padding: 4px 0; border: 0; }
+  .flow-loop .flow-line, .flow-causes .flow-line { display: block; position: relative; }
+  .flow-line::after { content: ''; position: absolute; width: 8px; height: 8px; border: solid #8a6d1f; border-width: 2px 2px 0 0; }
+  .flow-to-r .flow-line, .flow-to-l .flow-line { align-self: stretch; border-top: 2px solid #8a6d1f; height: 0; margin: 4px 2px; }
+  .flow-to-r .flow-line::after { right: 0; top: -6px; transform: rotate(45deg); }
+  .flow-to-l .flow-line::after { left: 0; top: -6px; transform: rotate(-135deg); }
+  .flow-loop .flow-to-d, .flow-loop .flow-to-u { flex-direction: row; gap: 10px; padding: 6px 0; min-height: 64px; }
+  .flow-to-d .flow-line, .flow-to-u .flow-line { align-self: stretch; border-left: 2px solid #8a6d1f; width: 0; margin: 2px 4px; flex: none; }
+  .flow-to-d .flow-line::after { bottom: 0; left: -6px; transform: rotate(135deg); }
+  .flow-to-u .flow-line::after { top: 0; left: -6px; transform: rotate(-45deg); }
+  .flow-to-u .flow-line { order: -1; }
+
+  .flow-conv { flex-direction: row; align-items: stretch; gap: 0; }
+  .flow-causes { flex: 2.6 1 0; min-width: 0; gap: 10px; }
+  .flow-cause { flex: 1; display: flex; align-items: stretch; border: 0; border-radius: 0; background: none; overflow: visible; }
+  .flow-cause .flow-node { flex: 1 1 0; min-width: 0; border: 2px solid #c9b98f; border-radius: 10px; padding: 8px 10px; }
+  .flow-cause .flow-arrow { flex: 1 1 0; min-width: 0; padding: 0 6px; align-items: center; }
+  .flow-cause .flow-edge { text-align: center; }
+  .flow-merge { display: none; }
+  .flow-result { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; text-align: center; }
+  .flow-result .flow-icon { font-size: 34px; }
 }
+@media print { .flow { break-inside: avoid; } }

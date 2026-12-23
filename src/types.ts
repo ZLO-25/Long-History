@@ -20,7 +20,7 @@ export interface Section {
   sub: Record<string, { text: string; refs: string[]; unknown: boolean }> | null;
 }
 /** 流程圖示（src/components/FlowDiagram.tsx）：節點與箭頭的字只取自卡片已有的事實，src＝卡片的來源代號 */
-export interface Diagram { title: string; nodes: { id: string; icon: string; label: string }[]; edges: { from: string; to: string; label: string }[]; note?: string; src: string[] }
+export interface Diagram { title: string; shape?: 'chain' | 'loop' | 'converge'; exit?: { icon: string; label: string }; nodes: { id: string; icon: string; label: string }[]; edges: { from: string; to: string; label: string }[]; note?: string; src: string[] }
 export interface Card {
   id: string; type: CardType; typeLabel: string; name: string; aliases: string[];
   /** 卡片上顯示的別名順序：最有名的在前、去掉和卡名相同的、簡體寫法放最後；畫面先顯示兩行，其他收在「更多」 */

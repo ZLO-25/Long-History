@@ -135,7 +135,10 @@ export function checkCards(
       const w = (m: string) => err(`diagram：${m}`);
       if (!D.title) w('缺 title');
       const nodes: any[] = Array.isArray(D.nodes) ? D.nodes : [];
-      if (nodes.length < 3 || nodes.length > 6) w(`節點要 3–6 個（目前 ${nodes.length}）`);
+      const shape = D.shape ?? 'chain';
+      if (!['chain', 'loop', 'converge'].includes(shape)) w(`shape 只能是 chain｜loop｜converge（目前「${shape}」）`);
+      const max = shape === 'chain' ? 6 : 5;
+      if (nodes.length < 3 || nodes.length > max) w(`節點要 3–${max} 個（目前 ${nodes.length}）`);
       const nodeIds = new Set(nodes.map((n) => n?.id));
       if (nodeIds.size !== nodes.length) w('節點 id 重複');
       nodes.forEach((n, i) => {
@@ -148,6 +151,19 @@ export function checkCards(
         if (!e?.label) w(`edges[${i}] 缺 label`);
         else if (String(e.label).length > 14) w(`edges[${i}].label 超過 14 字：${e.label}`);
       });
+      // loop：第 i 個箭頭從第 i 格到下一格，最後一格回第一格（剛好一圈、每格一進一出）
+      const edges: any[] = Array.isArray(D.edges) ? D.edges : [];
+      if (shape === 'loop' && (edges.length !== nodes.length || edges.some((e, i) => e?.from !== nodes[i]?.id || e?.to !== nodes[(i + 1) % nodes.length]?.id)))
+        w('loop 的 edges 要照 nodes 順序一格接一格，最後一格回到第一格');
+      // converge：最後一格是結果，其他每一格各有一個箭頭指向它
+      const result = nodes[nodes.length - 1]?.id;
+      if (shape === 'converge' && (edges.length !== nodes.length - 1 || edges.some((e, i) => e?.from !== nodes[i]?.id || e?.to !== result)))
+        w('converge 的 edges 要照 nodes 順序，每個原因各一個箭頭指向最後一格（結果）');
+      if (D.exit !== undefined) {
+        if (shape !== 'loop') w('exit 只有 loop 可以填');
+        if (!D.exit?.icon || !D.exit?.label) w('exit 需要 icon、label');
+        else if (String(D.exit.label).length > 20) w(`exit.label 超過 20 字：${D.exit.label}`);
+      }
       needRefs(D.src, 'diagram');
     }
 

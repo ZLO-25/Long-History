@@ -1,4 +1,4 @@
-// node overlap.cjs baseUrl width → 每條歷史、每個軌道為主時，檢查時間軸上文字標籤的外框有沒有互相重疊
+// node overlap.cjs baseUrl width（桌機寬度；手機用年代滑桿）→ 每條歷史、每個軌道為主時，檢查時間軸上文字標籤的外框有沒有互相重疊
 const { chromium } = require('playwright');
 (async () => {
   const [base, w = '1280'] = process.argv.slice(2);
@@ -11,10 +11,13 @@ const { chromium } = require('playwright');
   for (const id of ids) {
     await p.goto(`${base}?mode=learn&history=${id}`, { waitUntil: 'networkidle' });
     await p.waitForTimeout(600);
-    if (+w < 700) { await p.click('.ltabs button:text-is("時間軸")'); await p.waitForTimeout(400); }
+    // 內容頁的時間軸預設收起，要先展開才會載入
+    if (!(await p.$('.timeline svg'))) await p.click('.tl-toggle');
+    await p.waitForSelector('.timeline svg');
+    await p.waitForTimeout(400);
     const chips = await p.$$eval('.ltl-head button.chip, button.chip', (bs) => bs.map((x) => x.textContent));
-    const lanes = await p.$$eval('.timeline .tl-head button.chip', (bs) => bs.map((x) => x.textContent)).catch(() => []);
-    const eras = await p.$$eval('.timeline .btn.sm', (bs) => bs.map((x) => x.textContent).filter((s) => s !== '全部'));
+    const lanes = await p.$$eval('.timeline .tl-head button.chip:not(.tl-prehist)', (bs) => bs.map((x) => x.textContent)).catch(() => []);
+    const eras = await p.$$eval('.timeline .era-seg button', (bs) => bs.map((x) => x.textContent).filter((s) => s !== '全部'));
     const views = [null, ...lanes.map((l) => ['lane', l]), ...eras.map((e) => ['era', e])];
     for (const v of views) {
       const lane = v && v[1];
@@ -22,9 +25,9 @@ const { chromium } = require('playwright');
       if (v && v[0] === 'era') { await p.click(`.timeline .era-seg button:text-is("${lane}")`).catch(() => {}); await p.waitForTimeout(700); }
       await p.waitForTimeout(250);
       const res = await p.evaluate(() => {
-        const svg = document.querySelector('svg[aria-label="三軌時間軸"]');
+        const svg = document.querySelector('.timeline svg');
         if (!svg) return { n: 0, hits: ['no svg'] };
-        const ts = [...svg.querySelectorAll('text')].filter((t) => t.textContent.trim() && getComputedStyle(t).display !== 'none' && t.getAttribute('opacity') !== '0');
+        const ts = [...svg.querySelectorAll('text')].filter((t) => t.textContent.trim() && getComputedStyle(t).display !== 'none' && !t.closest('.cursor-tag') && t.getAttribute('opacity') !== '0');
         const rs = ts.map((t) => ({ s: t.textContent, r: t.getBoundingClientRect() })).filter((o) => o.r.width > 0);
         const hits = [];
         for (let i = 0; i < rs.length; i++) for (let j = i + 1; j < rs.length; j++) {

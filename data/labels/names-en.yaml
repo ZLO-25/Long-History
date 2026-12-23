@@ -2277,6 +2277,11 @@ en:
   "南海北部（轉向點，示意）": "Northern South China Sea (turning point, schematic)"
   "東海（轉向點，示意）": "East China Sea (turning point, schematic)"
 
+  # ── 臺灣人物的日本地點 ──
+  東京美術學校: Tokyo School of Fine Arts
+  東京久我山: Kugayama, Tokyo
+  東京都台東區（日本）: Taito, Tokyo, Japan
+  東京都杉並區（日本）: Suginami, Tokyo, Japan
 zh:
   # 路線站點（Pleiades 拉丁地名 → 中文）
   Roma: 羅馬

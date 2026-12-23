@@ -54,6 +54,9 @@ const ok = (cond, msg) => { console.log(`${cond ? '✓' : '✗'} ${msg}`); if (!
           edgeTexts: [...f.querySelectorAll('.flow-edge')].filter(shownText).map((e) => e.textContent),
           again: [...f.querySelectorAll('.flow-again')].filter(shownText).map((e) => e.textContent),
           merge: [...f.querySelectorAll('.flow-merge')].filter(shownText).length,
+          // 箭頭尖只能有兩邊框線（四邊都有會變成菱形）；寬畫面的「回第一格」不加框
+          heads: [...f.querySelectorAll('.flow-line')].filter(shownText).map((e) => { const s = getComputedStyle(e, '::after'); return [s.borderTopWidth, s.borderRightWidth, s.borderBottomWidth, s.borderLeftWidth].join(' '); }),
+          backBorder: [...f.querySelectorAll('.flow-back')].map((e) => getComputedStyle(e).borderTopWidth)[0],
           theme: document.documentElement.dataset.theme,
           beforeHead: f.getBoundingClientRect().top < head.getBoundingClientRect().top, beforeStory: !story || f.getBoundingClientRect().top < story.getBoundingClientRect().top,
         };
@@ -76,6 +79,7 @@ const ok = (cond, msg) => { console.log(`${cond ? '✓' : '✗'} ${msg}`); if (!
         if (w < 500) ok(r.vertical && r.merge === 1, `${tag}：原因直排、合流箭頭、結果在下`);
         else ok(causes.every((n, i) => n.r < res.l && (!i || n.t > causes[i - 1].b)) && res.h > causes[0].h && r.merge === 0, `${tag}：原因在左直排、結果在右較大`);
       }
+      if (shape !== 'chain' && w >= 500) ok(r.heads.length === c.d.edges.length && r.heads.every((h) => h === '2px 2px 0px 0px') && (shape !== 'loop' || r.backBorder === '0px'), `${tag}：箭頭是箭頭、回頭那段不加框`);
       ok(!r.hits.length, `${tag}：文字不重疊${r.hits.length ? '：' + r.hits.slice(0, 3).join('；') : ''}`);
       ok(!r.outside.length && !r.wide, `${tag}：不超出畫面${r.outside.length ? '：' + r.outside.join('；') : ''}`);
       ok(!r.low.length && !r.small, `${tag}：對比 4.5:1、箭頭字 ≥12px${r.low.length ? '：' + r.low.join('；') : ''}`);

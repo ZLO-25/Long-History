@@ -14,7 +14,8 @@
 .flow-loop { display: flex; flex-direction: column; }
 .flow-loop .flow-line, .flow-causes .flow-line { display: none; }
 .flow-loop .flow-arrow:not(.flow-back)::after { content: '↓'; font-size: 20px; line-height: 1; color: #8a6d1f; }
-.flow-back { margin-top: 6px; padding: 8px; border: 2px dashed #8a6d1f; border-radius: 10px; }
+/* 框線的寬度和顏色分開寫：深色版（dark-css.ts）會重寫含顏色的 border 縮寫，把寬度蓋回去 */
+.flow-back { margin-top: 6px; padding: 8px; border-style: dashed; border-width: 2px; border-color: #8a6d1f; border-radius: 10px; }
 .flow-again { font-size: 14px; font-weight: 700; text-align: center; }
 /* converge：窄畫面每個原因一格（箭頭字放在格裡），下面一個合流箭頭到結果 */
 .flow-conv, .flow-causes { display: flex; flex-direction: column; gap: 6px; }
@@ -44,9 +45,9 @@
   .flow-loop-3 > .flow-node:nth-child(5) { justify-self: center; width: 55%; }
   .flow-loop .flow-arrow:not(.flow-back)::after { display: none; }
   .flow-again { display: none; }
-  .flow-back { margin: 0; padding: 4px 0; border: 0; }
+  .flow-back { margin: 0; padding: 4px 0; border-width: 0; }
   .flow-loop .flow-line, .flow-causes .flow-line { display: block; position: relative; }
-  .flow-line::after { content: ''; position: absolute; width: 8px; height: 8px; border: solid #8a6d1f; border-width: 2px 2px 0 0; }
+  .flow-line::after { content: ''; position: absolute; width: 8px; height: 8px; border-style: solid; border-color: #8a6d1f; border-width: 2px 2px 0 0; }
   .flow-to-r .flow-line, .flow-to-l .flow-line { align-self: stretch; border-top: 2px solid #8a6d1f; height: 0; margin: 4px 2px; }
   .flow-to-r .flow-line::after { right: 0; top: -6px; transform: rotate(45deg); }
   .flow-to-l .flow-line::after { left: 0; top: -6px; transform: rotate(-135deg); }

@@ -2,7 +2,8 @@
 const { chromium } = require('playwright');
 (async () => {
   const [base, w = '1280'] = process.argv.slice(2);
-  const ids = ['taiwan', 'japan', 'korea', 'china', 'sea', 'greco-roman', 'europe', 'islam', 'india', 'americas', 'usa', 'world', 'money', 'tech'];
+  // 14 個史的首頁時間軸是同一條（合併版），只跑三個代表：臺灣、歐洲、世界；每個再加各時代
+  const ids = ['taiwan', 'europe', 'world'];
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: +w, height: 900 } });
   const errs = [];
@@ -28,7 +29,7 @@ const { chromium } = require('playwright');
         const svg = document.querySelector('.timeline svg');
         if (!svg) return { n: 0, hits: ['no svg'] };
         const ts = [...svg.querySelectorAll('text')].filter((t) => t.textContent.trim() && getComputedStyle(t).display !== 'none' && !t.closest('.cursor-tag') && t.getAttribute('opacity') !== '0');
-        const rs = ts.map((t) => ({ s: t.textContent, r: t.getBoundingClientRect() })).filter((o) => o.r.width > 0);
+        const rs = ts.map((t) => ({ s: t.textContent, t, r: t.getBoundingClientRect() })).filter((o) => o.r.width > 0);
         const hits = [];
         for (let i = 0; i < rs.length; i++) for (let j = i + 1; j < rs.length; j++) {
           const a = rs[i].r, c = rs[j].r;
@@ -36,7 +37,12 @@ const { chromium } = require('playwright');
           if (ox > 1 && oy > 1) hits.push(`${rs[i].s} × ${rs[j].s}`);
         }
         const svgR = svg.getBoundingClientRect();
-        const out = rs.filter((o) => o.r.right > svgR.right + 1).map((o) => '超出右邊：' + o.s);
+        // 只算「橫條起點或名稱起點在畫面內」的標籤：整張卡在畫面右外（預先排好、等平移才看到）本來就看不到，不算被切掉
+        const out = rs.filter((o) => {
+          if (o.r.right <= svgR.right + 1) return false;
+          const bar = o.t.closest('.node')?.querySelector('rect')?.getBoundingClientRect();
+          return o.r.left < svgR.right || (bar && bar.left < svgR.right);
+        }).map((o) => '超出右邊：' + o.s);
         return { n: rs.length, hits: hits.concat(out) };
       });
       if (res.hits.length) bad++;

@@ -122,7 +122,6 @@ export function Timeline({ cards: cardsIn, allCards, year, setYear, selectedId, 
   }, [rangeKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // 依目前縮放排列：每條軌道內以貪婪法分列，避免重疊
-  const showFull = t.k >= 2.5;
   const overview = !lanesDef && t.k < 1.6 && (eraSel === 'all' || eraSel === null);
   const refs = useMemo(() => {
     const m = new Map<string, number>();
@@ -147,10 +146,10 @@ export function Timeline({ cards: cardsIn, allCards, year, setYear, selectedId, 
       const chipX = (b: number) => Math.min(width - CHIP_W - 2, x(Math.min(b, MAX_YEAR)) - CHIP_W);
       if (max) { for (let i = 0; i < max; i++) rows.push([]); for (const e of ERAS) rows[max - 1].push([chipX(e.b) - 2, chipX(e.b) + CHIP_W]); }
       const hidden = new Map<string, number>();
-      const placed: { c: Card; x0: number; x1: number; row: number; label: string; lx: number; left?: boolean }[] = [];
+      const placed: { c: Card; x0: number; x1: number; row: number; label: string; lx: number; left?: boolean; inside?: boolean }[] = [];
       for (const c of items) {
         const x0 = x(c.time.start), x1 = Math.max(x(c.time.end), x0 + 6);
-        let label = showFull && !lanesDef ? c.summary_line : c.name;
+        let label = c.name;
         // 橫條從軌道名稱那一欄外面開始時，文字改貼在欄的右緣，不要被蓋掉
         const lx = Math.max(x1 + 4, G + 4);
         // 全覽時，目前故事線／主題／選取的卡一定要畫出來：名稱縮短、放不下就多開一列、靠右邊緣的名稱改寫在左邊
@@ -162,7 +161,7 @@ export function Timeline({ cards: cardsIn, allCards, year, setYear, selectedId, 
         const bx1 = max ? Math.min(x1, x0 + 28) : x1;
         const tx = max ? Math.max(bx1 + 4, G + 4) : lx;
         if (max) end = tx + label.length * LABEL_PX + 8;
-        let row: number;
+        let row: number, inside = false;
         if (max) {
           let start = Math.max(x0, G);
           if (must && end > width + 4) { left = true; start = x0 - label.length * LABEL_PX - 8; end = Math.max(bx1, x0 + 6); }
@@ -171,16 +170,24 @@ export function Timeline({ cards: cardsIn, allCards, year, setYear, selectedId, 
           if (row === -1) { const e = ERAS.find((q) => c.time.start < q.b) ?? ERAS[ERAS.length - 1]; hidden.set(e.name, (hidden.get(e.name) ?? 0) + 1); continue; }
           rows[row].push([start, end]);
         } else {
-          row = rows.findIndex((r) => r[0][1] <= x0);
-          if (row === -1) { row = rows.length; rows.push([[x0, end]]); } else rows[row] = [[x0, end]];
+          // 放大後：名稱超出畫面右緣、橫條本身看得到時，改寫在橫條左邊（才不會被切掉）；
+          // 左邊也放不下（橫條從畫面左邊外面或很靠左就開始、一路拉到右邊）時，寫在橫條看得到的那一段上。兩種都算進這一列佔掉的區間
+          let start = x0;
+          const w = label.length * LABEL_PX, leftStart = x0 - w - 8, from = Math.max(x0, G);
+          if (end > width + 4 && x0 < width && x1 >= G) {
+            if (leftStart >= G) { left = true; start = leftStart; end = x1; }
+            else if (Math.min(x1, width) - from >= w + 8) { inside = true; end = x1; }
+          }
+          row = rows.findIndex((r) => r[0][1] <= start);
+          if (row === -1) { row = rows.length; rows.push([[start, end]]); } else rows[row] = [[start, end]];
         }
-        placed.push({ c, x0, x1: bx1, row, label, lx: left ? x0 - 4 : tx, left });
+        placed.push({ c, x0, x1: bx1, row, label, lx: left ? x0 - 4 : inside ? Math.max(x0, G) + 4 : tx, left, inside });
       }
       for (const e of ERAS) { const n = hidden.get(e.name); if (n && chipX(e.b) >= G) chips.push({ x: chipX(e.b), n, name: e.name, a: e.a, b: e.b }); }
       return { track, laneLabel, placed, chips, rows: Math.max(1, rows.length), chipRow: max ? max - 1 : Math.max(0, rows.length - 1) };
     });
     function score(c: Card) { return c.importance * 100 + (refs.get(c.id) ?? 0) * 10 + (focusIds?.includes(c.id) ? 1000 : 0) + (c.id === selectedId ? 2000 : 0); }
-  }, [cards, t, base, showFull, overview, width, lanesDef, refs, focusIds, selectedId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [cards, t, base, overview, width, lanesDef, refs, focusIds, selectedId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // 東亞與歐洲兩軌等高：以列數較多的一軌為準，份量在畫面上相同；其他各自依列數（專題軌道則各自依卡數）
   // 專題軌道：軌道名稱自己佔一行（上方多留 12px），不再壓在第一列卡條上
@@ -311,7 +318,7 @@ export function Timeline({ cards: cardsIn, allCards, year, setYear, selectedId, 
               {overview && ERAS.map((e) => { const a = Math.max(G, x(e.a)), b = Math.min(width, x(Math.min(e.b, MAX_YEAR)));
                 return b > a && <rect key={e.name} x={a + 1} y={1} width={Math.max(0, b - a - 2)} height={h - 2} fill={e.color} opacity={0.22} className="tl-era-bg" />; })}
               {lanesDef && <rect x={0} y={0} width={3} height={h} className="lane-bar" />}
-              <g clipPath="url(#tl-clip)">{ln.placed.map(({ c, x0, x1, row, label, lx, left }) => {
+              <g clipPath="url(#tl-clip)">{ln.placed.map(({ c, x0, x1, row, label, lx, left, inside }) => {
                 if (x1 < -200 || x0 > width + 10) return null;
                 const y = topPad + row * ROW_H + 2;
                 const sel = c.id === selectedId;
@@ -321,7 +328,7 @@ export function Timeline({ cards: cardsIn, allCards, year, setYear, selectedId, 
                     onMouseEnter={(e) => showTip(c, e.currentTarget)} onMouseLeave={hideTip} onFocus={(e) => showTip(c, e.currentTarget)} onBlur={hideTip}
                     tabIndex={0} role="button" aria-label={`${c.name}，${fmtRange(c.time.start, c.time.end)}`} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hideTip(); onOpen(c.id); } }} transform={`translate(${x0},${y})`}>
                     <rect width={x1 - x0} height={ROW_H - 6} rx={3} fill={TYPE_COLOR[c.type]} opacity={sel ? 1 : 0.85} />
-                    <text x={left ? -4 : Math.max(Math.max(x1 - x0, 6) + 4, lx - x0)} textAnchor={left ? 'end' : undefined} y={ROW_H - 9}>{label}</text>
+                    <text className={inside ? 'in-bar' : undefined} x={left ? -4 : inside ? lx - x0 : Math.max(Math.max(x1 - x0, 6) + 4, lx - x0)} textAnchor={left ? 'end' : undefined} y={ROW_H - 9}>{label}</text>
                   </g>
                 );
               })}

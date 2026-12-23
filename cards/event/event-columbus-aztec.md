@@ -77,6 +77,19 @@ images:
   license: Public domain（PD-old-100-1923／PD-USGov-Congress-AOC；2026-11-10 已核對 Commons 檔案頁）
   caption: 19 世紀美國畫家想像的 1492 年哥倫布登上巴哈馬群島的場面；這是事件三百多年後的想像畫。
   kind: 後世
+diagram:
+  title: "1492 年後，美洲原住民遭遇了什麼？"
+  nodes:
+    - {"id": "n1", "icon": "⛵", "label": "哥倫布抵達美洲"}
+    - {"id": "n2", "icon": "⚔️", "label": "西班牙征服統治"}
+    - {"id": "n3", "icon": "🤒", "label": "被迫勞動、染疫病"}
+    - {"id": "n4", "icon": "🕯️", "label": "原住民大量死亡"}
+  edges:
+    - {"from": "n1", "to": "n2", "label": "索黃金、出兵征服"}
+    - {"from": "n2", "to": "n3", "label": "分派做工、傳天花"}
+    - {"from": "n3", "to": "n4", "label": "百年約死九成"}
+  note: "九成是估計，原有人口爭議很大。征服也靠特拉斯卡拉等原住民盟軍；死因中疾病與暴政孰重，學者看法不同。"
+  src: ["s1", "s2", "s3", "s4", "s5", "s7"]
 ---
 
 ## C1 背景
